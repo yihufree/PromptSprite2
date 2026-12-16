@@ -30,6 +30,46 @@ _BACKUP_FILE_RE = re.compile(r"^prompts_(\d{4}-\d{2}-\d{2})_\d{2}-\d{2}-\d{2}_\d
 PREIMPORT_PREFIX = "prompts_preimport"
 
 
+def _sqlite_copy(src_path: str, dest_path: str) -> None:
+    """2026-12-15（P0-5d）：使用 SQLite 在线备份 API 生成事务一致的数据库快照。
+
+    作用/目的：替代 shutil.copy2 直接拷贝活动库文件，避免主库正在写入/事务中时
+    产生不一致或损坏的备份；失败时清理残缺目标文件并向上抛出，由各快照函数统一
+    捕获并返回 ok=False（不影响既有文件名、清理策略与调用接口）。
+    """
+    src = None
+    dst = None
+    try:
+        src = sqlite3.connect(src_path, timeout=5.0)
+        dst = sqlite3.connect(dest_path, timeout=5.0)
+        src.backup(dst)
+        dst.commit()
+    except Exception:
+        try:
+            if dst is not None:
+                dst.close()
+        except Exception:
+            pass
+        dst = None
+        try:
+            if os.path.exists(dest_path):
+                os.remove(dest_path)
+        except OSError:
+            pass
+        raise
+    finally:
+        try:
+            if dst is not None:
+                dst.close()
+        except Exception:
+            pass
+        try:
+            if src is not None:
+                src.close()
+        except Exception:
+            pass
+
+
 def _read_keep_from_meta(db_path: str, default: int) -> int:
     """从主库 meta 读取用户设置的备份保留份数；读取失败或非法回退默认值。"""
     try:
@@ -62,7 +102,7 @@ def preimport_snapshot(db_path: Optional[str] = None) -> dict:
         os.makedirs(backup_dir, exist_ok=True)
         ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
         dest = os.path.join(backup_dir, f"{PREIMPORT_PREFIX}_{ts}.db")
-        shutil.copy2(db_path, dest)
+        _sqlite_copy(db_path, dest)  # 2026-12-15（P0-5d）：在线备份 API 生成一致快照
         result.update({"ok": True, "path": dest})
     except Exception as exc:
         result["error"] = str(exc)
@@ -90,7 +130,7 @@ def backup_db(db_path: Optional[str] = None, keep: Optional[int] = None) -> dict
         ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
         day = ts[:10]
         dest = os.path.join(backup_dir, f"prompts_{ts}.db")
-        shutil.copy2(db_path, dest)
+        _sqlite_copy(db_path, dest)  # 2026-12-15（P0-5d）：在线备份 API 生成一致快照
         _dedupe_by_day(backup_dir, day, dest)
         _cleanup_old_backups(backup_dir, keep)
         result["ok"] = True
@@ -182,7 +222,7 @@ def pretag_snapshot(db_path: Optional[str] = None, keep: int = PRETAG_KEEP) -> d
         os.makedirs(backup_dir, exist_ok=True)
         ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
         dest = os.path.join(backup_dir, f"{PRETAG_PREFIX}_{ts}.db")
-        shutil.copy2(db_path, dest)
+        _sqlite_copy(db_path, dest)  # 2026-12-15（P0-5d）：在线备份 API 生成一致快照
         result["removed"] = _cleanup_pretag(backup_dir, keep)
         result.update({"ok": True, "path": dest})
     except Exception as exc:
@@ -240,7 +280,7 @@ def predel_snapshot(db_path: Optional[str] = None, keep: int = PREDEL_KEEP) -> d
         os.makedirs(backup_dir, exist_ok=True)
         ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
         dest = os.path.join(backup_dir, f"{PREDEL_PREFIX}_{ts}.db")
-        shutil.copy2(db_path, dest)
+        _sqlite_copy(db_path, dest)  # 2026-12-15（P0-5d）：在线备份 API 生成一致快照
         result["removed"] = _cleanup_prefixed(backup_dir, keep, _PREDEL_FILE_RE)
         result.update({"ok": True, "path": dest})
     except Exception as exc:
@@ -275,12 +315,23 @@ def source_snapshot(db_path: Optional[str] = None, keep: int = SOURCE_KEEP) -> d
         os.makedirs(backup_dir, exist_ok=True)
         ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
         dest = os.path.join(backup_dir, f"{SOURCE_PREFIX}_{ts}.db")
-        shutil.copy2(db_path, dest)
+        _sqlite_copy(db_path, dest)  # 2026-12-15（P0-5d）：在线备份 API 生成一致快照
         result["removed"] = _cleanup_prefixed(backup_dir, keep, _SOURCE_FILE_RE)
         result.update({"ok": True, "path": dest})
     except Exception as exc:
         result["error"] = str(exc)
     return result
+
+
+def _make_selftest_db(path: str) -> None:
+    """2026-12-15（P0-5d）：自测用真实 SQLite 库（在线备份 API 无法复制纯文本假文件）。"""
+    conn = sqlite3.connect(path)
+    try:
+        conn.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT)")
+        conn.execute("INSERT INTO t(v) VALUES ('x')")
+        conn.commit()
+    finally:
+        conn.close()
 
 
 def _source_selftest() -> None:
@@ -290,8 +341,7 @@ def _source_selftest() -> None:
     tmp = tempfile.mkdtemp(prefix="promptsprite_source_")
     try:
         db_path = os.path.join(tmp, "prompts.db")
-        with open(db_path, "w", encoding="utf-8") as f:
-            f.write("db")
+        _make_selftest_db(db_path)  # 2026-12-15（P0-5d）：改用真实 SQLite 库
         bdir = os.path.join(tmp, BACKUP_DIR_NAME)
         # 1. 同日连续 3 次：各留一份（不按天去重）
         for _ in range(3):
@@ -331,8 +381,7 @@ def _predel_selftest() -> None:
     tmp = tempfile.mkdtemp(prefix="promptsprite_predel_")
     try:
         db_path = os.path.join(tmp, "prompts.db")
-        with open(db_path, "w", encoding="utf-8") as f:
-            f.write("db")
+        _make_selftest_db(db_path)  # 2026-12-15（P0-5d）：改用真实 SQLite 库
         bdir = os.path.join(tmp, BACKUP_DIR_NAME)
         # 1. 同日连续 3 次：各留一份（不按天去重）
         for _ in range(3):
@@ -375,8 +424,7 @@ def _pretag_selftest() -> None:
     tmp = tempfile.mkdtemp(prefix="promptsprite_pretag_")
     try:
         db_path = os.path.join(tmp, "prompts.db")
-        with open(db_path, "w", encoding="utf-8") as f:
-            f.write("db")
+        _make_selftest_db(db_path)  # 2026-12-15（P0-5d）：改用真实 SQLite 库
         bdir = os.path.join(tmp, BACKUP_DIR_NAME)
         # 1. 同日连续 3 次快照：各留一份（不按天去重），标准备份不受影响
         for _ in range(3):
@@ -416,8 +464,7 @@ def _selftest() -> None:
     tmp = tempfile.mkdtemp(prefix="promptsprite_backup_")
     try:
         db_path = os.path.join(tmp, "prompts.db")
-        with open(db_path, "w", encoding="utf-8") as f:
-            f.write("test-db-content")
+        _make_selftest_db(db_path)  # 2026-12-15（P0-5d）：改用真实 SQLite 库
 
         # 1. 手动快照不受清理影响
         snap = os.path.join(tmp, BACKUP_DIR_NAME, "snapshot_清理前_20260829.db")
@@ -457,6 +504,12 @@ def _selftest() -> None:
         # 4. 导入前快照（独立前缀、不参与清理）
         r = preimport_snapshot(db_path)
         assert r["ok"] and os.path.isfile(r["path"]), r
+        # 2026-12-15（P0-5d）：确认在线备份生成的副本可正常打开且数据一致
+        _chk = sqlite3.connect(r["path"])
+        try:
+            assert _chk.execute("SELECT COUNT(*) FROM t").fetchone()[0] == 1
+        finally:
+            _chk.close()
         _cleanup_old_backups(bdir, 5)
         assert os.path.isfile(r["path"]), "导入前快照不应被自动清理"
         print("[4] 导入前快照(可回滚) 通过")

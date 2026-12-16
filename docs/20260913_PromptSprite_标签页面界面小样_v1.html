@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PromptSprite · 标签页面 界面小样 V1</title>
+<style>
+  :root{
+    /* 与应用现有配色对齐 */
+    --bg-window:#f4f6f9;
+    --bg-detail:#e9eef5;
+    --line:#c9d3df;
+    --line2:#d7e0ea;
+    --blue:#25639c;
+    --blue-btn:#3B8ED0;
+    --green:#2E8B57;
+    --yellow:#E0A800;
+    --purple:#7A4FBF;
+    --orange:#E08A00;
+    --gray:#9aa4b1;
+    --red:#D9534F;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:18px;background:#dfe5ec;
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#1b2733;
+  }
+  .note-top{
+    max-width:1460px;margin:0 auto 12px;padding:10px 14px;background:#fffbe6;
+    border:1px solid #e8d9a0;border-radius:8px;font-size:13px;line-height:1.7;
+  }
+  .note-top b{color:#8a5a00;}
+  .win{
+    max-width:1460px;margin:0 auto;background:var(--bg-window);
+    border:1px solid #b9c4d2;border-radius:10px;overflow:hidden;
+    box-shadow:0 6px 22px rgba(0,0,0,.14);
+  }
+  /* ---------- 工具栏 ---------- */
+  .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e3e9f0;background:#fff;}
+  .logo{font-size:17px;font-weight:700;padding-right:10px;white-space:nowrap;}
+  .tb{
+    height:30px;padding:0 12px;border-radius:6px;border:none;background:var(--blue-btn);
+    color:#fff;font-size:13px;font-family:inherit;white-space:nowrap;cursor:default;
+  }
+  .tb.ghost{background:#dfe5ec;color:#1b2733;}
+  .tb.tagnew{background:var(--purple);position:relative;}
+  .tb.tagnew::after{
+    content:"新增";position:absolute;top:-9px;right:-6px;background:var(--red);color:#fff;
+    font-size:10px;padding:1px 5px;border-radius:8px;
+  }
+  .searchbox{flex:1;display:flex;gap:6px;min-width:220px;margin-left:6px;}
+  .searchbox input{
+    flex:1;height:30px;border:1px solid var(--line2);border-radius:6px;padding:0 10px;
+    font-family:inherit;font-size:13px;background:#fff;
+  }
+  .searchbox .mag{width:30px;height:30px;border-radius:6px;background:var(--blue-btn);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;}
+  /* ---------- 主体 ---------- */
+  .body{display:flex;align-items:stretch;gap:6px;padding:8px;}
+  .tagpage{
+    width:560px;flex:0 0 560px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .tp-head{padding:10px 12px 8px;border-bottom:1px solid #eef2f7;background:#f7f3fd;}
+  .tp-title{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .tp-title h3{margin:0;font-size:15px;color:var(--purple);}
+  .seg{display:flex;border:1px solid #d9ccef;border-radius:7px;overflow:hidden;}
+  .seg button{
+    border:none;background:#fff;color:#6a5a8a;font-family:inherit;font-size:12px;
+    padding:5px 12px;cursor:pointer;
+  }
+  .seg button.on{background:var(--purple);color:#fff;}
+  .tp-row{display:flex;gap:6px;margin-top:9px;align-items:center;}
+  .tp-row input{
+    flex:1;height:28px;border:1px solid var(--line2);border-radius:6px;padding:0 9px;
+    font-family:inherit;font-size:12px;
+  }
+  .mini{height:28px;padding:0 10px;border-radius:6px;border:none;background:var(--blue-btn);
+    color:#fff;font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap;}
+  .mini.gray{background:#8a94a6;}
+  .mini.p{background:var(--purple);}
+  .sel-bar{padding:8px 12px;border-bottom:1px solid #eef2f7;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .sel-bar .lab{font-size:12px;color:#5b6b7c;}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:12px;
+    color:#fff;
+  }
+  .chip .x{opacity:.85;font-size:12px;cursor:pointer;}
+  .logic{display:flex;border:1px solid #cdd8e5;border-radius:7px;overflow:hidden;margin-left:auto;}
+  .logic button{border:none;background:#fff;color:#5b6b7c;font-family:inherit;font-size:12px;padding:4px 10px;cursor:pointer;}
+  .logic button.on{background:var(--blue);color:#fff;}
+  .tp-main{flex:1;overflow:auto;padding:12px;}
+  .cloud{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}
+  .cloud span{cursor:pointer;padding:2px 4px;border-radius:5px;}
+  .cloud span.sel{outline:2px solid var(--blue);outline-offset:1px;}
+  .list{border:1px solid #e6ecf3;border-radius:8px;overflow:hidden;}
+  .list .hd{display:flex;background:#f3f7fb;font-size:12px;color:#5b6b7c;padding:6px 10px;gap:8px;}
+  .list .row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid #eef2f7;font-size:13px;}
+  .list .row.sel{background:#eef6ff;}
+  .badge{
+    margin-left:auto;min-width:34px;text-align:center;font-size:11px;color:#fff;background:#8fa3b8;
+    border-radius:10px;padding:1px 7px;
+  }
+  .dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;}
+  .tp-foot{padding:8px 12px;border-top:1px solid #eef2f7;background:#fafcff;display:flex;gap:6px;align-items:center;}
+  .hint{font-size:11px;color:var(--gray);margin-left:auto;}
+  /* ---------- 条目列 ---------- */
+  .entries{width:224px;flex:0 0 224px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    display:flex;flex-direction:column;overflow:hidden;}
+  .entries .hd{padding:8px 10px;font-size:12px;font-weight:700;color:#3b5a78;background:#f2f5f9;border-bottom:1px solid #eef2f7;}
+  .entries .hd small{display:block;font-weight:400;color:var(--gray);font-size:11px;margin-top:2px;}
+  .entries .it{padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:12.5px;font-weight:700;cursor:pointer;}
+  .entries .it.sel{background:#e8f2fd;color:#15436f;}
+  .entries .it .sub{font-weight:400;color:#8a97a6;font-size:11px;margin-top:3px;}
+  /* ---------- 详情区 ---------- */
+  .detail{flex:1;min-width:0;background:var(--bg-detail);border:1px solid var(--line);border-radius:10px;
+    display:flex;flex-direction:column;overflow:hidden;}
+  .detail .card{flex:1;margin:4px;background:#fff;border:1px solid var(--line);border-radius:12px;
+    overflow:auto;padding:10px;}
+  .state{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;}
+  .state b{color:var(--blue);font-size:13px;}
+  .state .sp{flex:1;}
+  .fld{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;margin-bottom:8px;}
+  .fld .lb{font-size:12px;font-weight:700;margin-bottom:5px;}
+  .fld .bx{background:#fff;border:1px solid var(--line2);border-radius:6px;padding:7px 9px;font-size:12.5px;color:#405060;}
+  .name-fld{background:#e2edfa;border-color:#c3d8f0;}
+  .name-fld .lb{color:#1f4e79;font-size:13px;}
+  .name-fld .bx{font-size:14px;font-weight:700;color:#14314f;}
+  .tag-fld{background:#f7f1fe;border-color:#e0d0f2;}
+  .tag-fld .lb{color:#7A4FBF;}
+  .tagpicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .tagpicker input{flex:1;min-width:150px;height:26px;border:1px solid #e0d0f2;border-radius:6px;padding:0 8px;font-family:inherit;font-size:12px;}
+  .group-bar{background:#eef2f7;border:1px solid #cfd9e5;border-radius:10px;padding:7px 10px;font-size:12px;color:#3b5a78;display:flex;align-items:center;gap:8px;}
+  .group-bar .sp{flex:1;}
+  .foot{margin:4px;display:flex;align-items:center;gap:6px;}
+  .sq{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;}
+  .sq.dir{background:var(--green);}
+  .sq.tag{background:var(--purple);outline:3px solid #eadffb;}
+  .sq.tip{background:var(--blue-btn);}
+  .foot .r{margin-left:auto;display:flex;gap:6px;}
+  .foot .r .b{height:32px;padding:0 12px;border-radius:6px;display:flex;align-items:center;font-size:12px;color:#fff;}
+  .foot .r .b.gray{background:#6b7280;}
+  .foot .r .b.cyan{background:#1f6f8f;}
+  .foot .r .b.red{background:var(--red);}
+  /* ---------- 说明区 ---------- */
+  .spec{max-width:1460px;margin:14px auto 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:13px;line-height:1.85;}
+  .spec h4{margin:6px 0 8px;font-size:14px;color:var(--blue);}
+  .spec table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 10px;}
+  .spec th,.spec td{border:1px solid #e3e9f0;padding:6px 8px;text-align:left;vertical-align:top;}
+  .spec th{background:#f3f7fb;color:#3b5a78;}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div class="note-top">
+  <b>PromptSprite · 标签页面 界面小样 V1（静态演示，非项目代码）</b><br>
+  · 可点击左侧上方 <b>「标签云 / 列表」</b> 切换两种呈现；点击任意标签可看到"选中"效果。<br>
+  · 本小样仅演示<b>标签页面打开时</b>的形态：此时四级目录关闭、由标签页面占据原左侧 560px 区域；条目区(224px)与详情区位置宽度不变。<br>
+  · 关闭标签页面（再点 🏷）后，四级目录<b>恢复显示</b>。
+</div>
+
+<div class="win">
+  <!-- 工具栏 -->
+  <div class="bar">
+    <div class="logo">🧩 PromptSprite</div>
+    <button class="tb ghost">🔒 锁定</button>
+    <button class="tb ghost">🗂 目录隐藏</button>
+    <button class="tb ghost">📂 无类条目</button>
+    <button class="tb ghost">⭐ 常用</button>
+    <button class="tb tagnew">🏷 标签</button>
+    <button class="tb ghost">✚ 新建</button>
+    <button class="tb ghost">⇩ 导入</button>
+    <button class="tb ghost">⇧ 导出</button>
+    <button class="tb ghost">⚙ 设置</button>
+    <div class="searchbox">
+      <input value="" placeholder="搜索提示词（匹配全部字段）">
+      <div class="mag">🔍</div>
+    </div>
+  </div>
+
+  <!-- 主体 -->
+  <div class="body">
+    <!-- 左：标签页面（替换四级目录区域，560px） -->
+    <div class="tagpage">
+      <div class="tp-head">
+        <div class="tp-title">
+          <h3>🏷 标签页面</h3>
+          <div class="seg">
+            <button id="bCloud" class="on" onclick="showCloud()">标签云</button>
+            <button id="bList" onclick="showList()">列表</button>
+          </div>
+        </div>
+        <div class="tp-row">
+          <input placeholder="搜索标签…">
+          <button class="mini p">＋ 新建标签</button>
+        </div>
+      </div>
+
+      <div class="sel-bar">
+        <span class="lab">已选：</span>
+        <span class="chip" style="background:#5b8def">写实 <span class="x">×</span></span>
+        <span class="chip" style="background:#c9709a">电影感 <span class="x">×</span></span>
+        <div class="logic">
+          <button class="on">且（同时包含）</button>
+          <button>或（任一包含）</button>
+        </div>
+      </div>
+
+      <!-- 标签云 -->
+      <div class="tp-main" id="paneCloud">
+        <div id="cloud" class="cloud"></div>
+      </div>
+
+      <!-- 列表 + 计数徽标 -->
+      <div class="tp-main hidden" id="paneList">
+        <div class="list">
+          <div class="hd">
+            <span style="width:14px"></span>
+            <span style="flex:1">标签名称</span>
+            <span>条目数 ▾</span>
+          </div>
+          <div id="listrows"></div>
+        </div>
+      </div>
+
+      <div class="tp-foot">
+        <button class="mini gray">重命名</button>
+        <button class="mini gray">合并…</button>
+        <button class="mini gray">删除</button>
+        <button class="mini gray">清理未使用</button>
+        <span class="hint">选中标签 → 条目区即时过滤</span>
+      </div>
+    </div>
+
+    <!-- 中：条目区 -->
+    <div class="entries">
+      <div class="hd">条目<small>标签：写实 ∧ 电影感（12 条）</small></div>
+      <div class="it sel">CCD street snap doll girl<div class="sub">写实 · 电影感 · 胶片</div></div>
+      <div class="it">Windy meadow fine-art portrait<div class="sub">写实 · 电影感</div></div>
+      <div class="it">Boyfriend POV photography style<div class="sub">电影感 · 人像</div></div>
+      <div class="it">Rainy neon Tokyo alley<div class="sub">写实 · 赛博朋克</div></div>
+      <div class="it">Golden hour beach silhouette<div class="sub">写实 · 电影感 · 长曝光</div></div>
+      <div class="it">Vintage film grain portrait<div class="sub">胶片 · 人像</div></div>
+    </div>
+
+    <!-- 右：详情区 -->
+    <div class="detail">
+      <div class="card">
+        <div class="state">
+          <b>详情 · 精简模式</b><span class="sp"></span>
+          <span style="font-size:11px;color:var(--gray)">（②~⑦ 默认折叠，展开/收起用本开关或标题条"展开"）</span>
+          <button class="tb ghost" style="height:28px">⏵ 显示全部字段</button>
+        </div>
+
+        <!-- ① 条目名称 -->
+        <div class="fld name-fld">
+          <div class="lb">① 条目名称</div>
+          <div class="bx">CCD street snap doll girl</div>
+        </div>
+
+        <!-- 🏷 标签区块（本次新增） -->
+        <div class="fld tag-fld">
+          <div class="lb">🏷 标签</div>
+          <div class="tagpicker">
+            <span class="chip" style="background:#5b8def">写实 <span class="x">×</span></span>
+            <span class="chip" style="background:#c9709a">电影感 <span class="x">×</span></span>
+            <span class="chip" style="background:#e0a800">胶片 <span class="x">×</span></span>
+            <input placeholder="输入标签，回车新建（自动补全）">
+          </div>
+        </div>
+
+        <!-- ②~⑦ 折叠条 -->
+        <div class="group-bar">📋 ②~⑦ 详情信息　<span style="color:#2E8B57">● 4/6 项有内容</span><span class="sp"></span><button class="mini">展开</button></div>
+
+        <div class="fld" style="border-color:#d0e3d8;background:#edf6f0">
+          <div class="lb" style="color:#1f7a50">⑧ 中文版提示词</div>
+          <div class="bx">胶片质感的街头抓拍，玩偶女孩特写，柔和自然光……（可展开）</div>
+        </div>
+        <div class="fld" style="border-color:#ccdcea;background:#ecf3fb">
+          <div class="lb" style="color:#2565b0">⑨ 英文版提示词</div>
+          <div class="bx">CCD film grain street snap, doll girl close-up, soft natural light…（可展开）</div>
+        </div>
+        <div class="fld" style="border-color:#e2d0ea;background:#f6eefa">
+          <div class="lb" style="color:#7d46a0">⑩ 图像获取方案</div>
+          <div class="bx">https://cdn.aiistudio.com/twitter/2081700140545696169/0.jpg　[打开]</div>
+        </div>
+      </div>
+
+      <!-- 底部常驻栏：🗂 → 🏷 → 💬 -->
+      <div class="foot">
+        <div class="sq dir" title="打开/关闭四级目录">🗂</div>
+        <div class="sq tag" title="打开/关闭标签页面">🏷</div>
+        <div class="sq tip" title="打开/关闭浮动提示窗口">💬</div>
+        <div class="r">
+          <div class="b cyan">🕒 新增历史</div>
+          <div class="b gray">♻ 删除历史 / 回收站</div>
+          <div class="b red">🗑 删除当前条目</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 说明 -->
+<div class="spec">
+  <h4>一、位置与配色（对应报告 V3 第 6.2 节）</h4>
+  <table>
+    <tr><th style="width:170px">元素</th><th>位置</th><th>状态／配色</th></tr>
+    <tr><td>工具栏「🏷 标签」</td><td>“⭐ 常用”右侧（插入为第 5 个命令按钮，其后按钮顺移）</td><td>打开标签页面；<span class="swatch" style="background:#7A4FBF"></span>紫＝打开</td></tr>
+    <tr><td>详情区左下「🏷」快捷按钮</td><td>“🗂 打开/关闭四级目录”与“💬 打开/关闭浮动提示”<b>之间</b></td><td><span class="swatch" style="background:#7A4FBF"></span>紫 #7A4FBF＝标签页面已打开　<span class="swatch" style="background:#E08A00"></span>橙 #E08A00＝已关闭</td></tr>
+    <tr><td>标签页面区域</td><td>原左侧四级目录区域（560px＝112+112+168+168），条目区 224px 与详情区位置宽度不变</td><td>与四级目录<b>互斥</b>；关闭后目录恢复显示</td></tr>
+  </table>
+
+  <h4>二、标签页面内容</h4>
+  <table>
+    <tr><th style="width:150px">区块</th><th>说明</th></tr>
+    <tr><td>顶部</td><td>标签搜索框；“标签云 / 列表”呈现方式切换（记住上次选择）；“＋ 新建标签”</td></tr>
+    <tr><td>已选栏</td><td>已选标签 chips（可 ×移除）；“且 / 或”逻辑切换</td></tr>
+    <tr><td>标签云</td><td>按条目计数分 <b>3~5 档字号/字重</b>；颜色＝按名称哈希分配的柔和色；悬停显示“标签名（N 条）”；点击选中（选中加蓝色描边）</td></tr>
+    <tr><td>列表 + 计数徽标</td><td>每行：复选框 + 色点 + 标签名 + <b>条目数徽标</b>；可按名称/计数排序；多选</td></tr>
+    <tr><td>底部管理</td><td>重命名 / 合并… / 删除 / 清理未使用（未选中时置灰）</td></tr>
+  </table>
+
+  <h4>三、交互链路</h4>
+  选中标签（或组合）→ 条目区即时列出<b>所有带该标签的条目（跨分类）</b>→ 点击任一条目名称 → 详情区显示该条目详情（复用现有详情渲染）。<br>
+  搜索框支持 <b>#标签名</b> 语法（如 <code>#写实 电影</code>），可与关键词组合查询。
+
+  <h4>四、条目卡片是否显示标签（定案：默认关）</h4>
+  默认不在条目卡片显示 chips（条目区仅 224px，避免拥挤）；如需可在“设置”中开启“在条目处显示标签”，开启后<b>条目区不自动加宽</b>，超长截断、悬浮查看。上图中条目项下方的小字即为“开启后”的效果示意。
+
+  <h4>五、待你确认的小样细节</h4>
+  ① 标签云字号档位（本小样用 4 档：12/15/19/24px）是否合适；② 标签云与列表的柔和配色（本小样为示例值）；③ “且/或”默认值（本小样默认“且”）；④ 标签页面内是否需要“标签总览统计”（如标签总数/已使用数）。以上均可在施工时按实际呈现调整。
+</div>
+
+<script>
+/* 示例标签（名字, 条目数） */
+const TAGS = [
+  ["写实",186],["电影感",142],["人像",128],["风景",96],["赛博朋克",64],
+  ["复古",58],["日系",52],["3D渲染",48],["插画",44],["水彩",38],
+  ["油画",34],["素描",30],["像素风",26],["极简",24],["科幻",22],
+  ["梦幻",20],["胶片",18],["时尚",16],["产品",14],["建筑",13],
+  ["动物",12],["美食",11],["国风",10],["蒸汽波",9],["莫兰迪",8],
+  ["概念艺术",8],["动漫",7],["长曝光",6],["微距",5],["黑白",5]
+];
+const SOFT = ["#5b8def","#c9709a","#e0a800","#2E8B57","#7A4FBF","#1f6f8f","#8a6d3b","#4a7c59","#a04a6c","#3d7ea6"];
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+function colorOf(n){return SOFT[hash(n)%SOFT.length];}
+const SEL = new Set(["写实","电影感"]);
+
+function tier(n){ if(n>=100)return 24; if(n>=40)return 19; if(n>=15)return 15; return 12; }
+
+function renderCloud(){
+  const box=document.getElementById("cloud");
+  box.innerHTML="";
+  TAGS.forEach(([name,n])=>{
+    const s=document.createElement("span");
+    s.textContent=name;
+    s.style.fontSize=tier(n)+"px";
+    s.style.fontWeight=n>=100?"700":(n>=40?"600":"400");
+    s.style.color=colorOf(name);
+    s.title=name+"（"+n+" 条）";
+    if(SEL.has(name)) s.className="sel";
+    s.onclick=()=>{ if(SEL.has(name))SEL.delete(name); else SEL.add(name); renderCloud(); renderList(); };
+    box.appendChild(s);
+  });
+}
+function renderList(){
+  const box=document.getElementById("listrows");
+  box.innerHTML="";
+  const sorted=[...TAGS].sort((a,b)=>b[1]-a[1]);
+  sorted.forEach(([name,n])=>{
+    const row=document.createElement("div");
+    row.className="row"+(SEL.has(name)?" sel":"");
+    row.innerHTML='<input type="checkbox" '+(SEL.has(name)?"checked":"")+'>'
+      +'<span class="dot" style="background:'+colorOf(name)+'"></span>'
+      +'<span>'+name+'</span>'
+      +'<span class="badge">'+n+'</span>';
+    row.onclick=(e)=>{ if(e.target.tagName!=="INPUT"){ if(SEL.has(name))SEL.delete(name); else SEL.add(name); renderCloud(); renderList(); } };
+    box.appendChild(row);
+  });
+}
+function showCloud(){
+  document.getElementById("paneCloud").classList.remove("hidden");
+  document.getElementById("paneList").classList.add("hidden");
+  document.getElementById("bCloud").classList.add("on");
+  document.getElementById("bList").classList.remove("on");
+}
+function showList(){
+  document.getElementById("paneList").classList.remove("hidden");
+  document.getElementById("paneCloud").classList.add("hidden");
+  document.getElementById("bList").classList.add("on");
+  document.getElementById("bCloud").classList.remove("on");
+}
+renderCloud(); renderList();
+</script>
+</body>
+</html>

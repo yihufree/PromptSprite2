@@ -1,0 +1,290 @@
+{
+  "version": 2,
+  "exported_at": "2026-08-18 21:43:02",
+  "source": "StylePile + Sketch-AI（手绘插画补充）",
+  "domains": [
+    {
+      "name": "图像",
+      "sort_order": 2
+    }
+  ],
+  "domain_links": {
+    "图像": [
+      "手绘插画"
+    ]
+  },
+  "categories": [
+    {
+      "parent": null,
+      "name": "手绘插画",
+      "sort_order": 25
+    },
+    {
+      "parent": "手绘插画",
+      "name": "插画方向关键词",
+      "sort_order": 4
+    },
+    {
+      "parent": "手绘插画",
+      "name": "素描生成示例",
+      "sort_order": 5
+    }
+  ],
+  "entries": [
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "1. Illustration",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Illustration",
+      "prompt_cn": "",
+      "prompt_en": "Illustration",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Illustration.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "2. Detailed illustration",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Detailed illustration",
+      "prompt_cn": "",
+      "prompt_en": "Detailed illustration",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Detailed%20illustration.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "3. Simple illustration",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Simple illustration",
+      "prompt_cn": "",
+      "prompt_en": "Simple illustration",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Simple%20illustration.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "4. Rough sketch",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Rough sketch",
+      "prompt_cn": "",
+      "prompt_en": "Rough sketch",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Rough%20sketch.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "5. Sketch",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Sketch",
+      "prompt_cn": "",
+      "prompt_en": "Sketch",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Sketch.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "6. Sketched",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Sketched",
+      "prompt_cn": "",
+      "prompt_en": "Sketched",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Sketched.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "7. Technical illustration",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Technical illustration",
+      "prompt_cn": "",
+      "prompt_en": "Technical illustration",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Technical%20illustration.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "8. Graphic novel",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Graphic novel",
+      "prompt_cn": "",
+      "prompt_en": "Graphic novel",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Graphic%20novel.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "9. Visual novel",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Visual novel",
+      "prompt_cn": "",
+      "prompt_en": "Visual novel",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Visual%20novel.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "10. Cel shaded",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Cel shaded",
+      "prompt_cn": "",
+      "prompt_en": "Cel shaded",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Cel%20shaded.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "插画方向关键词"
+      ],
+      "name": "11. Cel shading",
+      "intro": "SD 风格方向关键词（StylePile），可与其他提示词组合使用。",
+      "origin": "https://github.com/some9000/StylePile",
+      "features": "来源：some9000/StylePile（SD 风格提示词扩展）",
+      "scenes": "插画/素描/漫画风格关键词",
+      "works": "",
+      "image_desc": "Cel shading",
+      "prompt_cn": "",
+      "prompt_en": "Cel shading",
+      "image_plan": "https://github.com/some9000/StylePile/blob/main/StylePile/Directions/Cel%20shading.jpg?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "素描生成示例"
+      ],
+      "name": "素描-山间木屋风景",
+      "intro": "AI Sketch Generator 示例提示词（Sketch/Line Art/Minimalist/Hand Drawn 风格）",
+      "origin": "https://github.com/vitthalsawant/Sketch-AI",
+      "features": "来源：vitthalsawant/Sketch-AI（AI 素描生成 web 应用）",
+      "scenes": "素描、线稿、极简、手绘风格图像生成",
+      "works": "",
+      "image_desc": "素描-山间木屋风景",
+      "prompt_cn": "",
+      "prompt_en": "A serene mountain landscape with a small cabin and pine trees",
+      "image_plan": "",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "素描生成示例"
+      ],
+      "name": "素描-凝望地平线的女子",
+      "intro": "AI Sketch Generator 示例提示词（Sketch/Line Art/Minimalist/Hand Drawn 风格）",
+      "origin": "https://github.com/vitthalsawant/Sketch-AI",
+      "features": "来源：vitthalsawant/Sketch-AI（AI 素描生成 web 应用）",
+      "scenes": "素描、线稿、极简、手绘风格图像生成",
+      "works": "",
+      "image_desc": "素描-凝望地平线的女子",
+      "prompt_cn": "",
+      "prompt_en": "Portrait of a young woman with flowing hair looking at the horizon",
+      "image_plan": "",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "素描生成示例"
+      ],
+      "name": "素描-未来都市天际线",
+      "intro": "AI Sketch Generator 示例提示词（Sketch/Line Art/Minimalist/Hand Drawn 风格）",
+      "origin": "https://github.com/vitthalsawant/Sketch-AI",
+      "features": "来源：vitthalsawant/Sketch-AI（AI 素描生成 web 应用）",
+      "scenes": "素描、线稿、极简、手绘风格图像生成",
+      "works": "",
+      "image_desc": "素描-未来都市天际线",
+      "prompt_cn": "",
+      "prompt_en": "A futuristic cityscape with flying vehicles and tall skyscrapers",
+      "image_plan": "",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "素描生成示例"
+      ],
+      "name": "素描-复古相机静物",
+      "intro": "AI Sketch Generator 示例提示词（Sketch/Line Art/Minimalist/Hand Drawn 风格）",
+      "origin": "https://github.com/vitthalsawant/Sketch-AI",
+      "features": "来源：vitthalsawant/Sketch-AI（AI 素描生成 web 应用）",
+      "scenes": "素描、线稿、极简、手绘风格图像生成",
+      "works": "",
+      "image_desc": "素描-复古相机静物",
+      "prompt_cn": "",
+      "prompt_en": "A still life composition with a vintage camera, books, and a cup of coffee",
+      "image_plan": "",
+      "is_favorite": 0
+    }
+  ]
+}

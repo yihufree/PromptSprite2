@@ -20,6 +20,7 @@ fetcher.py - 联网抓取层（第 5 期 T2 联网抓取 · 5-a）
 """
 import base64
 import gzip
+import ipaddress
 import json
 import os
 import re
@@ -107,22 +108,89 @@ def _new_result(url: str, channel: str = "direct") -> dict:
             "blocked_hint": False, "channel": channel}
 
 
-def fetch_url(url: str, *, headers: Optional[dict] = None,
-              timeout: float = DEFAULT_TIMEOUT,
-              max_bytes: int = DEFAULT_MAX_BYTES,
-              retries: int = 1) -> dict:
-    """抓取 URL 文本；返回结果字典（见模块头注释）。
+class _BlockedURLError(Exception):
+    """内部异常：目标地址被安全策略拦截（非公网地址或重定向到非法地址）。"""
 
-    - 仅允许 http/https；headers 可覆盖 User-Agent（默认浏览器 UA）并追加 Referer/Cookie 等；
-    - 超时或临时网络错误按 `retries` 重试；体积超过 `max_bytes` 立即中止（不落盘、不缓存）；
-    - 失败必带 `error`（中文可读）与 `error_kind`（scheme/http/timeout/network/too_big/decode/unknown）。
+
+def _is_public_ip(ip_text: str) -> bool:
+    """2026-12-15（P0-6①）：判断 IP 是否为公网可路由地址（排除私网/回环/链路本地/组播/保留/未指定）。"""
+    try:
+        ip = ipaddress.ip_address(str(ip_text or "").strip().strip("[]"))
+    except ValueError:
+        return False
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast
+            or ip.is_reserved or ip.is_unspecified):
+        return False
+    return bool(getattr(ip, "is_global", False))
+
+
+def _check_target_url(url: str, *, allow_private: bool = False) -> str:
+    """2026-12-15（P0-6①）：校验目标 URL 协议与主机地址；返回中文错误原因，安全则返回 ""。
+
+    - 仅允许 http/https 且必须含主机名；
+    - 未放开 allow_private 时解析主机全部地址，任一为非公网地址（私网/回环/链路本地/保留等）即拦截，
+      防止抓取的链接/网页把请求引向本机或内网服务（SSRF）；
+    - DNS 解析失败返回 ""（交由后续实际请求按网络错误处理）。
     """
-    res = _new_result(url)
     parts = urllib.parse.urlsplit(url or "")
     if parts.scheme.lower() not in _ALLOWED_SCHEMES or not parts.netloc:
-        res.update(error=f"仅支持 http/https 链接（当前：{parts.scheme or '空'}）",
-                   error_kind="scheme")
-        return res
+        return f"仅支持 http/https 链接（当前：{parts.scheme or '空'}）"
+    if allow_private:
+        return ""
+    host = parts.hostname or ""
+    if not host:
+        return "链接缺少主机名"
+    try:
+        port = parts.port or (443 if parts.scheme.lower() == "https" else 80)
+    except ValueError:
+        return "链接端口不合法"
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except OSError:
+        return ""
+    addrs = []
+    for info in infos:
+        try:
+            addrs.append(info[4][0])
+        except Exception:
+            continue
+    for a in addrs:
+        if not _is_public_ip(a):
+            return f"已阻止访问非公网地址（{host} → {a}）"
+    return ""
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """2026-12-15（P0-6①）：重定向目标二次校验，防止公网链接 302 跳到内网/非法协议。"""
+
+    def __init__(self, *, allow_private: bool = False):
+        super().__init__()
+        self._allow_private = bool(allow_private)
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        err = _check_target_url(newurl, allow_private=self._allow_private)
+        if err:
+            raise _BlockedURLError(f"重定向被阻止：{err}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _request_raw_bytes(url: str, *, headers: Optional[dict] = None,
+                       timeout: float = DEFAULT_TIMEOUT,
+                       max_bytes: int = DEFAULT_MAX_BYTES,
+                       retries: int = 1,
+                       allow_private: bool = False) -> Tuple[dict, bytes, str]:
+    """2026-12-15（P0-6①/②，从 fetch_url 抽取）：校验并发起请求，读取原始（未解压）字节。
+
+    返回 (结果字典, 原始字节, Content-Encoding)。失败时字节为空、结果字典含 error/error_kind。
+    """
+    res = _new_result(url)
+    err = _check_target_url(url, allow_private=allow_private)
+    if err:
+        kind = "scheme" if err.startswith("仅支持") else "blocked"
+        res.update(error=err, error_kind=kind)
+        return res, b"", ""
 
     hdrs = {"User-Agent": DEFAULT_UA, "Accept": DEFAULT_ACCEPT,
             "Accept-Encoding": "gzip, deflate",     # 省流量；本模块自行解压
@@ -131,11 +199,12 @@ def fetch_url(url: str, *, headers: Optional[dict] = None,
         if v:
             hdrs[str(k)] = str(v)
 
+    opener = urllib.request.build_opener(_SafeRedirectHandler(allow_private=allow_private))
     last_error, last_kind, last_status = "", "unknown", 0
     for attempt in range(max(1, int(retries) + 1)):
         try:
             req = urllib.request.Request(url, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with opener.open(req, timeout=timeout) as resp:
                 status = getattr(resp, "status", 200) or 200
                 ctype = resp.headers.get("Content-Type", "") or ""
                 cenc = resp.headers.get("Content-Encoding", "") or ""
@@ -146,13 +215,13 @@ def fetch_url(url: str, *, headers: Optional[dict] = None,
                                content_type=ctype, bytes=len(raw),
                                error=f"内容过大（>{max_bytes // 1024 // 1024}MB），已中止",
                                error_kind="too_big")
-                    return res
-            data = _decompress(raw, cenc)
-            text, enc = _decode_bytes(data, _header_charset(ctype))
+                    return res, b"", ""
             res.update(ok=True, url=url, final_url=final_url, status=status,
-                       content_type=ctype, encoding=enc, text=text, bytes=len(data),
-                       error="", error_kind="", blocked_hint=_looks_blocked(text))
-            return res
+                       content_type=ctype, bytes=len(raw))
+            return res, raw, cenc
+        except _BlockedURLError as exc:
+            last_error, last_kind = str(exc), "blocked"
+            break
         except urllib.error.HTTPError as exc:
             last_status = int(getattr(exc, "code", 0) or 0)
             last_error = f"HTTP {last_status} {getattr(exc, 'reason', '')}".strip()
@@ -181,6 +250,51 @@ def fetch_url(url: str, *, headers: Optional[dict] = None,
         if attempt < retries:
             continue
     res.update(error=last_error or "抓取失败", error_kind=last_kind, status=last_status)
+    return res, b"", ""
+
+
+def fetch_url(url: str, *, headers: Optional[dict] = None,
+              timeout: float = DEFAULT_TIMEOUT,
+              max_bytes: int = DEFAULT_MAX_BYTES,
+              retries: int = 1,
+              allow_private: bool = False) -> dict:
+    """抓取 URL 文本；返回结果字典（见模块头注释）。
+
+    - 仅允许 http/https；headers 可覆盖 User-Agent（默认浏览器 UA）并追加 Referer/Cookie 等；
+    - 超时或临时网络错误按 `retries` 重试；体积超过 `max_bytes` 立即中止（不落盘、不缓存）；
+    - 失败必带 `error`（中文可读）与 `error_kind`（scheme/http/timeout/network/too_big/decode/blocked/unknown）；
+    - 2026-12-15（P0-6①）：默认拒绝私网/回环/链路本地等非公网目标，并校验重定向目标；
+      本地自测可显式传 `allow_private=True`。
+    """
+    res, raw, cenc = _request_raw_bytes(url, headers=headers, timeout=timeout,
+                                        max_bytes=max_bytes, retries=retries,
+                                        allow_private=allow_private)
+    if not res.get("ok"):
+        return res
+    data = _decompress(raw, cenc)
+    text, enc = _decode_bytes(data, _header_charset(res.get("content_type", "")))
+    res.update(encoding=enc, text=text, bytes=len(data), blocked_hint=_looks_blocked(text))
+    return res
+
+
+def fetch_binary(url: str, *, headers: Optional[dict] = None,
+                 timeout: float = DEFAULT_TIMEOUT,
+                 max_bytes: int = DEFAULT_MAX_BYTES,
+                 retries: int = 1,
+                 allow_private: bool = False) -> dict:
+    """下载二进制资源（如图片）；返回与 fetch_url 同构的结果字典，额外含 `data`（bytes）。
+
+    2026-12-15（P0-6②）：与 fetch_url 共用同一套安全策略（协议白名单、私网/重定向校验、
+    体积上限、超时重试、失败分类），供图片下载等二进制场景使用，不做文本解码。
+    """
+    res, raw, cenc = _request_raw_bytes(url, headers=headers, timeout=timeout,
+                                        max_bytes=max_bytes, retries=retries,
+                                        allow_private=allow_private)
+    if not res.get("ok"):
+        res.update(data=b"", text="", encoding="", blocked_hint=False)
+        return res
+    data = _decompress(raw, cenc)
+    res.update(data=data, text="", encoding="", bytes=len(data), blocked_hint=False)
     return res
 
 
@@ -557,6 +671,12 @@ def _fetcher_selftest() -> None:      # pragma: no cover - 自测
                 if ref:
                     return self._send(MD.encode(), "text/markdown; charset=utf-8")
                 return self._send(b"forbidden", code=403)
+            if path == "/redir":                  # 2026-12-15（P0-6①）：本地重定向测试用
+                self.send_response(302)
+                self.send_header("Location", "/table.html")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             return self._send(b"nope", code=404)
 
     class _Srv(http.server.ThreadingHTTPServer):
@@ -567,49 +687,83 @@ def _fetcher_selftest() -> None:      # pragma: no cover - 自测
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{port}"
+
+    # 2026-12-15（P0-6①）：本地自测服务在 127.0.0.1，默认已被私网拦截策略阻止；
+    #   自测统一显式 allow_private=True 放行本地回环，另用 fetch_url(默认参数) 验证拦截生效。
+    def _lf(url, **kw):
+        kw.setdefault("allow_private", True)
+        return fetch_url(url, **kw)
+
     try:
         # ---- 1. 正常抓取 + 源类型判定 ----
-        r = fetch_url(f"{base}/table.html")
+        r = _lf(f"{base}/table.html")
         assert r["ok"] and r["status"] == 200 and "甲" in r["text"] and r["bytes"] > 0
         assert detect_source_kind(r["final_url"], r["content_type"], r["text"]) == "html"
-        r_md = fetch_url(f"{base}/readme.md")
+        r_md = _lf(f"{base}/readme.md")
         assert detect_source_kind(f"{base}/readme.md", r_md["content_type"], r_md["text"]) == "markdown"
-        r_csv = fetch_url(f"{base}/data.csv")
+        r_csv = _lf(f"{base}/data.csv")
         assert detect_source_kind(f"{base}/data.csv", r_csv["content_type"], r_csv["text"]) == "csv"
-        r_js = fetch_url(f"{base}/a.json")
+        r_js = _lf(f"{base}/a.json")
         assert detect_source_kind(f"{base}/a.json", r_js["content_type"], r_js["text"]) == "json"
 
         # ---- 2. gzip 自动解压 ----
-        r_gz = fetch_url(f"{base}/gz.html")
+        r_gz = _lf(f"{base}/gz.html")
         assert r_gz["ok"] and "<table>" in r_gz["text"]
 
         # ---- 3. 体积上限 ----
-        r_big = fetch_url(f"{base}/big.txt", max_bytes=1000)
+        r_big = _lf(f"{base}/big.txt", max_bytes=1000)
         assert (not r_big["ok"]) and r_big["error_kind"] == "too_big"
 
         # ---- 4. 超时（重试 0 次，避免测试过慢）----
-        r_to = fetch_url(f"{base}/slow", timeout=0.4, retries=0)
+        r_to = _lf(f"{base}/slow", timeout=0.4, retries=0)
         assert (not r_to["ok"]) and r_to["error_kind"] == "timeout"
 
         # ---- 5. 404 → http 错误（不重试）----
-        r_404 = fetch_url(f"{base}/e404")
+        r_404 = _lf(f"{base}/e404")
         assert (not r_404["ok"]) and r_404["status"] == 404 and r_404["error_kind"] == "http"
 
         # ---- 6. 反爬拦截页 → ok=True 但 blocked_hint=True ----
-        r_blk = fetch_url(f"{base}/blocked.html")
+        r_blk = _lf(f"{base}/blocked.html")
         assert r_blk["ok"] and r_blk["blocked_hint"] is True
 
         # ---- 7. 自定义头：内置 UA 满足 /need-ua；Referer 满足 /need-ref ----
-        assert fetch_url(f"{base}/need-ua")["ok"] is True
-        assert fetch_url(f"{base}/need-ref")["ok"] is False            # 无 Referer → 403
-        r_ref = fetch_url(f"{base}/need-ref", headers={"Referer": base + "/"})
+        assert _lf(f"{base}/need-ua")["ok"] is True
+        assert _lf(f"{base}/need-ref")["ok"] is False            # 无 Referer → 403
+        r_ref = _lf(f"{base}/need-ref", headers={"Referer": base + "/"})
         assert r_ref["ok"] is True and "一级" in r_ref["text"]
-        r_cookie = fetch_url(f"{base}/need-ref", headers={"Cookie": "a=1", "Referer": base})
+        r_cookie = _lf(f"{base}/need-ref", headers={"Cookie": "a=1", "Referer": base})
         assert r_cookie["ok"] is True
 
         # ---- 8. 非 http/https 直接拒绝 ----
         r_sch = fetch_url("file:///C:/windows/win.ini")
         assert (not r_sch["ok"]) and r_sch["error_kind"] == "scheme"
+
+        # ---- 8b. 2026-12-15（P0-6①/②）：私网/回环拦截、重定向校验、二进制下载 ----
+        r_loc = fetch_url(f"{base}/table.html")                 # 默认不允许私网 → 本地地址被拦
+        assert (not r_loc["ok"]) and r_loc["error_kind"] == "blocked"
+        r_lan = fetch_url("http://10.0.0.1/x")
+        assert (not r_lan["ok"]) and r_lan["error_kind"] == "blocked"
+        r_meta = fetch_url("http://169.254.169.254/latest/meta-data")
+        assert (not r_meta["ok"]) and r_meta["error_kind"] == "blocked"
+        assert _is_public_ip("8.8.8.8") is True and _is_public_ip("127.0.0.1") is False
+        assert _is_public_ip("192.168.1.1") is False and _is_public_ip("::1") is False
+        # 重定向目标校验：公网/默认策略下跳到回环地址必须被拦截
+        _h = _SafeRedirectHandler(allow_private=False)
+        try:
+            _h.redirect_request(None, None, 302, "Found", {},
+                                "http://127.0.0.1:8000/secret")
+            raise AssertionError("重定向到回环地址应被拦截")
+        except _BlockedURLError:
+            pass
+        # 放行私网时本地重定向可正常跟随
+        r_redir = _lf(f"{base}/redir")
+        assert r_redir["ok"] and "甲" in r_redir["text"]
+        # 二进制下载接口（不解码文本、带安全校验）
+        r_bin = fetch_binary(f"{base}/table.html", allow_private=True)
+        assert r_bin["ok"] and isinstance(r_bin["data"], bytes) and "甲".encode() in r_bin["data"]
+        assert r_bin["text"] == "" and r_bin["bytes"] == len(r_bin["data"])
+        r_bin_blk = fetch_binary(f"{base}/table.html")
+        assert (not r_bin_blk["ok"]) and r_bin_blk["error_kind"] == "blocked" and r_bin_blk["data"] == b""
 
         # ---- 9. GitHub 链接解析与 raw 归一 ----
         o, rp, rf, p = github_owner_repo("https://github.com/freestylefly/awesome-gpt-image-2/blob/main/docs/gallery.md")
@@ -724,7 +878,8 @@ def _fetcher_selftest() -> None:      # pragma: no cover - 自测
                      "type": "file"}], [x["path"] for x in many] + ["d/tail.md"])["errors"])
 
         print("[抓取层] 本地服务抓取（HTML/MD/CSV/JSON·gzip·限额·超时·404·拦截页识别·UA/Referer/Cookie）/"
-              "协议白名单/GitHub 链接解析与 raw 归一/多通道降级（raw→contents→blob）/目录列举/"
+              "协议白名单/私网与重定向校验/二进制下载/GitHub 链接解析与 raw 归一/"
+              "多通道降级（raw→contents→blob）/目录列举/"
               "层级名清洗/链接补全/层级列猜测/批量规格（目录判定·默认勾选·限额） 通过")
     finally:
         srv.shutdown()

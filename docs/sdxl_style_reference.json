@@ -1,0 +1,2345 @@
+{
+  "version": 2,
+  "exported_at": "2026-08-18 21:41:52",
+  "source": "roblaughter/style-reference (SDXL Style Reference 145 styles)",
+  "domains": [
+    {
+      "name": "图像",
+      "sort_order": 2
+    }
+  ],
+  "domain_links": {
+    "图像": [
+      "SDXL摄影风格参考"
+    ]
+  },
+  "categories": [
+    {
+      "parent": null,
+      "name": "SDXL摄影风格参考",
+      "sort_order": 26
+    }
+  ],
+  "entries": [
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "1. Urban Reflections Pensive Portrait",
+      "intro": "主体提示词：a person seen through glass reflections in a city\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Urban Reflections Pensive Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(glass reflections photo:1.4), (light streaks:1.4), (vibrant colors mixed with muted tones:1.2), (close-up:1.2), (pensive look:1.2), high contrast, natural light, high detail, sharp focus, expressive, moody, atmospheric, dramatic, deep shadows, soft highlights, textured reflections, urban setting, introspective, melancholic, sophisticated, bold, artistic, captivating, 50mm lens, f/1.8, evocative, cinematic, intense",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/703.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "2. Vibrant Autumn Landscape",
+      "intro": "主体提示词：a vibrant autumn landscape with waterfalls and colorful foliage\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Autumn Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant autumn landscape photo:1.4), (dramatic lighting:1.2), (rich colors:1.2), (high contrast:1.2), dynamic sky, intricate details, natural light, wide-angle, cascading waterfalls, vibrant foliage, soft shadows, 24mm lens, f/5.6, atmospheric, serene, evocative, majestic, textured, scenic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/576.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "3. Double Exposure Color Portrait",
+      "intro": "主体提示词：a woman in profile with double exposure effects\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Double Exposure Color Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(double exposure portrait photo:1.4), (primary color tones:1.2), (underexposed:1.2), (matte finish:1.2), light leaks, high detail, soft focus, natural light, dynamic lighting, expressive, artistic, ethereal, contemplative, serene, 85mm lens, f/1.8, vibrant, layered textures, dreamy, nostalgic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/583.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "4. Floral Fantasy Portrait",
+      "intro": "主体提示词：a person with an elaborate floral headdress in a dark, dramatic setting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Floral Fantasy Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(dramatic floral portrait photo:1.4), (elaborate floral headdress:1.4), (dark background:1.2), (fantasy vibe:1.2), rich colors, high contrast, soft focus, intricate details, natural light, ethereal, expressive, intimate, elegant, vibrant blooms, cascading flowers, lush greenery, delicate petals, whimsical, romantic, dramatic shadows, medium close-up, 85mm lens, f/2.8, atmospheric, moody, evocative, luxurious, textured, artistic, surreal, detailed botanical elements, garden setting, otherworldly",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/606.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "5. Glassy Reflective Landscape",
+      "intro": "主体提示词：animals standing on a glassy reflective surface with a clear sky background and a distinct horizon line\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Glassy Reflective Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(reflective landscape photo:1.4), (glassy reflection:1.4), (clear sky background:1.2), (horizon line:1.2), natural light, high detail, sharp focus, serene, tranquil, minimalist, bright, calm, soft shadows, ethereal, wide-angle, 35mm lens, f/5.6, atmospheric, peaceful, clean composition, crisp, pure, balanced, open space",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/613.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "6. Etched Reality",
+      "intro": "主体提示词：a person with flowing hair surrounded by abstract lines\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Etched Reality",
+      "prompt_cn": "",
+      "prompt_en": "(solid black background:1.4), (etched lines:1.3), (photo-realistic:1.2), (flowing hair:1.2), abstract composition, intricate line patterns, high contrast, dynamic movement, surrealism, artistic expression, soft focus, depth and texture, luminous glow, stark visuals, monochromatic palette, enigmatic, ethereal, minimalist, modern art, fine details, bold imagery, 85mm lens, f/2.8, visually striking, conceptual, imaginative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/734.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "7. Abstract Artistic Silhouette",
+      "intro": "主体提示词：a person's silhouette with abstract, artistic overlays and vibrant colors\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Abstract Artistic Silhouette",
+      "prompt_cn": "",
+      "prompt_en": "(abstract artistic silhouette photo:1.4), (vibrant colors:1.4), (textured overlays:1.2), (mixed media effects:1.2), high contrast, ethereal lighting, surreal, expressive, dynamic composition, layered textures, rich hues, moody, atmospheric, intricate details, emotional, dreamlike, soft focus, bold, vibrant reds, deep blues, fluid brushstrokes, creative, artistic, evocative, mysterious, painterly, dramatic, 50mm lens, f/2.8, fantasy, introspective, enigmatic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/639.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "8. Ukiyo-e Landscape",
+      "intro": "主体提示词：a person in a stylized landscape with trees and water\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ukiyo-e Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(stylized ukiyo-e landscape photo:1.4), (dramatic light and shadow:1.4), (high contrast:1.2), (ethereal atmosphere:1.2), japanese nature photo, natural light, high detail, sharp focus, vibrant colors, soft focus, moody, expressive, intricate, deep shadows, soft highlights, dynamic composition, serene, poetic, textured, autumnal tones, reflective water, misty background, silhouetted trees, expansive sky, tranquil, calm, contemplative, 50mm lens, f/5.6, evocative, harmonious, nostalgic, timeless",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/660.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "9. Surreal Circular Ocean View",
+      "intro": "主体提示词：a person viewed through a circular hole with an ocean background\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surreal Circular Ocean View",
+      "prompt_cn": "",
+      "prompt_en": "(surreal portrait photo:1.4), (viewed through a circular hole:1.4), (ocean background:1.2), (monochromatic tones:1.2), high contrast, natural light, high detail, soft focus, atmospheric, moody, ethereal, expressive, deep shadows, soft highlights, minimalistic, clean lines, contemplative, mysterious, serene, stark, bold, introspective, captivating, 50mm lens, f/4, evocative, enigmatic, quiet, tranquil",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/691.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "10. Long Exposure Vibrant Silhouette",
+      "intro": "主体提示词：a silhouetted person in a long exposure shot with a vibrant sky\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Long Exposure Vibrant Silhouette",
+      "prompt_cn": "",
+      "prompt_en": "(long exposure photo:1.4), (vibrant sky:1.4), (silhouetted subject:1.2), (high contrast:1.2), dynamic composition, high detail, natural light, expressive, ethereal, atmospheric, moody, dramatic, deep shadows, soft highlights, rich colors, glowing reflections, textured, expansive, mesmerizing, bold, surreal, dreamlike, powerful, captivating, 24mm lens, f/8, evocative, enchanting, majestic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/694.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "11. Intense Monochrome Portrait",
+      "intro": "主体提示词：Abraham Lincoln\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Intense Monochrome Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(black and white portrait photo:1.4), (monochromatic:1.2), (high contrast:1.2), (close-up:1.2), low saturation, intense focus, moody, dramatic, chiaroscuro lighting, shallow depth of field, strong shadows, soft highlights, intimate framing, eye-level angle, natural light, grainy texture, 85mm lens, f/2.2, evocative, emotional intensity",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/538.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "12. Vibrant Floral Portrait",
+      "intro": "主体提示词：a 25-year-old woman with colorful flowers and fruits in her hair\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Floral Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(colorful portrait photo:1.4), (vibrant:1.2), (floral:1.2), (surreal:1.2), high saturation, close-up, elaborate headpieces, detailed patterns, vivid colors, natural light, artistic, whimsical, expressive, 50mm lens, f/2.8, fantastical, creative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/543.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "13. Abstract Surreal Portrait",
+      "intro": "主体提示词：a 25-year-old woman with colorful flowers and fruits in her hair\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Abstract Surreal Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(black and white surreal portrait photo:1.4), (abstract:1.2), (artistic:1.2), (dramatic:1.2), high contrast, monochromatic, close-up, detailed headpieces, imaginative, creative, low saturation, moody, ethereal, expressive, 85mm lens, f/2, dark background",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/544.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "14. Contemplative Window Portrait",
+      "intro": "主体提示词：a 30-year-old person with abstract, nature-inspired headpieces\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Contemplative Window Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(contemplative portrait photo:1.4), (reflective:1.2), (melancholic:1.2), (moody:1.2), muted colors, natural light, soft focus, medium close-up, through glass, introspective, solitary, quiet, 50mm lens, f/2.8, calm, serene",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/545.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "15. Vibrant Fantasy Portrait",
+      "intro": "主体提示词：a woman in a flowing red dress in a vibrant, fantasy-like environment\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Fantasy Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(surreal fantasy photo:1.4), (vibrant:1.2), (whimsical:1.2), (dreamlike:1.2), high saturation, bright colors, ethereal lighting, dynamic movement, wide-angle, imaginative, otherworldly, colorful flora, flowing fabric, 24mm lens, f/4, fantastical, enchanting",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/546.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "16. Melancholic Outdoor Portrait",
+      "intro": "主体提示词：a woman in a red dress standing near water\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Melancholic Outdoor Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(moody outdoor portrait photo:1.4), (melancholic:1.2), (atmospheric:1.2), (dreamlike:1.2), muted colors, natural light, soft focus, wide-angle, introspective, solitary, ethereal lighting, serene, misty, dramatic skies, reflective water, 35mm lens, f/2.8, contemplative, calm",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/547.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "17. Cinematic Nighttime Urban Portrait",
+      "intro": "主体提示词：a woman standing alone in a dimly lit parking lot at night\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Cinematic Nighttime Urban Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(nighttime urban portrait photo:1.4), (cinematic:1.2), (noir:1.2), (moody:1.2), low light, high contrast, soft grain, film stock, neon lighting, urban setting, reflective surfaces, soft focus, medium close-up, 50mm lens, f/1.8, nostalgic, solitary, melancholic, dramatic shadows",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/548.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "18. Retro Pastel Fashion",
+      "intro": "主体提示词：a woman in a vibrant yellow outfit standing against a colorful, modern architectural backdrop\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Retro Pastel Fashion",
+      "prompt_cn": "",
+      "prompt_en": "(colorful fashion photo:1.4), (1960s vibes:1.2), (pastel colors:1.2), (geometric:1.2), high saturation, medium close-up, natural light, bold colors, modern architecture, soft shadows, vibrant, stylish, 35mm lens, f/4, playful, retro, artistic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/550.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "19. Whimsical Smoke Landscape",
+      "intro": "主体提示词：colorful smoke bombs in various outdoor settings\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Whimsical Smoke Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(surreal landscape photo:1.4), (dreamlike:1.2), (whimsical:1.2), (vibrant colors:1.2), pastel hues, soft focus, natural light, foggy, ethereal, wide-angle, 35mm lens, f/5.6, atmospheric, mysterious, playful, serene",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/552.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "20. Neon Night Diner",
+      "intro": "主体提示词：a neon-lit diner at night\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Neon Night Diner",
+      "prompt_cn": "",
+      "prompt_en": "(nighttime urban photo:1.4), (neon lights:1.2), (retro:1.2), (moody:1.2), high contrast, soft grain, cinematic, vibrant colors, artificial light, medium close-up, nostalgic, atmospheric, 35mm lens, f/1.8, reflective surfaces, isolated, dramatic shadows",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/553.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "21. Gothic Still Life",
+      "intro": "主体提示词：a macabre still life with skulls and bones\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Gothic Still Life",
+      "prompt_cn": "",
+      "prompt_en": "(morbid still life photo:1.4), (dark:1.2), (high contrast:1.2), (vintage:1.2), black and white, dramatic lighting, detailed textures, chiaroscuro, medium close-up, antique, eerie, gothic, 50mm lens, f/2.8, somber, atmospheric, grim",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/554.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "22. Dramatic Black and White Portrait",
+      "intro": "主体提示词：a dramatic black and white close-up portrait of a woman with intricate headpiece\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dramatic Black and White Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(black and white portrait photo:1.4), (dramatic lighting:1.2), (high contrast:1.2), (artistic:1.2), chiaroscuro, close-up, soft focus, sharp details, elegant, mysterious, low-key lighting, expressive, 85mm lens, f/1.8, moody, refined",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/555.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "23. Minimalist Desolate Landscape",
+      "intro": "主体提示词：a weathered, abandoned building in a desolate landscape\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Minimalist Desolate Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(desolate landscape photo:1.4), (minimalist:1.2), (muted colors:1.2), (vintage:1.2), soft light, natural light, wide-angle, high detail, low saturation, nostalgic, melancholic, calm, 35mm lens, f/5.6, empty, serene",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/556.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "24. 1950s Black and White Street",
+      "intro": "主体提示词：a vintage car parked on a quiet street\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "1950s Black and White Street",
+      "prompt_cn": "",
+      "prompt_en": "(black and white street photo:1.4), (1950s era:1.2), (documentary:1.2), (nostalgic:1.2), high contrast, sharp details, natural light, wide-angle, candid, urban environment, quiet, serene, 50mm lens, f/4, timeless, historic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/557.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "25. Surreal Double Exposure Portrait",
+      "intro": "主体提示词：a woman's face with double exposure and motion blur effects\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surreal Double Exposure Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(surreal portrait photo:1.4), (double exposure:1.2), (motion blur:1.2), (artistic:1.2), black and white, high contrast, intricate details, soft focus, ethereal lighting, abstract, evocative, layered images, dynamic, expressive, medium close-up, 50mm lens, f/1.8, dreamlike, introspective, experimental",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/558.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "26. Vibrant Fashion Portrait",
+      "intro": "主体提示词：a woman's face with vibrant, colorful makeup and headwraps\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Fashion Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant fashion portrait photo:1.4), (high contrast:1.2), (colorful:1.2), (dramatic lighting:1.2), rich colors, intricate makeup, close-up, sharp details, natural light, bold, expressive, textured fabrics, dynamic shadows, 85mm lens, f/2.2, artistic, striking, intense",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/559.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "27. Dramatic Shadow and Highlight Portrait",
+      "intro": "主体提示词：a woman's face with dramatic shadows and bold makeup\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dramatic Shadow and Highlight Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(high contrast portrait photo:1.4), (dramatic shadows:1.2), (bold makeup:1.2), blown out highlights, high contrast black and white, red spot color, artistic, stark lighting, close-up, soft grain, expressive, rock album cover art, intense gaze, natural light, sharp details, striking, edgy, 50mm lens, f/1.8, moody, dark tones",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/563.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "28. Ethereal Pastel Landscape",
+      "intro": "主体提示词：a lone deer in a misty, pastel-colored landscape\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ethereal Pastel Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(surreal landscape photo:1.4), (ethereal:1.2), (pastel colors:1.2), (dreamlike:1.2), soft light, low contrast, high detail, natural light, muted tones, wide-angle, atmospheric, serene, tranquil, misty, 35mm lens, f/4, contemplative, minimalist, otherworldly",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/564.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "29. Dramatic Autumn Landscape",
+      "intro": "主体提示词：a dramatic autumn landscape with vibrant colors and reflections in water\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dramatic Autumn Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant landscape photo:1.4), (hdr:1.4), (dramatic lighting:1.2), (autumn colors:1.2), (high contrast:1.2), rich tones, dynamic sky, reflections, wide-angle, intricate details, natural light, moody, intense, vibrant leaves, soft shadows, 24mm lens, f/5.6, atmospheric, striking, evocative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/566.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "30. 1950s Cinematic Noir",
+      "intro": "主体提示词：a woman standing outside a 1950s diner at night\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "1950s Cinematic Noir",
+      "prompt_cn": "",
+      "prompt_en": "(black and white photo:1.4), (1950s era:1.2), (cinematic:1.2), (noir:1.2), high contrast, deep shadows, sharp details, natural light, nostalgic, dramatic lighting, medium close-up, urban setting, reflective surfaces, 50mm lens, f/2.8, atmospheric, historic, evocative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/568.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "31. Ethereal Water Portrait",
+      "intro": "主体提示词：a woman with wet hair in a natural outdoor setting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ethereal Water Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(dreamlike outdoor portrait photo:1.4), (ethereal:1.2), (water reflections:1.2), (natural light:1.2), high detail, soft focus, pastel colors, shallow depth of field, intimate, medium close-up, dynamic lighting, serene, contemplative, wet hair, bokeh, sun-dappled, glistening water droplets, 85mm lens, f/1.8, misty atmosphere, emotional, evocative, organic textures",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/570.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "32. Vibrant Double Exposure Portrait",
+      "intro": "主体提示词：a woman in a field of flowers with dramatic light effects and double exposure\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Double Exposure Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant portrait photo:1.4), (double exposure:1.2), (dramatic light effects:1.2), (rich colors:1.2), high saturation, ethereal lighting, intricate details, close-up, natural light, vibrant flowers, dynamic shadows, surreal, expressive, artistic, 85mm lens, f/1.8, dreamy, intense, layered textures, sun-dappled",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/577.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "33. Vintage Contemplative Portrait",
+      "intro": "主体提示词：a woman in a vintage room with muted pink tones, sitting and looking contemplative\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vintage Contemplative Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(vintage interior portrait photo:1.4), (muted pink tones:1.2), (soft lighting:1.2), (contemplative:1.2), natural light, high detail, soft focus, elegant, serene, medium close-up, intricate textures, calm, nostalgic, 50mm lens, f/2.8, artistic, intimate, melancholic, historic, refined",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/578.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "34. Stark Black and White Street",
+      "intro": "主体提示词：a solitary figure walking down a cobblestone street with dramatic shadows\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Stark Black and White Street",
+      "prompt_cn": "",
+      "prompt_en": "(stark black and white street photo:1.4), (high contrast:1.2), (perspective:1.2), deep shadows, natural light, intricate details, sharp focus, urban setting, dramatic lighting, cobblestone texture, silhouette, atmospheric, moody, 35mm lens, f/8, timeless, historic, evocative, reflective surfaces",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/585.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "35. Ethereal Underwater Portrait",
+      "intro": "主体提示词：a person with flowing hair and graceful posture underwater\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ethereal Underwater Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(underwater portrait photo:1.4), (flowing hair:1.2), (graceful posture:1.2), (ethereal:1.2), vibrant colors, soft lighting, high detail, natural light, soft focus, dynamic, serene, intimate, dreamy, intricate textures, 35mm lens, f/2.8, atmospheric, contemplative, evocative, artistic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/586.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "36. Cinematic Lake Portrait",
+      "intro": "主体提示词：a person sitting in a boat on a calm lake\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Cinematic Lake Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(black and white cinematic photo:1.4), (wide angle:1.2), (fisheye lens:1.2), (dramatic composition:1.2), high contrast, natural light, sharp details, serene, moody, deep shadows, textured water, atmospheric, contemplative, reflective, 24mm lens, f/4, introspective, historic, evocative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/589.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "37. Warm Vintage Café Reflection",
+      "intro": "主体提示词：a person in a retro-themed room with pastel colors and a candid expression\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Warm Vintage Café Reflection",
+      "prompt_cn": "",
+      "prompt_en": "(vintage café photo:1.4), (warm tones:1.2), (natural light:1.2), (intimate:1.2), (high contrast:1.2), muted colors, soft focus, high detail, candid, reflective, atmospheric, nostalgic, serene, cozy, dark shadows, medium close-up, 50mm lens, f/2.8, contemplative, historic, textured",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/592.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "38. Gritty Urban Contemplative Portrait",
+      "intro": "主体提示词：a child in a gritty urban alley\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Gritty Urban Contemplative Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(gritty urban documentary photo:1.4), (high contrast:1.2), (black and white:1.2), (dramatic lighting:1.2), textured walls, peeling paint, urban decay, natural light, high detail, sharp focus, expressive, intimate, raw, melancholic, deep shadows, reflective surfaces, layered reflections, emotional, moody, contemplative, medium close-up, 50mm lens, f/2.8, atmospheric, historic, gritty texture, evocative, somber, realistic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/608.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "39. Kodachrome Cool-Toned Contemplative Portrait",
+      "intro": "主体提示词：a person in a vintage setting, wearing traditional clothing, with a contemplative expression\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Kodachrome Cool-Toned Contemplative Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(vintage film photo:1.4), (Kodachrome film stock:1.4), (candid:1.2), (desaturated colors:1.2), (cool tones:1.2), natural light, high detail, soft focus, textured background, intimate, nostalgic, serene, elegant, muted palette, medium close-up, 50mm lens, f/2.8, atmospheric, contemplative, expressive, historic, timeless, calm, quiet, detailed patterns, gentle shadows, reflective, soft highlights, artistic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/603.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "40. Moody Textured Blur",
+      "intro": "主体提示词：a person in a moody, textured environment with blurred motion and water on the camera lens\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Moody Textured Blur",
+      "prompt_cn": "",
+      "prompt_en": "(moody textured photo:1.4), (blurred motion:1.2), (water on camera lens:1.2), (haze/fog:1.2), dramatic pose, high contrast, black and white, natural light, soft focus, high detail, expressive, intimate, melancholic, deep shadows, textured environment, urban setting, reflective surfaces, atmospheric, emotional, moody, contemplative, medium close-up, 50mm lens, f/2.8, artistic, evocative, somber, gritty",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/610.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "41. Dramatic Spotlight Headshot",
+      "intro": "主体提示词：a person in a dramatic pose\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dramatic Spotlight Headshot",
+      "prompt_cn": "",
+      "prompt_en": "(dramatic headshot photo:1.4), (single point lighting:1.4), (harsh spotlight:1.2), (black and white:1.2), high contrast, sharp details, natural light, deep shadows, expressive, intimate, moody, theatrical, close-up, intense gaze, strong highlights, stark, 85mm lens, f/1.8, atmospheric, evocative, raw emotion, textured background",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/616.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "42. Exaggerated Vibrant Floral Fantasy Portrait",
+      "intro": "主体提示词：a person with an intricate floral design painted on their face, surrounded by vibrant flowers and glowing colors\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Exaggerated Vibrant Floral Fantasy Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(exaggerated vibrant floral portrait photo:1.4), (intricate floral face paint:1.4), (surrounded by vibrant flowers:1.4), (glowing colors:1.2), high saturation, intense contrast, rich details, surreal, ethereal lighting, dreamlike, expressive, intimate, bold, dynamic composition, luminous hues, fantastical, whimsical, saturated blues, radiant reds, lush greens, brilliant yellows, sparkling highlights, soft shadows, 85mm lens, f/1.4, dramatic, colorful, magical, otherworldly, opulent, layered textures, artistic, striking, kaleidoscopic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/617.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "43. Vintage Street Scene",
+      "intro": "主体提示词：a person standing by a window overlooking a vintage street scene\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vintage Street Scene",
+      "prompt_cn": "",
+      "prompt_en": "(vintage street photography:1.4), (Kodachrome film stock:1.4), (Ektachrome film stock:1.4), (desaturated:1.2), natural light, high detail, soft focus, nostalgic, serene, muted tones, urban setting, reflective surfaces, rainy street, atmospheric, contemplative, medium close-up, 50mm lens, f/2.8, historic, evocative, textured, calm, quiet, cinematic, timeless",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/620.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "44. Vibrant African Documentary Portrait",
+      "intro": "主体提示词：a person in traditional African attire in an urban setting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant African Documentary Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(African documentary portrait photo:1.4), (Kodachrome film stock:1.4), (vibrant colors:1.2), (natural light:1.2), high detail, sharp focus, intimate, expressive, candid, rich textures, cultural attire, urban background, warm tones, soft shadows, medium close-up, 50mm lens, f/2.8, atmospheric, historic, evocative, authentic, bold patterns, traditional clothing, colorful, detailed, serene, contemplative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/621.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "45. Ornate Portrait",
+      "intro": "主体提示词：a person in traditional ornate attire with a richly textured, artistic background\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ornate Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(ornate portrait photo:1.4), (richly textured background:1.4), (vibrant colors:1.2), (artistic embellishments:1.2), dramatic lighting, high contrast, intricate details, elaborate patterns, traditional attire, ethereal, expressive, intimate, elegant, bold, dynamic composition, luminous hues, fantastical, whimsical, saturated reds, radiant golds, lush blues, intricate embroidery, opulent, luxurious, lavish, atmospheric, contemplative, historic, evocative, cultural richness, layered textures, 85mm lens, f/1.4, surreal, mythical, majestic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/623.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "46. Vintage Horror Portrait",
+      "intro": "主体提示词：a person with a floral headdress in a dramatic, horror-inspired pose\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vintage Horror Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(vintage horror portrait photo:1.4), (dramatic lighting:1.4), (high contrast:1.2), (black and white:1.2), intense expression, deep shadows, eerie, theatrical, exaggerated pose, moody, atmospheric, sharp details, grainy texture, haunting, unsettling, nostalgic, historic, stark, bold, textured, mysterious, dramatic shadows, chiaroscuro, 50mm lens, f/2.8, evocative, dark, vintage film style",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/624.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "47. Vibrant Beach Resort",
+      "intro": "主体提示词：a person at a vibrant, colorful beach resort with umbrellas and a pool\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Beach Resort",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant beach resort photo:1.4), (bright colors:1.4), (high saturation:1.2), (clear blue sky:1.2), natural light, high detail, sharp focus, playful, cheerful, dynamic composition, sunny, colorful umbrellas, reflective water, tropical, lively, energetic, bold, warm tones, soft shadows, beach setting, poolside, relaxed, vacation vibes, 35mm lens, f/5.6, crisp, vivid, joyful",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/626.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "48. Retro Room with Gelled Lighting",
+      "intro": "主体提示词：a person in a room\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Retro Room with Gelled Lighting",
+      "prompt_cn": "",
+      "prompt_en": "(retro room portrait photo:1.4), (gelled lighting:1.4), (dramatic lighting:1.2), (off camera flash:1.2), subject posed seated, high contrast, rich colors, intricate textures, nostalgic, moody, atmospheric, soft focus, expressive, intimate, vintage decor, teal and red hues, gobo lighting patterns, shadow play, evocative, historic, theatrical, soft shadows, detailed, 50mm lens, f/2.8, cinematic, artistic, dramatic shadows",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/628.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "49. Worn Monochrome Seascape",
+      "intro": "主体提示词：a boat on the water\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Worn Monochrome Seascape",
+      "prompt_cn": "",
+      "prompt_en": "(worn monochrome seascape photo:1.4), (vintage photographic paper:1.4), (high film grain:1.2), (scratches and wear:1.2),  high contrast, deep shadows, textured, black and white, moody, nostalgic, historic, ethereal, soft focus, dramatic, evocative, timeless, antique, aged, weathered, 35mm lens, f/8, melancholic, serene, tranquil, dark sky, reflective water",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/629.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "50. Indigenous African Dusk Portrait",
+      "intro": "主体提示词：an African indigenous person blending with nature during dusk\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Indigenous African Dusk Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(indigenous African portrait photo:1.4), (blending with nature:1.4), (dusk lighting:1.2), (golden hour:1.2), high detail, natural light, soft focus, rich colors, atmospheric, expressive, intimate, cultural attire, textured background, deep shadows, warm tones, serene, tranquil, evocative, harmonious, organic, vibrant greenery, earthy tones, dynamic composition, wide-angle, 50mm lens, f/2.8, historic, contemplative, ethereal",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/633.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "51. Minimalist Black and White",
+      "intro": "主体提示词：a person in a minimalist black and white setting with clean textures and strong contrast\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Minimalist Black and White",
+      "prompt_cn": "",
+      "prompt_en": "(minimalist black and white photo:1.4), (side angle:1.4), (strong contrast:1.2), (clean textures:1.2), posed subject standing, shot from the side, natural light, sharp focus, high detail, stark, dramatic, serene, geometric shapes, soft shadows, simple composition, elegant, poised, atmospheric, moody, refined, architectural elements, light and shadow play, medium close-up, 50mm lens, f/4, contemplative, calm, sophisticated",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/637.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "52. Dynamic Monochrome with Red Accent",
+      "intro": "主体提示词：a person outdoors with wind blowing their wardrobe\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dynamic Monochrome with Red Accent",
+      "prompt_cn": "",
+      "prompt_en": "(monochrome black and white photo:1.4), (red spot color:1.4), (dynamic motion:1.2), (wind-blown wardrobe:1.2), high contrast, natural light, soft focus, expressive, intimate, candid, dramatic, textured, ethereal, atmospheric, moody, rich details, stark, evocative, flowing fabric, outdoor setting, minimalist, 50mm lens, f/2.8, artistic, surreal, bold, melancholic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/641.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "53. Pastel Classic Portrait",
+      "intro": "主体提示词：a girl with classic wardrobe and hairstyle in front of patterned wallpaper\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Pastel Classic Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(brightly lit portrait photo:1.4), (pastel colors:1.4), (patterned wallpaper:1.2), (classic wardrobe and hairstyles:1.2), standing against a wall, looking straight at camera, facing forward, deadpan expression, overexposed, soft ambient lighting, high detail, natural light, intimate, expressive, nostalgic, elegant, serene, delicate, rich textures, subtle shadows, refined, vintage aesthetic, whimsical, airy, calm, 50mm lens, f/2.8, evocative, harmonious, gentle, detailed, timeless",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/644.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "54. Dynamic Studio Dance",
+      "intro": "主体提示词：a dancer in a flowing dress in a studio backdrop\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dynamic Studio Dance",
+      "prompt_cn": "",
+      "prompt_en": "(studio dance photo:1.4), (dynamic motion:1.4), (flowing dress:1.2), (accentuated movement:1.2), high contrast, dramatic lighting, natural light, high detail, sharp focus, ethereal, expressive, intimate, graceful, elegant, dramatic shadows, textured fabric, soft focus, moody, atmospheric, poised, intricate, airy, vibrant, soft shadows, minimalist backdrop, 85mm lens, f/2.8, evocative, powerful, fluid",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/648.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "55. Cinematic Noir Window Portrait",
+      "intro": "主体提示词：a person looking out a window\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Cinematic Noir Window Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(cinematic noir portrait photo:1.4), (super contrasty:1.4), (matte finish:1.2), (Kodak Tri-X film stock:1.2), (Leica M6 camera:1.2), black and white, dramatic lighting, high detail, deep shadows, natural light, expressive, intimate, reflective, textured, nostalgic, atmospheric, moody, stark, intricate details, soft focus, urban setting, subject looking off frame, rainy window, soft reflections, layered, evocative, 50mm lens, f/2.8, classic, timeless, enigmatic, elegant",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/649.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "56. Ethereal Floral Film",
+      "intro": "主体提示词：a person laying in flowers with a top-down camera angle\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ethereal Floral Film",
+      "prompt_cn": "",
+      "prompt_en": "(film style photo:1.4), (desaturated tones:1.4), (underexposed:1.2), (cool tones:1.2), high detail, natural light, soft focus, ethereal, expressive, intimate, nostalgic, textured, moody, atmospheric, serene, intricate details, floral setting, soft shadows, delicate, romantic, calm, melancholic, vintage aesthetic, top-down angle, dreamy, 50mm lens, f/2.8, evocative, gentle, timeless",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/652.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "57. Infrared Colorized Landscape",
+      "intro": "主体提示词：a person outdoors in an infrared colorized landscape\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Infrared Colorized Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(infrared colorized photo:1.4), (vibrant pink and red hues:1.4), (outdoor setting:1.2), (high contrast:1.2), surreal, natural light, high detail, sharp focus, ethereal, expressive, dynamic composition, lush foliage, textured landscape, dramatic, atmospheric, moody, rich colors, vibrant, otherworldly, intricate details, bold, 35mm lens, f/5.6, evocative, dreamlike, futuristic, whimsical, imaginative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/653.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "58. Surrealist Water Composition",
+      "intro": "主体提示词：a person  by the sea\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surrealist Water Composition",
+      "prompt_cn": "",
+      "prompt_en": "(surrealist photo:1.4), (dramatic light and shadow:1.4), (high contrast:1.2), (moody atmosphere:1.2), black and white, natural light, high detail, sharp focus, minimalistic, ethereal, expressive, intricate, deep shadows, soft highlights, dynamic composition, serene, poised, reflective water, stark, dreamlike, atmospheric, contemplative, soft reflections, open doorway, 35mm lens, f/8, evocative, enigmatic, mysterious",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/655.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "59. Surrealist Castle Cloudscape",
+      "intro": "主体提示词：a surrealist castle in a cloudscape\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surrealist Castle Cloudscape",
+      "prompt_cn": "",
+      "prompt_en": "(surrealist castle cloudscape photo:1.4), (dramatic light and shadow:1.4), (high contrast:1.2), black and white, natural light, high detail, sharp focus, ethereal, expressive, intricate, deep shadows, soft highlights, dynamic composition, atmospheric, dreamlike, majestic, moody, whimsical, architectural elements, layered clouds, expansive sky, grand, dramatic, fantastical, textured, 35mm lens, f/8, evocative, mysterious, otherworldly",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/656.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "60. Vibrant Contrasty Clouds",
+      "intro": "主体提示词：vibrant and colorful clouds\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Contrasty Clouds",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant cloud photo:1.4), (high contrast:1.4), (rich colors:1.2), (dynamic lighting:1.2), ethereal, expressive, intricate, atmospheric, moody, surreal, dramatic, layered textures, deep shadows, soft highlights, vibrant hues, bold, mystical, luminous, dreamy, otherworldly, expansive, detailed, painterly, abstract, 35mm lens, f/5.6, evocative, whimsical, imaginative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/661.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "61. Minimalist Foggy Landscape",
+      "intro": "主体提示词：a single tree in a minimalist landscape beside water with a foggy white background\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Minimalist Foggy Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(minimalist landscape photo:1.4), (single tree:1.4), (contrasty:1.2), (foggy white background:1.2), black and white, natural light, high detail, sharp focus, serene, atmospheric, moody, stark, ethereal, expressive, deep shadows, soft highlights, reflective water, tranquil, calm, contemplative, simplistic, textured, dramatic, 50mm lens, f/8, evocative, melancholic, quiet, timeless",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/662.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "62. Dynamic Close-Up Movement",
+      "intro": "主体提示词：a person in an extreme close-up with a blurred background and dynamic movement\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dynamic Close-Up Movement",
+      "prompt_cn": "",
+      "prompt_en": "(extreme close-up portrait photo:1.4), (extremely blurred background:1.4), (motion blur:1.2), (dynamic movement:1.2), high contrast, dramatic lighting, black and white, natural light, high detail, expressive, intimate, ethereal, moody, atmospheric, sharp focus on subject, deep shadows, soft highlights, dramatic composition, intense, bold, elegant, fluid, captivating, stark, artistic, 85mm lens, f/1.4, evocative, powerful, intricate, timeless",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/663.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "63. Dusk Fantasy Teen Portrait",
+      "intro": "主体提示词：a teenage girl in a natural setting with flowers and fireflies during dusk\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dusk Fantasy Teen Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(teenager portrait photo:1.4), (dusk lighting:1.4), (cool tones:1.2), (fantasy vibe:1.2), natural light, high detail, soft focus, expressive, intimate, serene, ethereal, atmospheric, moody, intricate details, calm, magical, soft shadows, vibrant greenery, delicate flowers, glowing fireflies, outdoor setting, romantic, dreamy, textured, contemplative, gentle, 50mm lens, f/2.8, evocative, nostalgic, tranquil",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/665.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "64. After Dusk Northern Landscape",
+      "intro": "主体提示词：a lonely cabin in a northern landscape after dusk with a single light glowing\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "After Dusk Northern Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(after dusk landscape photo:1.4), (northern landscape:1.4), (single light glowing:1.2), (lonely cabin:1.2), high contrast, natural light, high detail, soft focus, serene, moody, atmospheric, expressive, deep shadows, soft highlights, dramatic composition, cold tones, textured, tranquil, melancholic, expansive sky, reflective water, tall trees, isolated, remote, contemplative, 35mm lens, f/4, evocative, nostalgic, calm, winter setting, quiet",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/667.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "65. Surreal Underwater Portrait",
+      "intro": "主体提示词：a person's face underwater with abstract, colorful overlays\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surreal Underwater Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(underwater portrait photo:1.4), (abstract colorful overlays:1.4), (ethereal lighting:1.2), (surreal elements:1.2), high contrast, natural light, high detail, soft focus, dreamy, expressive, intimate, vibrant hues, textured water surface, fluid motion, artistic, moody, atmospheric, intricate details, dynamic, evocative, fantastical, mystical, soft shadows, luminous, layered textures, bold colors, otherworldly, imaginative, whimsical, serene, 50mm lens, f/2.8, ethereal glow, delicate, painterly",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/670.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "66. African Art Portrait",
+      "intro": "主体提示词：a black person in traditional African attire with an intricate background\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "African Art Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(African art portrait photo:1.4), (intricate background:1.4), (vibrant wardrobe:1.2), (expressive pose:1.2), high contrast, natural light, high detail, sharp focus, rich colors, textured fabric, cultural elements, atmospheric, moody, elegant, bold, detailed patterns, deep shadows, soft highlights, intimate, dynamic composition, poised, powerful, 50mm lens, f/2.8, evocative, regal, sophisticated, artistic, striking, majestic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/672.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "67. Retro Pastel Desert",
+      "intro": "主体提示词：a person in a retro desert setting with vibrant pastel colors\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Retro Pastel Desert",
+      "prompt_cn": "",
+      "prompt_en": "(retro desert photo:1.4), (vibrant pastel colors:1.4), (high contrast:1.2), (mid-century aesthetic:1.2), natural light, high detail, sharp focus, expressive, intimate, nostalgic, atmospheric, moody, textured, dynamic composition, elegant, poised, bright sunlight, dramatic shadows, architectural elements, playful, vibrant, 50mm lens, f/5.6, evocative, whimsical, colorful, bold, stylish",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/674.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "68. Dark 60s Cinematic",
+      "intro": "主体提示词：a person in a dark 60s vibe setting with gobo lighting and gelled colors\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dark 60s Cinematic",
+      "prompt_cn": "",
+      "prompt_en": "(dark 60s vibe photo:1.4), (gobo lighting:1.4), (gelled colors:1.2), (off camera flash:1.2), casting shadows across the subject's face, high contrast, moody, atmospheric, dramatic shadows, rich colors, textured, nostalgic, expressive, intimate, cinematic, deep shadows, soft highlights, dynamic composition, stylish, retro decor, intricate details, artistic, bold, vibrant, dramatic lighting, warm tones, evocative, sophisticated, 50mm lens, f/2.8, intense, enigmatic, elegant",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/676.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "69. Macro Vibrant Fantasy Nature",
+      "intro": "主体提示词：a small mouse\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Macro Vibrant Fantasy Nature",
+      "prompt_cn": "",
+      "prompt_en": "(macro vibrant nature photo:1.4), (fantasy vibe:1.4), (high contrast:1.2), (ethereal lighting:1.2), high detail, soft focus, expressive, intimate, dreamy, atmospheric, moody, intricate details, vibrant hues, dynamic composition, glowing bokeh, soft reflections, whimsical, enchanting, surreal, magical, deep shadows, soft highlights, delicate, serene, 100mm macro lens, f/2.8, captivating, imaginative, playful, bold colors",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/678.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "70. Low Angle Vibrant Water",
+      "intro": "主体提示词：a person in a low-angle shot with vibrant colors and rippling water\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Low Angle Vibrant Water",
+      "prompt_cn": "",
+      "prompt_en": "(low angle vibrant water photo:1.4), (dark contrast:1.4), (dramatic lighting:1.2), (rippling water:1.2), high detail, natural light, sharp focus, expressive, atmospheric, moody, dynamic composition, glowing reflections, deep shadows, soft highlights, rich colors, dramatic sky, ethereal, intense, captivating, bold, expansive view, golden hour, textured water surface, serene, powerful, 24mm lens, f/4, evocative, mesmerizing, vibrant hues",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/680.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "71. Abstract Geometric Surrealism",
+      "intro": "主体提示词：a person in an abstract setting with geometric shapes and a minimalist, surreal vibe\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Abstract Geometric Surrealism",
+      "prompt_cn": "",
+      "prompt_en": "(abstract geometric photo:1.4), (minimalist surrealism:1.4), (high contrast:1.2), (dramatic lighting:1.2), black and white, high detail, sharp focus, ethereal, expressive, atmospheric, moody, dynamic composition, deep shadows, soft highlights, clean lines, stark, intricate, poetic, expansive, architectural elements, bold shapes, dramatic, mysterious, contemplative, 35mm lens, f/8, evocative, enigmatic, elegant",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/682.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "72. Worn Lomography Tin Plate",
+      "intro": "主体提示词：a person in a lomography style portrait with a worn, old tin plate effect\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Worn Lomography Tin Plate",
+      "prompt_cn": "",
+      "prompt_en": "(lomography portrait photo:1.4), (worn tin plate effect:1.4), (vintage aesthetic:1.2), (dramatic lighting:1.2), high contrast, natural light, high detail, soft focus, expressive, intimate, ethereal, atmospheric, moody, intricate details, deep shadows, soft highlights, textured, nostalgic, weathered, romantic, melancholic, antique, faded colors, distressed, delicate, serene, poetic, 85mm lens, f/1.8, evocative, timeless, historical",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/684.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "73. Urban Adventure City Lights",
+      "intro": "主体提示词：a person in an urban setting with city lights in the evening, captured from a side angle\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Urban Adventure City Lights",
+      "prompt_cn": "",
+      "prompt_en": "(urban adventure photo:1.4), (dramatic city lights:1.4), (evening shot:1.2), (side angle:1.2), high contrast, natural light, high detail, sharp focus, moody, atmospheric, dynamic composition, expressive, deep shadows, soft highlights, vibrant, intricate, cinematic, bold, intense, reflective surfaces, urban landscape, street lights, captivating, energetic, 50mm lens, f/1.8, evocative, sophisticated, contemporary",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/688.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "74. Aerial River Landscape",
+      "intro": "主体提示词：an aerial drone shot of a river landscape\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Aerial River Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(aerial drone photo:1.4), (high contrast:1.4), (vivid colors:1.2), (dynamic composition:1.2), high detail, natural light, sharp focus, expansive view, atmospheric, moody, intricate details, dramatic, deep shadows, soft highlights, textured, vast, scenic, breathtaking, expansive sky, sweeping panorama, stunning, majestic, 24mm lens, f/5.6, evocative, powerful, captivating",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/693.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "75. Dynamic Surf Photography",
+      "intro": "主体提示词：a person surfing in the ocean\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dynamic Surf Photography",
+      "prompt_cn": "",
+      "prompt_en": "(surf photography:1.4), (capturing motion:1.4), (dynamic waves:1.2), (high contrast:1.2), vibrant colors, natural light, high detail, sharp focus, expressive, energetic, atmospheric, moody, dramatic, deep shadows, soft highlights, textured water, intense, exhilarating, bold, adventurous, powerful, captivating, wide-angle, immersive, thrilling, 24mm lens, f/4, evocative, mesmerizing",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/696.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "76. Double Exposure Nature Portrait",
+      "intro": "主体提示词：a double exposure portrait with a nature inset\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Double Exposure Nature Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(double exposure photo:1.4), (black and white:1.4), (white background:1.2), (portrait foreground:1.2), (nature inset exposure:1.2), high contrast, sharp focus, high detail, expressive, atmospheric, dramatic, soft highlights, textured, intricate, artistic, elegant, serene, introspective, captivating, moody, minimalistic, 50mm lens, f/2, evocative, contemplative, ethereal",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/705.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "77. Golden Era Cinematic Portrait",
+      "intro": "主体提示词：a person posing dramatically in a 1970s cinema style\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Golden Era Cinematic Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(golden era photo:1.4), (1970s cinema:1.4), (muted color tones:1.2), (dramatic poses:1.2), high contrast, natural light, high detail, sharp focus, expressive, moody, atmospheric, soft shadows, textured, elegant, sophisticated, nostalgic, retro, glamorous, cinematic, intricate, evocative, timeless, artistic, classic, 85mm lens, f/1.8, vintage",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/708.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "78. Enchanted Morning Forest",
+      "intro": "主体提示词：a forest path\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Enchanted Morning Forest",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant nature photo:1.4), (light shafts:1.4), (morning fog:1.2), (dynamic lighting:1.2), rich colors, high contrast, intricate details, soft shadows, natural light, ethereal, serene, magical, enchanting, tranquil, atmospheric, dreamy, picturesque, lush, serene, 35mm lens, f/2.8, immersive, vivid, moody, captivating",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/711.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "79. Neon Urban Dreamscape",
+      "intro": "主体提示词：a woman in an urban setting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Neon Urban Dreamscape",
+      "prompt_cn": "",
+      "prompt_en": "(neon street photography:1.4), (vibrant bokeh lights:1.4), (dramatic light and shadow:1.4), (dynamic pose:1.2), rich colors, high contrast, intricate light leaks, soft highlights, natural and artificial light blend, ethereal, surreal, magical, enchanting, moody, atmospheric, dreamy, cinematic, expressive, urban nightscape, shallow depth of field, intense, captivating, 50mm lens, f/1.4, immersive, vivid, noir, urban glow, modern yet nostalgic, captivating textures, edgy, artistic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/713.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "80. Surreal Vibrant Fantasy",
+      "intro": "主体提示词：a person in a yellow suit with a spherical head\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surreal Vibrant Fantasy",
+      "prompt_cn": "",
+      "prompt_en": "(surreal portrait:1.4), (vivid color contrasts:1.4), (dramatic lighting:1.2), theatrical, whimsical, fantastical elements, intricate details, soft shadows, painterly texture, high saturation, expressive, avant-garde, eccentric, meticulously composed, bold colors, ethereal, dreamlike, cinematic, elegant, mysterious, imaginative, rich textures, soft highlights, artistic, 85mm lens, f/2.8, striking, evocative, otherworldly",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/717.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "81. Northern Serenity",
+      "intro": "主体提示词：a person in red clothing standing on a rocky shore by a northern lake\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Northern Serenity",
+      "prompt_cn": "",
+      "prompt_en": "(cool tones:1.4), (northern lake:1.2), (winter vibes:1.2), (waterfall:1.2), rocky shore, lone subject, red clothing, blowing in the wind, dramatic landscape, misty atmosphere, serene, ethereal, soft lighting, natural light, high contrast, moody, cinematic, vibrant colors, reflective water, tranquil, wide-angle, intricate details, soft shadows, overcast sky, 35mm lens, f/4, evocative, peaceful",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/722.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "82. Nocturnal Pinhole",
+      "intro": "主体提示词：a person walking in an urban setting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Nocturnal Pinhole",
+      "prompt_cn": "",
+      "prompt_en": "(pinhole photography:1.4), (blurred edges:1.2), (soft focus:1.2), (underexposed:1.2), (dark:1.2), (contrasty:1.2), dramatic shadows, moody atmosphere, low light, high grain, black and white, intense highlights, textured, urban landscape, reflective surfaces, wet pavement, eerie, mysterious, 50mm lens, f/1.8, somber, desolate, evocative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/728.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "83. Antique Wilderness",
+      "intro": "主体提示词：a rugged landscape with mountains and a river\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Antique Wilderness",
+      "prompt_cn": "",
+      "prompt_en": "(old yellowed photograph:1.4), (black and white process:1.2), (vintage travel photography:1.2), (cracks and abrasions:1.2), sepia tones, high grain, faded edges, antique look, aged texture, historical feel, rough terrain, majestic mountains, reflective river, timeless, nostalgic, early 20th century aesthetic, 35mm lens, f/11, atmospheric, rustic, evocative, weathered, enduring, archival",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/729.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "84. Glacial Nightscape",
+      "intro": "主体提示词：a person standing on a frozen lake beneath a starry night sky\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Glacial Nightscape",
+      "prompt_cn": "",
+      "prompt_en": "(icy blue landscapes:1.4), (caves:1.2), (arches:1.2), (starry night sky:1.3), (blue cool tones:1.4), glacial formations, dramatic lighting, high contrast, ethereal glow, expansive scenery, serene, reflective ice surfaces, winter wilderness, natural wonder, atmospheric depth, midnight hues, mystical, tranquil, crisp air, solitude, astrophotography, wide-angle lens, f/4, immersive, breathtaking, otherworldly",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/731.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "85. Muted Meadow",
+      "intro": "主体提示词：a person in a field or meadow with flowing hair\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Muted Meadow",
+      "prompt_cn": "",
+      "prompt_en": "(extremely muted color tones:1.4), (extremely low contrast:1.3), (duotone:1.2), outdoor setting, field or meadow, soft ambient light, delicate textures, serene atmosphere, minimalistic composition, ethereal mood, natural surroundings, blurred background, gentle focus, cool tones, subtle highlights, earthy palette, calm and introspective, 85mm lens, f/2, vintage film grain, understated elegance, dreamy quality, tranquil, organic, timeless",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/735.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "86. Zen Lakeside Gazebo",
+      "intro": "主体提示词：a silhouetted gazebo\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Zen Lakeside Gazebo",
+      "prompt_cn": "",
+      "prompt_en": "(long exposure:1.4), (lakeside Japanese architecture:1.2), (silhouetted:1.3), (clouds:1.2), serene lake, calm water, misty atmosphere, tranquil scene, black and white, high contrast, soft reflections, minimalistic composition, ethereal mood, diffused light, timeless feel, smooth textures, elegant lines, peaceful setting, natural surroundings, gentle tones, wide-angle lens, f/8, classic film grain, understated beauty, contemplative ambiance, harmonious with nature, stillness, reflective surface, subtle highlights, crisp details, Zen-inspired, artistic simplicity",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/739.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "87. Ink Fusion Portrait",
+      "intro": "主体提示词：a bold, expressive portrait\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ink Fusion Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(blended inks:1.4), (super contrasty subject:1.3), (bold colors:1.2), dramatic pose, intense expression, vibrant tones, high contrast, dynamic movement, ethereal swirls, abstract elements, fluid shapes, artistic composition, stark shadows, sharp highlights, smooth gradients, soft edges, imaginative visual, captivating mood, striking details, fine art photography, surreal ambiance, vibrant splashes, elegant lines, creative fusion, modern aesthetics, vivid saturation, unique perspective, soft focus, painterly feel, 50mm lens, f/1.8, artistic depth, contemporary style, avant-garde",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/744.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "88. Vivid Nature Landscape",
+      "intro": "主体提示词：a single tree in a vivid landscape\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vivid Nature Landscape",
+      "prompt_cn": "",
+      "prompt_en": "(vivid colors:1.4), (dramatic sky:1.3), low angle, long shot, ethereal lighting, vibrant hues, nature scene, striking contrast, atmospheric mood, wide frame, detailed textures, serene ambiance, soft shadows, dynamic composition, balanced elements, natural light, colorful foliage, artistic landscape, high saturation, warm and cool tones, expansive view, intricate details, captivating scenery, moody background, painterly effect, deep focus, crisp edges, autumn tones, twilight setting, tranquil environment, soft gradients, immersive atmosphere, 24mm lens, f/8, cinematic feel, evocative",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/745.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "89. Underwater Serenity",
+      "intro": "主体提示词：a person in a submerged scene\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Underwater Serenity",
+      "prompt_cn": "",
+      "prompt_en": "underwater scene, (low contrast:1.4), (desaturated colors:1.3), soft light shafts, depth, floating, flowing elements, serene ambiance, ethereal lighting, clear water, intricate textures, soft shadows, expansive view, natural light, detailed background, muted tones, gentle motion, tranquil environment, soft gradients, immersive atmosphere, flowing dress, architectural ruins, serene and calm, misty appearance, subtle highlights, dreamlike quality, 35mm lens, f/2.8, cinematic feel, evocative, painterly effect, moody",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/748.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "90. Retro Blue and Gold",
+      "intro": "主体提示词：a person in a retro setting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Retro Blue and Gold",
+      "prompt_cn": "",
+      "prompt_en": "golden tones, (blue backgrounds:1.4), duotone effect, highly stylized, floral wardrobe, looking behind pose, vintage aesthetics, soft ambient lighting, muted contrast, cinematic color grading, warm highlights, soft shadows, retro vibe, detailed textures, sharp focus, expressive gaze, nostalgic atmosphere, 50mm lens, f/1.8, sunny day, high detail, vibrant yet subdued colors, natural light, serene expression, timeless feel, elegant composition, saturated hues, soft gradients",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/750.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "91. Foggy Minimalism",
+      "intro": "主体提示词：a dock extending into the water\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Foggy Minimalism",
+      "prompt_cn": "",
+      "prompt_en": "minimalist dock, (black and white photo:1.4), blue water, foreground disappearing into the fog, centered composition, soft gradients, high contrast, tranquil atmosphere, smooth textures, clean lines, crisp details, foggy background, serene mood, low saturation, natural light, balanced framing, high detail, calm water, reflective surface, leading lines, depth, simplicity, minimalist aesthetics, long exposure, soft shadows, peaceful scene, 35mm lens, f/4, overcast sky, ethereal feel",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/751.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "92. Gritty Underpass",
+      "intro": "主体提示词：an urban night scene under a bridge\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Gritty Underpass",
+      "prompt_cn": "",
+      "prompt_en": "moody nightscape, under the bridge, urban environment, dingy, gritty, bright lights, fog, high contrast, deep shadows, neon lights, reflective wet surfaces, atmospheric perspective, dramatic lighting, cool and warm color contrasts, harsh streetlights, industrial textures, desolate mood, cinematic feel, mysterious ambiance, isolated subject, heavy fog, soft edges, muted tones, urban decay, 50mm lens, f/2.8, nocturnal, eerie silence, urban solitude, gritty realism",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/753.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "93. Haunting Waterfall",
+      "intro": "主体提示词：a ghostly figure beside the rushing waters of a waterfall\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Haunting Waterfall",
+      "prompt_cn": "",
+      "prompt_en": "ghostly antique photo, haunting feel, sepia tones, high contrast, heavy vignette, subject beside the rushing waters of a waterfall, scraggly branch, soft focus, worn and aged appearance, faded edges, ethereal atmosphere, delicate textures, misty surroundings, timeless quality, melancholic mood, natural light, 85mm lens, f/1.8, vintage film grain, eerie silence, historical ambiance, flowing garments, somber expression, organic elements, moody composition",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/756.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "94. Surreal Primary Still Life",
+      "intro": "主体提示词：a surreal still life collage with bold shapes\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surreal Primary Still Life",
+      "prompt_cn": "",
+      "prompt_en": "surreal collage, bright primary colors, still life, bold geometric shapes, vibrant tones, high contrast, sharp shadows, clean lines, minimalistic composition, artistic arrangement, abstract forms, modern design, playful aesthetic, dynamic angles, textured surfaces, contrasting hues, 50mm lens, f/8, meticulously crafted elements, eye-catching patterns, striking visual balance, crisp edges, imaginative layout, polished finish, whimsical feel",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/758.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "95. Midwestern Sunset Ruin",
+      "intro": "主体提示词：a single interesting dilapidated cottege in a vast, flat midwestern landscape\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Midwestern Sunset Ruin",
+      "prompt_cn": "",
+      "prompt_en": "vast flat midwestern landscape, single dilapidated building, dramatic clouds, sunset, big sky, vibrant tones, rich colors, high contrast, warm light, long shadows, weathered textures, rustic charm, isolated structure, expansive horizon, atmospheric perspective, nostalgic feel, wide-angle shot, detailed sky, painterly quality, soft edges, serene mood, deserted setting, timeless ambiance, golden hour glow, dramatic composition, natural light, 24mm lens, f/11, visually striking, moody atmosphere, evocative scene",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/761.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "96. Sunlit Retro Haven",
+      "intro": "主体提示词：retro furniture, sun streaming through the large windows\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Sunlit Retro Haven",
+      "prompt_cn": "",
+      "prompt_en": "bold colored interiors, bold patterned wallpapers, retro furniture, sun streaming through large windows, warm tones, high saturation, vintage decor, floral patterns, vibrant colors, 1970s aesthetic, soft shadows, cozy atmosphere, nostalgic, eclectic mix, natural light, golden hour, rich textures, detailed ornamentation, intimate setting, relaxed ambiance, inviting warmth, carefully curated, homely feel, artistic arrangement, bright highlights, detailed interiors, organic elements, vibrant hues, f/2.8, 35mm lens, timeless quality, lived-in look",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/762.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "97. Floating Dreamscape",
+      "intro": "主体提示词：subject floating with balloons, horizon line, low angle, side shot\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Floating Dreamscape",
+      "prompt_cn": "",
+      "prompt_en": "overexposed white sky, grassy meadow in the foreground, subject floating with balloons, horizon line, low angle, side shot, minimalist composition, ethereal atmosphere, bright daylight, soft shadows, natural light, muted color palette, calm and serene mood, whimsical, dreamlike, gentle wind, simple background, expansive sky, isolated figure, subtle details, timeless quality, airy and light, carefree feeling, f/2.8, 50mm lens, high key lighting, soft focus, open space, tranquil setting, weightless impression, floating sensation, delicate textures, gentle movement, artistic framing, elegant simplicity",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/764.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "98. Vintage Desert Elegance",
+      "intro": "主体提示词：1920s desert portrait, rocky cliffs, windblown sand dunes\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vintage Desert Elegance",
+      "prompt_cn": "",
+      "prompt_en": "1920s desert portrait, rocky cliffs, windblown sand dunes, black and white photography, high contrast, vintage feel, dramatic shadows, natural light, rugged terrain, windswept textures, harsh environment, timeless elegance, atmospheric composition, isolated figure, moody ambiance, dynamic landscape, 35mm lens, f/8, sepia tones, nostalgic vibe, stark realism, evocative scenery, historical context, classic aesthetic, textured backgrounds, contemplative mood, artful simplicity, organic forms, austere beauty, minimalist approach, natural elegance, raw emotion, environmental portraiture",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/773.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "99. Retro Glamour Pinup",
+      "intro": "主体提示词：60s pinup model in a hotel room\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Retro Glamour Pinup",
+      "prompt_cn": "",
+      "prompt_en": "1960s pinup photography, vibrant gelled lighting, warm and cool contrast, retro hotel room setting, saturated colors, dramatic lighting, vintage glamour, bold makeup, striking poses, neon highlights, high contrast, mid-century decor, cinematic composition, nostalgic vibe, soft focus, 50mm lens, f/1.4, shallow depth of field, evocative expressions, playful atmosphere, classic pinup wardrobe, lush textures, colorful backgrounds, retro elegance, bold shadows, reflective surfaces, artful styling, intimate ambiance, lively color palette, dynamic lighting effects, luxurious props, stylized aesthetic, vibrant atmosphere, fashion photography influences, artistic flair, vintage allure",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/776.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "100. Ethereal Nature Portrait",
+      "intro": "主体提示词：Figure in nature\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ethereal Nature Portrait",
+      "prompt_cn": "",
+      "prompt_en": "Low contrast, matte finish, nature portrait, limited color palette, morning fog, soft ambient light, misty atmosphere, serene and contemplative mood, gentle textures, subdued tones, ethereal quality, subtle details, 85mm lens, f/2.8, shallow depth of field, delicate focus, blurred background, peaceful environment, muted greens and grays, artistic framing, intimate composition, tranquil setting, quiet solitude, timeless feel, soft highlights, minimalistic approach, emotional depth, introspective vibe, natural elegance, dreamlike scene, gentle gradients, harmonious balance, refined simplicity, poetic ambiance, nuanced shadows, light haze, calm presence, soft transitions, delicate interplay of light and shadow, natural harmony",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/779.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "101. Sunset Meadow Dreamscape",
+      "intro": "主体提示词：Girl in flowing clothing, hair blown\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Sunset Meadow Dreamscape",
+      "prompt_cn": "",
+      "prompt_en": "Dreamy warm tones, meadow, sunset, underexposed, dark shadows, backlit, evening glow, motion, side shot, low angle, dramatic clouds, golden hour light, high contrast, vibrant colors, soft highlights, ethereal atmosphere, romantic mood, natural light, dynamic composition, serene setting, gentle breeze, 85mm lens, f/2, shallow depth of field, blurred background, cinematic feel, rich textures, emotional depth, poetic ambiance, timeless quality, harmonious balance, graceful movement, evocative scene, artistic framing, intimate perspective, magical realism, peaceful environment, warm hues, nuanced shadows, atmospheric perspective, tranquil beauty, delicate interplay of light and shadow",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/781.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "102. Vintage Candid Streetview",
+      "intro": "主体提示词：A woman in playful candid pose, dynamic motion, wind blowing\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vintage Candid Streetview",
+      "prompt_cn": "",
+      "prompt_en": "First person view, high contrast, old black and white film, playful candid, gritty texture, strong shadows, vintage aesthetic, dynamic composition, street photography vibe, nostalgic atmosphere, intimate perspective, spontaneous moment, authentic emotion, natural light, dramatic lighting, timeless quality, film grain, classic feel, evocative mood, historical ambiance, powerful contrast, expressive scene, 50mm lens, f/2.8, wide depth of field, textured details, engaging storytelling, raw energy, lively spirit, traditional framing, cultural context, lively setting, unique perspective, real-life action, human connection, immersive experience",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/785.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "103. Retro Roadside Teal-Orange",
+      "intro": "主体提示词：Retro travel scene, roadside location\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Retro Roadside Teal-Orange",
+      "prompt_cn": "",
+      "prompt_en": "Matte finish, high contrast, orange and teal color palette, nostalgic atmosphere, retro aesthetic, roadside travel photo, 1960s vibe, dramatic lighting, cool tones, warm accents, desaturated colors, natural light, cinematic composition, vintage ambiance, deep shadows, rich textures, evocative mood, subdued saturation, warm highlights, teal shadows, evening glow, low angle, wide framing, natural setting, storytelling imagery, timeless quality, classic feel, pastel undertones, roadside architecture, reflective surfaces, golden hour, long shadows, inviting warmth, sunlit elements, dynamic composition, 35mm lens, f/2.8, environmental context, lively scene, authentic vibe, visual nostalgia, vibrant color contrasts, muted vibrancy, engaging perspective",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/786.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "104. 1920s Silent Romance",
+      "intro": "主体提示词：Silent era film romance\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "1920s Silent Romance",
+      "prompt_cn": "",
+      "prompt_en": "1920s black and white film, period-appropriate clothing, intense film grain, heavy scratches and dust, burned film edges, high contrast, low key lighting, dramatic shadows, intimate close-ups, cinematic composition, vintage ambiance, worn textures, soft focus, emotional expressions, historical authenticity, natural light, deep blacks, glowing highlights, soft contours, romantic atmosphere, nostalgic feel, 50mm lens, f/2.8, evocative mood, film noir influences, distressed film stock, visual storytelling, aged aesthetic, timeless quality, classic romance, evocative setting, raw emotions, compelling imagery, expressive poses, subdued background, rich textures, classic cinema vibe, storytelling composition, aged film look, authentic period detail, atmospheric lighting, visual nostalgia, storytelling through visuals, period drama",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/790.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "105. Bold Surreal Interiors",
+      "intro": "主体提示词：Candid subject in surreal interior\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Bold Surreal Interiors",
+      "prompt_cn": "",
+      "prompt_en": "Bold colored surreal interiors, vibrant and contrasting color schemes, candid subject wearing complementary colors, whimsical and dreamlike atmosphere, vivid hues, saturated tones, imaginative and fantastical settings, creative and artistic composition, unconventional room designs, playful elements, ethereal lighting, dynamic and engaging visuals, rich textures, detailed and ornate decor, striking and eye-catching visuals, 35mm lens, f/4.5, indoor lighting, meticulous attention to color harmony, juxtaposition of colors and elements, visual storytelling, surrealism in photography, expressive and unconventional art style, immersive and captivating scenes, unique and thought-provoking imagery",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/796.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "106. Modern Victorian Portraiture",
+      "intro": "主体提示词：Candid subject in Victorian era attire\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Modern Victorian Portraiture",
+      "prompt_cn": "",
+      "prompt_en": "(Victorian era vibe:1.4), (modern studio photography techniques:1.2), detailed and ornate Victorian costumes, dramatic and rich color palette, intricate patterns and textures, historical accuracy in wardrobe, studio backdrop with subdued lighting, classical and elegant poses, high contrast and deep shadows, soft and diffused lighting, 85mm lens, f/2.8, meticulous attention to fabric details, regal and authoritative posture, timeless and sophisticated atmosphere, rich and moody tones, formal and dignified expressions, artistic composition, reminiscent of classic portraiture, blending historical elements with contemporary photographic techniques, visually striking and culturally rich imagery, masterful use of light and shadow, emotive and evocative portraits, capturing the essence of the Victorian period with a modern twist",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/798.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "107. Fragmented Greco-Roman Sculpture",
+      "intro": "主体提示词：Greco-Roman inspired shattered sculpture\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Fragmented Greco-Roman Sculpture",
+      "prompt_cn": "",
+      "prompt_en": "(shattered sculpture:1.4), (black and white:1.3), (Greco-Roman statue:1.4), intricate and detailed cracks and fractures, high contrast monochrome, dramatic and intense lighting, texture-rich surfaces, timeless and classical design, chiseled and refined features, weathered and aged appearance, artistic and expressive poses, deep shadows and highlights, 85mm lens, f/2.8, emotive and haunting atmosphere, artistic composition, capturing the essence of ancient sculptures with a modern twist, surreal and fragmented aesthetic, evocative and powerful imagery, blending classical art with contemporary photographic techniques, visually striking and thought-provoking, stark and minimalist background, emphasizing the sculpture's form and detail",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/8.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "108. Whimsical Fantasy Portrait",
+      "intro": "主体提示词：Fantasy portrait with elaborate wigs and hairpieces\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Whimsical Fantasy Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(fantasy:1.4), (elaborate wigs and hairpieces:1.4), (vibrant colors:1.3), (studio photography:1.3), whimsical and dreamlike atmosphere, intricate and detailed hair designs, bold and striking color palettes, theatrical makeup, soft and diffused lighting, high contrast with soft edges, richly textured backgrounds, playful and imaginative styling, rococo-inspired elements, delicate and ornate accessories, 85mm lens, f/2.8, capturing the essence of a fantasy world, surreal and captivating, elaborate costuming, dramatic poses, enchanting and otherworldly vibe, visually lush and opulent, artistic composition, blending classical and contemporary elements, ethereal and magical, creating a sense of wonder and fantasy",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/801.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "109. Moody Floral Portrait",
+      "intro": "主体提示词：Flower photography with dark, muted colors\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Moody Floral Portrait",
+      "prompt_cn": "",
+      "prompt_en": "(dark:1.4), (bokeh:1.3), (muted colors:1.3), (flower photography:1.2), soft focus background, low-key lighting, minimal highlights, shallow depth of field, artistic composition, subtle contrast, delicate and intricate details, natural and organic forms, tranquil and serene mood, emphasizing texture and form, rich yet subdued color palette, 50mm lens, f/1.8, capturing the quiet beauty of nature, atmospheric and moody, creating a sense of intimacy and closeness, soft shadows, capturing the essence of twilight, ethereal and calming, timeless and elegant, visually poetic and evocative, blending realism with artistic interpretation",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/803.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "110. Ethereal Ink Dynamics",
+      "intro": "主体提示词：A portrait photo of a woman dancing\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ethereal Ink Dynamics",
+      "prompt_cn": "",
+      "prompt_en": "(pure white background:1.4), (floating ink:1.5), ethereal, vibrant colors, dynamic movement, high contrast, soft edges, delicate and intricate, fluid shapes, abstract forms, light and airy, artistic and surreal, dreamlike quality, visually striking, contemporary art, expressive and emotive, blending realism with abstraction, capturing motion and energy, translucent layers, minimalist composition, highlighting color gradients, soft focus, painterly effect, luminous, captivating and mesmerizing, emphasizing texture and flow, modern and sleek, visually intriguing and enchanting",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/810.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "111. Vibrant Evening Skyscape",
+      "intro": "主体提示词：Evening skyscape sunset\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vibrant Evening Skyscape",
+      "prompt_cn": "",
+      "prompt_en": "(vibrant long exposure:1.4), (time-lapse:1.3), (slow shutter:1.3), (smooth motion:1.2), (skyscape:1.4), (evening sunset:1.5), dramatic, high contrast, intense colors, flowing clouds, streaked sky, dynamic, ethereal glow, expansive scenery, visually captivating, atmospheric depth, blending warm and cool tones, horizon line, tranquil water reflections, serene, immersive, breathtaking, wide-angle lens, f/4, capturing the essence of time and movement, fluid, surreal, painterly effect, enchanting and mesmerizing, natural wonder",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/811.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "112. Retro Poolside Elegance",
+      "intro": "主体提示词：1980s hotel pool\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Retro Poolside Elegance",
+      "prompt_cn": "",
+      "prompt_en": "(1980s lofi:1.4), (hotel pool:1.3), (desaturated:1.2), (low contrast:1.3), (blue tones:1.4), retro, nostalgic, faded colors, relaxed vibe, casual elegance, minimalist, urban oasis, soft lighting, analog feel, dreamy, tranquil atmosphere, cool hues, vintage aesthetic, suburban luxury, architectural details, serene, unpretentious, relaxed, understated, poolside ambiance, sunlight reflections, cool shadows, time capsule, calming, soothing visuals, leisure, retro-chic",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/815.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "113. Long Exposure Light Painting",
+      "intro": "主体提示词：Fiona, a 20-year-old Irish woman\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Long Exposure Light Painting",
+      "prompt_cn": "",
+      "prompt_en": "(long exposure photography:1.4), (light painting:1.5), (vibrant orange and yellow light trails:1.5), (silhouetted figure:1.3), (dynamic motion:1.4), (dark night background:1.2), (high contrast:1.3), (circular motion:1.4), (steel wool photography:1.5), (sparks flying:1.4), (energy and movement:1.3), (capturing the essence of light and shadow:1.3), (immersive:1.2), (mesmerizing light patterns:1.3), (ethereal glow:1.2)",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/light_painting.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "114. Dark Ethereal Reflection",
+      "intro": "主体提示词：(dark fantasy:1.4), (surreal portrait:1.3), (moody lighting:1.3), (reflective water surface:1.4), (half submurged, eyes visible), (intense gaze:1.3), (muted colors:1.2), (high contrast:1.2), (ethereal:1.3), (dark tones:1.4), (mythical:1.4), (mystical:1.4), (low key lighting:1.3), (dramatic atmosphere:1.3), (close-up:1.2), (immersive:1.2)\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Dark Ethereal Reflection",
+      "prompt_cn": "",
+      "prompt_en": "Woman with emerging from water",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Dark_Ethereal_Reflection_8.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "115. Burning Portal",
+      "intro": "主体提示词：(burning doorway:1.4), (dark forest:1.2), (girl in white dress:1.2), (moody lighting:1.2), eerie, cinematic, dramatic, high contrast, atmospheric, shadows, mysterious, intense, dark tones, horror, supernatural, surreal, wide-angle lens, f/2.8, low key lighting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Burning Portal",
+      "prompt_cn": "",
+      "prompt_en": "A girl in a white dress standing in front of a burning doorway in a dark forest.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Burning_Portal_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "116. Art Nouveau Elegance",
+      "intro": "主体提示词：(Art Nouveau:1.4), (elaborate floral motifs:1.2), (soft pastel colors:1.2), (ornate frame:1.2), intricate details, elegant, decorative, graceful, vintage, delicate, whimsical, refined, harmonious, classic, stylized, serene, detailed, ornamental, luxurious, artistic, timeless, ethereal, sophisticated\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Art Nouveau Elegance",
+      "prompt_cn": "",
+      "prompt_en": "Profile portrait of a woman with flowers in her hair and background.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Art_Nouveau_Elegance_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "117. Forest Double Exposure",
+      "intro": "主体提示词：(double exposure:1.4), (forest landscape:1.2), (sunset hues:1.2), (ethereal mist:1.2), blending nature with human form, serene, tranquil, soft contrast, harmonious, artistic, surreal, dreamy, layered imagery, nature-inspired, atmospheric, reflective, introspective, muted tones, poetic, contemplative, moody, visual metaphor, depth, texture\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Forest Double Exposure",
+      "prompt_cn": "",
+      "prompt_en": "Profile double exposure silhouette of a woman with a forest landscape overlaid.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Forest_Double_Exposure_3.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "118. Burning News Drama",
+      "intro": "主体提示词：(burning newspaper:1.4), (dramatic lighting:1.2), (moody atmosphere:1.2), (high contrast:1.2), low-key lighting, cinematic, dark tones, f/2.8, gritty, urban setting, intense, surreal, shadow play, backlit\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Burning News Drama",
+      "prompt_cn": "",
+      "prompt_en": "A person reading a burning newspaper inside a dimly lit room with a window in the background.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Burning_News_Drama_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "119. Astro Camp Serenity",
+      "intro": "主体提示词：(starry night sky:1.4), (illuminated tent:1.2), (night photography:1.2), (cool glow:1.2), astrophotography, high contrast, deep shadows, clear atmosphere, serene, tranquil, wide-angle lens, f/2.8, soft light, natural landscape, twilight, camping scene, isolated, wilderness, moody, immersive, cosmic, expansive, mystical\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Astro Camp Serenity",
+      "prompt_cn": "",
+      "prompt_en": "tent under a starry night sky, illuminated from inside",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Astro_Camp_Serenity_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "120. Abstract Light Projections",
+      "intro": "主体提示词：(portrait with light projections:1.4), (dark background:1.2), (dynamic lighting:1.2), (abstract patterns:1.2), moody, high contrast, silhouette, vibrant colors, ethereal glow, modern, edgy, artistic, reflective surfaces, low aperture, studio photography, creative, experimental, surreal\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Abstract Light Projections",
+      "prompt_cn": "",
+      "prompt_en": "Portrait of a person with light projections on their body.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Abstract_Light_Projections_4.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "121. Backlit Silhouette",
+      "intro": "主体提示词：(silhouette lighting:1.4), (high contrast:1.2), (backlighting:1.2), (dark background:1.2), dramatic shadows, minimalistic, side profile, low key lighting, ethereal glow, elegant pose, studio photography, subtle details\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Backlit Silhouette",
+      "prompt_cn": "",
+      "prompt_en": "Silhouette of a woman with hair tied back, illuminated from behind",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Backlit_Silhouette_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "122. Doorway Solitude",
+      "intro": "主体提示词：(moody portrait:1.4), (foggy landscape:1.2), (vintage aesthetic:1.2), (surreal atmosphere:1.2), muted colors, soft lighting, cinematic, melancholic, wide angle, f/4, mid-ground focus, mysterious, ethereal, contemplative\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Doorway Solitude",
+      "prompt_cn": "",
+      "prompt_en": "A woman in a long dress, standing next to an old door with a raven perched on top, in a misty, barren field.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Doorway_Solitude_1.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "123. Blurred Identity",
+      "intro": "主体提示词：(woman with blurred face:1.4), (black and white:1.2), (motion blur:1.2), (minimalist background:1.2), slow shutter, blurred streaks, high contrast, low saturation, moody, mysterious, soft focus, f/1.8, intimate, close-up, abstract, grainy texture\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Blurred Identity",
+      "prompt_cn": "",
+      "prompt_en": "A woman with her face blurred in motion.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Blurred_Identity_3.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "124. Vintage Ghost Scene",
+      "intro": "主体提示词：(dimly lit room:1.4), (ghost costume:1.2), (window blinds:1.2), (warm lighting:1.2), eerie, moody, cinematic, atmospheric, shadows, high contrast, soft focus, mysterious, vintage feel, indoor setting, spooky, dramatic lighting\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vintage Ghost Scene",
+      "prompt_cn": "",
+      "prompt_en": "A person covered in a white sheet with eye holes, resembling a ghost, sitting in a dimly lit room with window blinds.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Vintage_Ghost_Scene_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "125. Rain-Streaked Melancholy",
+      "intro": "主体提示词：(portrait behind a rain-streaked window:1.4), (black and white:1.2), (moody lighting:1.2), (introspective expression:1.2), (seen through the window from inside looking out:1.2), soft focus, high contrast, deep shadows, melancholic, emotional, atmospheric, reflective, wet glass, urban backdrop, grainy texture, low aperture, bokeh effect, dramatic, evocative, timeless, artistic\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Rain-Streaked Melancholy",
+      "prompt_cn": "",
+      "prompt_en": "Portrait of a woman behind a rain-streaked window, her hand pressed to the glass",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Rain-Streaked_Melancholy_3.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "126. Sunset Silhouette",
+      "intro": "主体提示词：(sunset silhouette:1.4), (vibrant colors:1.2), (mountain landscape:1.2), (wide-angle shot:1.2), dramatic, serene, backlit, gradient sky, expansive view, peaceful, natural beauty, orange blue gradient sunset, golden hour, shadowy figure, twilight, glowing horizon, soft light, high contrast, tranquil, majestic, panoramic\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Sunset Silhouette",
+      "prompt_cn": "",
+      "prompt_en": "Silhouette of a person standing on a mountain during a sunset.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Sunset_Silhouette_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "127. Ghostly Forest Encounter",
+      "intro": "主体提示词：(ghostly figure:1.4), (foggy forest:1.2), (reaching out:1.2), (black and white:1.2), ethereal, eerie, high contrast, mist, soft focus, haunting, spectral, atmospheric, chiaroscuro, wide aperture, f/2.8, surreal, mysterious, dreamlike, moody, blurred motion\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ghostly Forest Encounter",
+      "prompt_cn": "",
+      "prompt_en": "A ghostly figure standing in a foggy forest while another figure reaches out to them.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Ghostly_Forest_Encounter_1.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "128. Floral Pastels",
+      "intro": "主体提示词：(woman with enormous dried flower headpiece:1.4), (ethereal:1.2), (soft pastel tones:1.2), (high-key lighting:1.2), whimsical, surreal, f/4.0, dreamy, muted colors, artistic, elegant, delicate, gentle contrast, cinematic\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Floral Pastels",
+      "prompt_cn": "",
+      "prompt_en": "A woman with long, straight hair adorned with an extravagant enormous headpiece made entirely of dried flowers.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Floral_Pastels_3.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "129. Urban Double Exposure",
+      "intro": "主体提示词：((double exposure:1.4), (architectural elements:1.2), (modern building:1.2), (black and white portrait:1.2), minimalistic, high contrast, clean lines, urban, reflective surfaces, abstract composition, artistic fusion, dynamic interplay, layered visuals, contemporary, sleek, geometric patterns, urban chic, juxtaposition of elements:1.2)\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Urban Double Exposure",
+      "prompt_cn": "",
+      "prompt_en": "Double exposure of A woman wearing round sunglasses, with her portrait blended with architectural elements of a modern building.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Urban_Double_Exposure_4.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "130. Rob",
+      "intro": "主体提示词：(abstract digital art:1.4), (fluid lines:1.5), (dynamic shapes:1.4), (high contrast:1.3), (vibrant colors:1.4), (layered composition:1.4), (surreal design:1.5), (ethereal glow:1.3), (gradient tones:1.4), (soft focus:1.2), (conceptual art:1.4), (flowing patterns:1.3), (dreamlike:1.3), (minimalist background:1.2), (mystical:1.3\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Rob",
+      "prompt_cn": "",
+      "prompt_en": "Human profiles",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/fluid_1.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "131. Veiled Serenity",
+      "intro": "主体提示词：(woman with veil:1.4), (black and white:1.2), (moody atmosphere:1.2), (soft focus:1.2), high contrast, low saturation, intimate, low-key lighting, mysterious, ethereal, f/2.8, dramatic, shadow play, vintage\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Veiled Serenity",
+      "prompt_cn": "",
+      "prompt_en": "A woman draped in a translucent veil, holding her chest with a serene expression.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Veiled_Serenity_1.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "132. Prismatic Night Portrait",
+      "intro": "主体提示词：(filtered prism effect:1.4), (blurry light streaks:1.4), (lens glare:1.2), (vivid colors:1.2), (bokeh:1.2), (dramatic lighting:1.2), high contrast, bold makeup, fashion portrait, shallow depth of field, glowing lights, moody atmosphere, street photography, candid pose\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Prismatic Night Portrait",
+      "prompt_cn": "",
+      "prompt_en": "Woman with dark hair in a night market setting",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Prismatic_Night_Portrait_18.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "133. Tranquil Sunset Solitude",
+      "intro": "主体提示词：(tranquil sunset:1.4), (calm waters:1.2), (lone figure:1.2), (pier leading into distance:1.2), serene, minimalistic, high dynamic range, soft gradients, wide-angle lens, f/8, long exposure, vibrant colors, peaceful, solitude, vastness, horizon, twilight, balanced composition\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Tranquil Sunset Solitude",
+      "prompt_cn": "",
+      "prompt_en": "A lone figure standing at the end of a pier during a tranquil sunset over calm waters.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Tranquil_Sunset_Solitude_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "134. Moody Nature Portrait",
+      "intro": "主体提示词：(deep green tones:1.4), (moody lighting:1.3), (soft focus:1.2), (nature portrait:1.4), (muted colors:1.3), (high contrast:1.2), (dramatic shadows:1.3), (intense gaze:1.4), (dark foliage:1.4), (natural elements:1.2), (low saturation:1.2), (close-up:1.2), (serene expression:1.3)\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Moody Nature Portrait",
+      "prompt_cn": "",
+      "prompt_en": "Man in a blue turtleneck amidst dark muted green leaves",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Moody_Nature_Portrait_1.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "135. Floral Exposurexxxxxxxx",
+      "intro": "主体提示词：(double exposure portrait:1.4), (ethereal floral overlay:1.2), (soft golden hues:1.2), (dreamy atmosphere:1.2), artistic, melancholic, high-key lighting, pastel tones, f/2.8, shallow depth of field, reflective, serene, delicate, surreal, whimsical\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Floral Exposurexxxxxxxx",
+      "prompt_cn": "",
+      "prompt_en": "A woman with long hair, her face superimposed with yellow floral elements.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Floral_Exposure_3.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "136. Floral Dream Portrait",
+      "intro": "主体提示词：(double exposure:1.4), (red flowers:1.2), (close-up portrait:1.2), (dramatic lighting:1.2), vivid colors, artistic, dreamy, high contrast, surreal, ethereal, soft focus, dark background, green tones, serene, contemplative, illuminated skin, reflective, harmonious, mystical, elegant\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Floral Dream Portrait",
+      "prompt_cn": "",
+      "prompt_en": "Close-up portrait of a woman with closed eyes, overlaid with red flowers.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Floral_Dream_Portrait_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "137. Lens Ball Reflection",
+      "intro": "主体提示词：(reflection in lens ball:1.4), (bokeh:1.2), (golden hour lighting:1.2), (soft focus:1.2), ethereal, serene, dreamy, abstract, high contrast, warm tones, blurred background, silhouette, creative, artistic, magical, surreal, calm, minimalist, diffused light, intricate details, reflective\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Lens Ball Reflection",
+      "prompt_cn": "",
+      "prompt_en": "a lens ball refracting an inverted landscape at sunset.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Lens_Ball_Reflection_5.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "138. Burnt Film Surrealism",
+      "intro": "主体提示词：(burnt film effect:1.4), (silhouette portrait:1.2), (urban backdrop:1.2), (abstract textures:1.2), distressed, grungy, experimental, high contrast, vivid colors, dynamic composition, mixed media, dramatic lighting, surreal, artistic, layered, fragmented, chaotic, expressive, unique, vintage, tactile, intense, emotional\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Burnt Film Surrealism",
+      "prompt_cn": "",
+      "prompt_en": "Silhouette of a man against an urban background with a burnt film effect.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Burnt_Film_Surrealism_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "139. Prismatic Refraction",
+      "intro": "主体提示词：(refraction through prisms:1.4), (ethereal glow:1.2), (soft focus:1.2), (pastel hues:1.2), dreamy, surreal, abstract, serene, delicate, high key, minimalistic, modern, artistic, creative, tranquil, diffused lighting, bokeh, reflective, specular highlights\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Prismatic Refraction",
+      "prompt_cn": "",
+      "prompt_en": "Close-up portrait of a person with eyes closed, light refractions",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Prismatic_Refraction_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "140. Sunset Light Trails",
+      "intro": "主体提示词：(curved light trails, long exposure:1.4), (silhouette:1.2), (purple hues:1.2), (dynamic movement:1.2), blue orange gradient sunset, long exposure, ethereal, vibrant, high contrast, dreamy, smooth motion, twilight, energetic, wide-angle lens, f/4, mesmerizing, cinematic\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Sunset Light Trails",
+      "prompt_cn": "",
+      "prompt_en": "A woman dancing outdoors at sunset, with curved light trails around her.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Sunset_Light_Trails_4.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "141. Space Dream",
+      "intro": "主体提示词：(woman in spacesuit helmet:1.4), (flowers inside helmet:1.2), (starry night sky:1.2), (moon in background:1.2), soft lighting, surreal, dreamy, cosmic, high contrast, low saturation, f/2.8, ethereal, focused, sharp details, medium shot\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Space Dream",
+      "prompt_cn": "",
+      "prompt_en": "A woman in a spacesuit helmet filled with flowers, set against a starry night sky with the moon in the background.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Space_Dream_1.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "142. Ethereal Blurred Portrait",
+      "intro": "主体提示词：(abstract portrait:1.4), (blurred colors:1.2), (scratched texture:1.2), (moody lighting:1.2), ethereal, dreamy, soft focus, high contrast, vibrant hues, deep shadows, emotional, mysterious, surreal, introspective, low aperture, bokeh effect, artistic, expressive, contemporary\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Ethereal Blurred Portrait",
+      "prompt_cn": "",
+      "prompt_en": "Abstract portrait of a woman with blurred colors.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Ethereal_Blurred_Portrait_1.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "143. Vintage Nostalgia",
+      "intro": "主体提示词：(woman with red hair in field:1.4), (vintage tones:1.2), (dramatic hair movement:1.2), (moody atmosphere:1.2), nostalgic, cinematic, muted colors, grainy texture, f/2.8, soft focus, melancholic, ethereal, artistic, dreamlike\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Vintage Nostalgia",
+      "prompt_cn": "",
+      "prompt_en": "A woman with fiery red hair standing in a field, her hair dramatically lifted as if by the wind.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Vintage_Nostalgia_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "144. Surreal Retro Collage",
+      "intro": "主体提示词：(surreal:1.4), (retro sunglasses:1.2), (abstract elements:1.2), (geometric shapes:1.2), vibrant colors, mixed media, collage, pop art, playful, vintage, bold, layered imagery, modern twist, eclectic, high contrast, creative, quirky, whimsical, artistic expression, dynamic composition\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Surreal Retro Collage",
+      "prompt_cn": "",
+      "prompt_en": "A woman wearing large, colorful, retro sunglasses with various abstract and surreal elements around her head, including papers and geometric shapes",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Surreal_Retro_Collage_2.png?raw=true",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "SDXL摄影风格参考"
+      ],
+      "name": "145. Starry Silhouette",
+      "intro": "主体提示词：(silhouette:1.4), (starry effect:1.2), (sunset sky:1.2), (illuminated dots:1.2), Blue orange gradient sunset sky, dreamy, artistic, high contrast, moody, ethereal, soft focus, gradient background, serene, contemplative, backlit, gentle lighting, tranquil, celestial, reflective, harmonious, soft gradients, dusk ambiance\n使用方法：将风格提示词与主体提示词组合使用（推荐 conditioning concatenation 拼接）。",
+      "origin": "https://github.com/roblaughter/style-reference",
+      "features": "来源：roblaughter/style-reference（SDXL 摄影风格参考，100+ prompt-only 风格）",
+      "scenes": "SDXL 摄影风格提示词参考、照片级写实风格迁移",
+      "works": "",
+      "image_desc": "Starry Silhouette",
+      "prompt_cn": "",
+      "prompt_en": "Silhouette of a woman with inset glowing sparks covering, against a sunset sky backdrop.",
+      "image_plan": "https://github.com/roblaughter/style-reference/blob/master/assets/Starry_Silhouette_3.png?raw=true",
+      "is_favorite": 0
+    }
+  ]
+}

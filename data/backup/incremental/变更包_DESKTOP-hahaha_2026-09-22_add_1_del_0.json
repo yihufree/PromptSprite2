@@ -1,0 +1,197 @@
+{
+  "version": 6,
+  "type": "change",
+  "exported_at": "2026-09-22 17:16:21",
+  "computer_code": "DESKTOP-hahaha",
+  "day": "2026-09-22",
+  "summary": {
+    "add_entries": 1,
+    "add_categories": 0,
+    "add_domains": 0,
+    "del_entries": 0,
+    "del_categories": 0,
+    "del_domains": 0,
+    "deleted_snapshots": 0
+  },
+  "projects": [
+    {
+      "name": "日常学习记录",
+      "sort_order": 0
+    },
+    {
+      "name": "网上资源收集",
+      "sort_order": 1
+    },
+    {
+      "name": "本人创作作品",
+      "sort_order": 3
+    },
+    {
+      "name": "个人经验总结",
+      "sort_order": 4
+    }
+  ],
+  "domain_projects": {
+    "GPT Image 提示词库": "网上资源收集"
+  },
+  "domains": [
+    {
+      "name": "GPT Image 提示词库",
+      "sort_order": 10
+    }
+  ],
+  "domain_links": {
+    "GPT Image 提示词库": [
+      "摄影与照片级写实"
+    ]
+  },
+  "categories": [
+    {
+      "parent": null,
+      "name": "摄影与照片级写实",
+      "sort_order": 86
+    }
+  ],
+  "entries": [
+    {
+      "name": "1. 现实中的名人",
+      "intro": "山姆·奥特曼、唐纳德·特朗普和埃隆·马斯克在一家繁忙电影院的柜台后面工作",
+      "origin": "[@flowersslop](https://x.com/flowersslop/status/2044334054380552438)",
+      "features": "来源：ZeroLu/awesome-gpt-image（GPT Image 2 提示词中文合集）",
+      "scenes": "",
+      "works": "",
+      "image_desc": "现实中的名人",
+      "prompt_cn": "山姆·奥特曼、唐纳德·特朗普和埃隆·马斯克在一家繁忙电影院的柜台后面工作",
+      "prompt_en": "",
+      "image_plan": "https://github.com/user-attachments/assets/45e4f24f-4f73-4426-947d-e6ed51291956",
+      "is_favorite": 0,
+      "path": [
+        "摄影与照片级写实"
+      ],
+      "uuid": "449eb74ce5ae41099a7501f6dd055a41",
+      "created_at": "2026-08-18 21:30:52"
+    }
+  ],
+  "deleted_entries": [],
+  "deleted_categories": [],
+  "deleted_domains": [],
+  "field_defs": [
+    {
+      "field_key": "_location",
+      "display_name": "🧭 位置",
+      "field_type": "virtual",
+      "is_builtin": 1,
+      "sort_order": -3,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "_time",
+      "display_name": "🕒 时间",
+      "field_type": "virtual",
+      "is_builtin": 1,
+      "sort_order": -2,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "_tags",
+      "display_name": "🏷 标签",
+      "field_type": "virtual",
+      "is_builtin": 1,
+      "sort_order": -1,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "name",
+      "display_name": "① 条目名称",
+      "field_type": "text",
+      "is_builtin": 1,
+      "sort_order": 0,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "intro",
+      "display_name": "② 介绍",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 1,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "origin",
+      "display_name": "③ 溯源",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 2,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "features",
+      "display_name": "④ 核心特征",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 3,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "scenes",
+      "display_name": "⑤ 应用场景",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 4,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "works",
+      "display_name": "⑥ 代表作",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 5,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "image_desc",
+      "display_name": "⑦ 代表高清配图",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 6,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "prompt_cn",
+      "display_name": "⑧ 中文版提示词",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 7,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "prompt_en",
+      "display_name": "⑨ 英文版提示词",
+      "field_type": "textarea",
+      "is_builtin": 1,
+      "sort_order": 8,
+      "config_json": "",
+      "archived": 0
+    },
+    {
+      "field_key": "image_plan",
+      "display_name": "⑩ 图像获取方案",
+      "field_type": "link",
+      "is_builtin": 1,
+      "sort_order": 9,
+      "config_json": "",
+      "archived": 0
+    }
+  ]
+}

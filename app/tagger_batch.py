@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-tagger_batch.py - 批量打标的"批次记录"与精确撤销（阶段 2，2026-09-14）
+tagger_batch.py - 批量打标的"批次记录"与撤销本次打标（差异撤销）（阶段 2，2026-09-14）
 
 职责（**纯数据层，无界面**）：
   1. 每次批量打标生成一个"批次"记录（含**逐条目的 打标前/打标后 标签**），写入
      `data/backup/tagging/打标批次_<时间戳>.json`；
-  2. **精确撤销**：按批次明细把每条条目还原为打标**前**的标签（不影响其后做的其他修改）；
+  2. **差异撤销（2026-12-15 P1-10① 方案A）**：按批次明细只撤回本批次造成的标签变更，
+     保留打标**后**用户手工做的其他标签修改；
   3. 批次列表 / 读取 / 清理（只保留最近 N 个）。
 
 设计要点（对应《可行性研究报告 v2》§10.5）：
@@ -19,6 +20,7 @@ tagger_batch.py - 批量打标的"批次记录"与精确撤销（阶段 2，2026
 """
 import json
 import os
+import re  # 2026-12-15（P1-12）：批次文件名净化
 from datetime import datetime
 
 from . import config
@@ -64,6 +66,24 @@ def batch_db_path(path: str) -> str:
     return (load_batch(path) or {}).get("db_path") or ""
 
 
+def _safe_batch_id(batch_id) -> str:
+    """2026-12-15（P1-12）：批次号文件名净化。
+
+    只保留字母/数字/下划线/连字符（先取 basename 防路径穿越），其余替换为下划线；
+    结果为空时回退当前时间戳，确保批次文件始终落在 tagging 目录内且文件名合法。
+    """
+    raw = os.path.basename(str(batch_id or "").strip())
+    safe = re.sub(r"[^0-9A-Za-z_-]", "_", raw).strip("._")
+    return safe or _now_stamp()
+
+
+def _safe_str_list(value) -> list:
+    """2026-12-15（P1-12）：仅接受字符串列表，其余返回空列表（用于结构校验）。"""
+    if not isinstance(value, list):
+        return []
+    return [x for x in value if isinstance(x, str)]
+
+
 def save_batch(batch: dict) -> dict:
     """把批次写入 `data/backup/tagging/`，并清理只保留最近 BATCH_KEEP 个。
 
@@ -73,7 +93,18 @@ def save_batch(batch: dict) -> dict:
     try:
         d = batch_dir()
         os.makedirs(d, exist_ok=True)
-        path = os.path.join(d, f"{BATCH_PREFIX}_{batch.get('batch_id') or _now_stamp()}.json")
+        # 2026-12-15（P1-12）：净化 batch_id，防止异常字符/路径穿越；
+        # 同秒重名时自动追加序号，避免覆盖已有批次记录。
+        base = _safe_batch_id(batch.get("batch_id") or _now_stamp())
+        unique = base
+        seq = 1
+        path = os.path.join(d, f"{BATCH_PREFIX}_{unique}.json")
+        while os.path.exists(path):
+            seq += 1
+            unique = f"{base}_{seq}"
+            path = os.path.join(d, f"{BATCH_PREFIX}_{unique}.json")
+        if unique != batch.get("batch_id"):
+            batch["batch_id"] = unique
         with open(path, "w", encoding="utf-8") as f:
             json.dump(batch, f, ensure_ascii=False, indent=1)
         out["path"] = path
@@ -123,12 +154,15 @@ def list_batches(limit: int = 20) -> list:
         b = load_batch(path)
         if not b:
             continue
+        # 2026-12-15（P1-12）：列表摘要容错，损坏的 items/after 结构不再导致异常
+        raw_items = b.get("items")
+        items = [it for it in raw_items if isinstance(it, dict)] if isinstance(raw_items, list) else []
         out.append({
             "path": path,
             "batch_id": b.get("batch_id") or os.path.basename(path),
             "created_at": b.get("created_at") or "",
-            "total": len(b.get("items") or []),
-            "tags": sum(len(it.get("after") or []) for it in (b.get("items") or [])),
+            "total": len(items),
+            "tags": sum(len(_safe_str_list(it.get("after"))) for it in items),
             "undone": bool(b.get("undone")),
             "undone_at": b.get("undone_at") or "",
             "options": b.get("options") or {},
@@ -139,7 +173,11 @@ def list_batches(limit: int = 20) -> list:
 
 
 def undo_batch(db, path: str) -> dict:
-    """按批次明细**精确撤销**：把每条条目还原为打标前的标签。
+    """按批次明细**差异撤销**：只撤回本批次造成的标签变更，保留打标后的其他手工修改。
+
+    差异公式（2026-12-15 P1-10① 方案A）：
+      本批新增 = after − before；本批移除 = before − after；
+      写回结果 = (当前标签 − 本批新增) ∪ 本批移除。
 
     返回 {'ok','total','restored','skipped','error'}；已撤销过的批次返回 ok=False。
     """
@@ -150,22 +188,58 @@ def undo_batch(db, path: str) -> dict:
     if batch.get("undone"):
         return {"ok": False, "error": "该批次已撤销过（可在明细文件中查看）",
                 "total": 0, "restored": 0, "skipped": 0}
-    items = batch.get("items") or []
-    # 只还原"当前确实与本批次写入结果一致"的条目？——为简单与可控，这里按明细全部还原
-    # （before 即打标前状态；即使其后用户又手工改过，撤销后仍为该批次的打标前状态，
-    #  这是"精确撤销"的既有语义，导入/恢复均以明细为准）
+    # 2026-12-15（P1-12）：结构校验——items 必须是列表，非 dict 项/非法 before 计入 skipped，
+    # 避免 AttributeError 或把非法数据传入标签写入层。
+    raw_items = batch.get("items")
+    if not isinstance(raw_items, list):
+        return {"ok": False, "error": "批次文件明细结构异常（items 不是列表）",
+                "total": 0, "restored": 0, "skipped": 0}
+    items = raw_items
+    # 2026-12-15（P1-10① 方案A 差异恢复）：撤销只撤回本批次造成的标签变更，
+    #   保留打标后用户手工做的其他标签修改（不再用 before 整体覆盖当前标签）：
+    #   本批新增 = after − before；本批移除 = before − after；
+    #   写回结果 = (当前标签 − 本批新增) ∪ 本批移除。
     assignments = {}
     skipped = 0
     for it in items:
+        if not isinstance(it, dict):
+            skipped += 1
+            continue
         try:
             eid = int(it.get("entry_id"))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
+            skipped += 1
+            continue
+        raw_before = it.get("before")
+        if raw_before is None:
+            before = []
+        elif isinstance(raw_before, list) and all(isinstance(t, str) for t in raw_before):
+            before = list(raw_before)
+        else:
+            skipped += 1
+            continue
+        # 2026-12-15（P1-10①）：after 同口径校验（缺省/None 视为空列表，非法结构跳过该条）。
+        raw_after = it.get("after")
+        if raw_after is None:
+            after = []
+        elif isinstance(raw_after, list) and all(isinstance(t, str) for t in raw_after):
+            after = list(raw_after)
+        else:
             skipped += 1
             continue
         if db.get_entry(eid) is None:      # 条目已被删除 → 跳过（不报错）
             skipped += 1
             continue
-        assignments[eid] = list(it.get("before") or [])
+        # 2026-12-15（P1-10① 方案A）：读取条目当前标签，按差异恢复写回。
+        current = db.list_entry_tag_names(eid)
+        before_set, after_set = set(before), set(after)
+        added = {t for t in after if t not in before_set}       # 本批新增的标签
+        removed = [t for t in before if t not in after_set]     # 本批移除的旧标签
+        new_tags = [t for t in current if t not in added]
+        for t in removed:
+            if t not in new_tags:
+                new_tags.append(t)
+        assignments[eid] = new_tags
     try:
         res = db.set_entry_tags_bulk(assignments, mode="replace", touch_updated=True)
     except Exception as exc:
@@ -176,14 +250,19 @@ def undo_batch(db, path: str) -> dict:
     try:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(batch, f, ensure_ascii=False, indent=1)
-    except Exception:
-        pass
+    except Exception as exc:
+        # 2026-12-15（P1-12）：状态写回失败不再静默返回 ok=True，避免状态失真/重复撤销；
+        # 此时标签已还原，返回失败并明确告知用户。
+        return {"ok": False,
+                "error": "标签已还原，但批次撤销状态写回失败：%s" % exc,
+                "total": len(items), "restored": res.get("entries", 0),
+                "skipped": skipped}
     return {"ok": True, "error": None, "total": len(items),
             "restored": res.get("entries", 0), "skipped": skipped}
 
 
 def _selftest() -> None:
-    """批次记录与精确撤销自测（临时库 + 临时 data 目录）。"""
+    """批次记录与撤销本次打标（差异撤销）自测（临时库 + 临时 data 目录）。"""
     import shutil
     import tempfile
 
@@ -227,7 +306,7 @@ def _selftest() -> None:
             assert batch_db_path(res["path"]) == os.path.join(tmp, "t.db"), \
                 batch_db_path(res["path"])           # 目标库路径可读回
 
-            # 3. 精确撤销 → 完全回到打标前
+            # 3. 撤销本次打标 → 完全回到打标前
             un = undo_batch(db, res["path"])
             assert un["ok"] and un["restored"] == 3, un
             assert [t["name"] for t in db.list_entry_tags(e1)] == ["原有"]
@@ -236,6 +315,34 @@ def _selftest() -> None:
             # 4. 幂等：重复撤销被拒绝
             assert undo_batch(db, res["path"])["ok"] is False
             assert list_batches()[0]["undone"] is True
+
+            # 3.5 差异撤销（2026-12-15 P1-10① 方案A）：打标后用户又手工增删标签时，
+            #     撤销只撤回本批变更，保留其后手工修改，并恢复本批移除的旧标签。
+            e4 = db.add_entry(Entry(name="丁", category_id=c1))
+            e5 = db.add_entry(Entry(name="戊", category_id=c1))
+            db.set_entry_tags(e4, ["旧有"])
+            b2 = new_batch({"对象": "差异撤销"})
+            b2["batch_id"] = "2026-09-14_12-00-00"
+            b2["items"] = [
+                # 丁：打标前[旧有] → 本批[旧有, 批增]（本批新增=批增，无移除）；
+                #     其后用户手工删掉[旧有]、手工新增[手加] → 当前[手加, 批增]
+                {"entry_id": e4, "name": "丁", "before": ["旧有"], "after": ["旧有", "批增"]},
+                # 戊：打标前[旧戊] → 本批[批新增]（本批新增=批新增，移除=旧戊）；
+                #     其后用户手工新增[手加戊] → 当前[批新增, 手加戊]
+                {"entry_id": e5, "name": "戊", "before": ["旧戊"], "after": ["批新增"]},
+            ]
+            r_b2 = save_batch(b2)
+            assert r_b2["ok"], r_b2
+            db.set_entry_tags_bulk({e4: ["手加", "批增"], e5: ["批新增", "手加戊"]},
+                                   mode="replace", touch_updated=False)
+            un_b2 = undo_batch(db, r_b2["path"])
+            assert un_b2["ok"] and un_b2["restored"] == 2, un_b2
+            # 丁：本批新增"批增"被撤回，手工"手加"保留，手工删除的"旧有"不被擅自恢复
+            assert [t["name"] for t in db.list_entry_tags(e4)] == ["手加"], \
+                db.list_entry_tag_names(e4)
+            # 戊：本批新增"批新增"被撤回，手工"手加戊"保留，本批移除的旧标签"旧戊"恢复
+            assert sorted(db.list_entry_tag_names(e5)) == ["手加戊", "旧戊"], \
+                db.list_entry_tag_names(e5)
 
             # 5. 保留份数：超过 BATCH_KEEP 时删除最旧的
             for i in range(BATCH_KEEP + 2):
@@ -255,7 +362,8 @@ def _selftest() -> None:
             un2 = undo_batch(db, r2["path"])
             assert un2["ok"] and un2["skipped"] == 1 and un2["restored"] == 0, un2
 
-            print("[打标批次] 生成/落盘/列表/精确撤销/幂等/保留份数/条目已删跳过 通过；"
+            # 2026-12-15（P1-10① 方案A）：自测范围补充"差异撤销"（打标后手工增删标签时只回退本批变更）
+            print("[打标批次] 生成/落盘/列表/撤销本次打标/差异撤销/幂等/保留份数/条目已删跳过 通过；"
                   "批次目录=%s" % batch_dir())
         finally:
             db.close()

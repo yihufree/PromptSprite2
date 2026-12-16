@@ -298,6 +298,13 @@ class AutoWordsDialog(ctk.CTkToplevel):
         if not _ws:
             self._tip("请先勾选要处理的词")
             return
+        # 2026-12-15（P1-11④）：删除词库记录前二次确认，避免误触不可恢复
+        from tkinter import messagebox
+        if not messagebox.askyesno(
+                "删除确认",
+                "确定从自动取词词库删除已勾选的 %d 个词吗？\n（删除后这些词的计数将丢失）" % len(_ws),
+                parent=self):
+            return
         _n = auto_words.remove(self.db, _ws)
         self._render()
         self._tip("✅ 已从词库删除 %d 个词" % _n)

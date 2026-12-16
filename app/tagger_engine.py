@@ -388,7 +388,10 @@ def detect_domain(texts, dict_data, ctx_names=None) -> tuple:
     if hay:
         best, best_hits = None, 0
         for dom, words in domain_map.items():
-            hits = sum(1 for w in (words or []) if w and _count(str(w).lower(), hay))
+            # 2026-12-15 16:40（P1-10② 修复）：`re:` 正则词不得转小写（否则 \D\W\S\B\A\Z 被破坏），
+            #   普通词仍转小写与既有口径一致；大小写由 _count 的 re.I 处理。
+            hits = sum(1 for w in (words or []) if w and _count(
+                str(w) if str(w).startswith("re:") else str(w).lower(), hay))
             if hits > best_hits:
                 best, best_hits = dom, hits
         if best:
@@ -581,7 +584,8 @@ def hotword_tags(texts, hotwords, limit: int = MAX_TAGS) -> list:
         _w = str(_w or "").strip()
         if not _w:
             continue
-        _key = _w.lower()
+        # 2026-12-15 16:40（P1-10② 修复）：`re:` 正则热点词保持原样（不转小写），普通词转小写去重
+        _key = _w if _w.startswith("re:") else _w.lower()
         if _key in scored:
             continue
         _s = 0.0

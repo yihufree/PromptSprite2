@@ -1,0 +1,334 @@
+{
+  "version": 2,
+  "exported_at": "2026-08-18 21:35:04",
+  "source": "preangelleo/illustration-style-samples (17 Illustration Styles)",
+  "domains": [
+    {
+      "name": "图像",
+      "sort_order": 2
+    }
+  ],
+  "domain_links": {
+    "图像": [
+      "手绘插画"
+    ]
+  },
+  "categories": [
+    {
+      "parent": null,
+      "name": "手绘插画",
+      "sort_order": 25
+    },
+    {
+      "parent": "手绘插画",
+      "name": "3D与动画风格",
+      "sort_order": 0
+    },
+    {
+      "parent": "手绘插画",
+      "name": "漫画与流行文化",
+      "sort_order": 1
+    },
+    {
+      "parent": "手绘插画",
+      "name": "艺术与幻想风格",
+      "sort_order": 2
+    },
+    {
+      "parent": "手绘插画",
+      "name": "设计与插画风格",
+      "sort_order": 3
+    }
+  ],
+  "entries": [
+    {
+      "path": [
+        "手绘插画",
+        "3D与动画风格"
+      ],
+      "name": "1. 1. 3D Rendered Cartoon",
+      "intro": "适用场景：Pixar-style volumetric rendering, professional 3D animation\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "1. 3D Rendered Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: High-quality 3D rendered cartoon style similar to Pixar/DreamWorks animation. Volumetric lighting with realistic shadows and reflections. Smooth, polished surfaces with subtle subsurface scattering. Rich depth of field with cinematic camera angles. Clean, professional 3D modeling with soft ambient occlusion. Vibrant colors with realistic material properties - romantic couple with expressive faces and realistic textures, workshop tools should have realistic metallic and wood materials.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/1._3D_Rendered_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "3D与动画风格"
+      ],
+      "name": "2. 2. Anime",
+      "intro": "适用场景：Japanese animation style with large expressive eyes\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "2. Anime",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Traditional Japanese anime/manga art style. Large expressive eyes with detailed highlights and reflections. Clean cel-shaded coloring with bold outlines. Dynamic romantic poses with exaggerated expressions. Vibrant, saturated colors typical of anime. Sharp, angular features with stylized proportions. Romantic couple in anime style with typical shoujo/romance manga aesthetic. Magical effects should have typical anime sparkle and energy patterns.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/2._Anime_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "3D与动画风格"
+      ],
+      "name": "3. 3. Chibi",
+      "intro": "适用场景：Cute miniaturized Japanese art style\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "3. Chibi",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Super deformed chibi style - extremely cute with oversized head (about 1/3 of total body height). Tiny body with stubby limbs. Enormous sparkling eyes taking up most of the face. Soft, round features with no sharp edges. Pastel color palette with soft, puffy textures. Everything should look adorable and kawaii. Simplified details but maximum cuteness factor.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/3._Chibi_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "3D与动画风格"
+      ],
+      "name": "4. 4. Pixar Style",
+      "intro": "适用场景：Professional 3D animation rendering\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "4. Pixar Style",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Authentic Pixar Animation Studios style. Highly detailed 3D rendering with perfect subsurface scattering on organic materials. Warm, emotional character design with subtle facial expressions. Advanced lighting techniques with realistic caustics and global illumination. Rich textures and materials. Characters designed to convey personality through shape language. Professional theatrical animation quality.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/4._Pixar_Style_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "3D与动画风格"
+      ],
+      "name": "5. 5. Rubber Hose",
+      "intro": "适用场景：1930s classic animation style\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "5. Rubber Hose",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Classic 1930s rubber hose animation style like early Mickey Mouse or Betty Boop. Characters with curved, flexible limbs that look like rubber hoses. Simple, rounded shapes with pie-cut eyes. Black and white with selective color. Bouncy, energetic poses. Hand-drawn animation aesthetic with slight imperfections. Vintage cartoon studio quality.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/5._Rubber_Hose_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "漫画与流行文化"
+      ],
+      "name": "6. 6. Comic Book",
+      "intro": "适用场景：American superhero comic aesthetic\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "6. Comic Book",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Classic American comic book illustration style. Bold, thick black outlines around all objects. Ben-Day dot shading patterns and halftone effects. Dynamic action poses with motion lines. Vibrant primary colors (red, blue, yellow) with high contrast. Speech bubble aesthetic even without text. Strong shadows and highlights for dramatic effect. Vintage 1960s Marvel/DC comic book appearance.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/6._Comic_Book_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "漫画与流行文化"
+      ],
+      "name": "7. 7. Pop Art",
+      "intro": "适用场景：Andy Warhol inspired bold graphics\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "7. Pop Art",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: 1960s Pop Art movement style like Andy Warhol or Roy Lichtenstein. Bold, vibrant colors with high contrast. Ben-day dots and halftone patterns. Multiple color variations like a Warhol print. Strong graphic design elements. Commercial art aesthetic. Flat, poster-like composition with bold typography feel even without text.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/7._Pop_Art_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "漫画与流行文化"
+      ],
+      "name": "8. 8. Cyberpunk Cartoon",
+      "intro": "适用场景：Futuristic neon-lit tech noir\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "8. Cyberpunk Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Dark cyberpunk aesthetic with neon cartoon elements. Glowing neon outlines in electric blue, hot pink, and acid green. Dark, moody background with holographic displays. Robot should have cybernetic enhancements and LED strips. Workshop filled with high-tech gadgets and floating holograms. Synthwave color palette with purple and teal tones. Futuristic graffiti-style details.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/8._Cyberpunk_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "艺术与幻想风格"
+      ],
+      "name": "9. 9. Fantasy Cartoon",
+      "intro": "适用场景：Magical medieval adventure style\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "9. Fantasy Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Medieval fantasy cartoon style with magical elements. Robot designed as a magical golem or enchanted automaton. Workshop as an alchemist's laboratory with crystal balls, spell books, and mystical ingredients. Warm, golden lighting from magical sources. Ornate decorative elements with Celtic or medieval patterns. Earth tones with magical purple and gold accents. Whimsical fairy-tale book illustration aesthetic.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/9._Fantasy_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "艺术与幻想风格"
+      ],
+      "name": "10. 10. Steampunk Cartoon",
+      "intro": "适用场景：Victorian brass and copper machinery\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "10. Steampunk Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Victorian steampunk aesthetic with brass, copper, and bronze materials. Robot with visible gears, steam pipes, and clockwork mechanisms. Workshop filled with Victorian-era machinery and inventions. Warm sepia and brass color palette. Gothic Victorian architecture elements. Steam effects and mechanical details everywhere. Jules Verne adventure book illustration style.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/10._Steampunk_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "艺术与幻想风格"
+      ],
+      "name": "11. 11. Surreal Cartoon",
+      "intro": "适用场景：Salvador Dalí inspired dream-like imagery\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "11. Surreal Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Salvador Dalí-inspired surrealist cartoon. Melting, impossible geometry and dream-like elements. Robot with surreal modifications like melting parts or impossible mechanical configurations. Workshop defying physics with floating objects, warped perspective, and optical illusions. Vivid, otherworldly colors. Reality-bending visual elements.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/11._Surreal_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "艺术与幻想风格"
+      ],
+      "name": "12. 12. Watercolor Cartoon",
+      "intro": "适用场景：Traditional paint with bleeding colors\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "12. Watercolor Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Traditional watercolor painting technique. Soft, flowing colors that blend naturally. Visible paper texture and watercolor bleeding effects. Loose, organic brush strokes. Transparent layers with natural color mixing. Slight color bleeding outside lines. Hand-painted illustration book aesthetic. Soft, dreamy atmosphere with natural watercolor imperfections.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/12._Watercolor_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "艺术与幻想风格"
+      ],
+      "name": "13. 13. Pastel Goth",
+      "intro": "适用场景：Dark themes with soft romantic colors\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "13. Pastel Goth",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Cute but dark pastel goth aesthetic. Soft pastel colors (lavender, mint green, baby pink) combined with gothic elements. Robot with adorable gothic accessories like tiny bat wings or skull decorations. Workshop with cute but spooky elements - friendly ghosts, kawaii skulls, pastel crystals. Soft, dreamy lighting with a slight dark romantic atmosphere.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/13._Pastel_Goth_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "设计与插画风格"
+      ],
+      "name": "14. 14. Flat Illustration",
+      "intro": "适用场景：Clean geometric vector art\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "14. Flat Illustration",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Clean, minimal flat design illustration. No gradients, shadows, or 3D effects. Bold, solid colors with geometric shapes. Simplified forms with clean lines. Modern vector art aesthetic. Balanced composition with plenty of white space. Contemporary color scheme with muted, sophisticated tones. Everything should look like it belongs in a modern app or website design.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/14._Flat_Illustration_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "设计与插画风格"
+      ],
+      "name": "15. 15. Minimalist Cartoon",
+      "intro": "适用场景：Simple shapes and limited color palette\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "15. Minimalist Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Extremely simplified minimalist cartoon. Reduce all details to essential shapes only. Maximum 3-4 colors total. Clean geometric forms with minimal detail. Think simple emoji or pictogram style. Robot as basic circles and rectangles. Workshop elements as simple symbolic shapes. Lots of negative space. Ultra-clean, almost abstract representation.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/15._Minimalist_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "设计与插画风格"
+      ],
+      "name": "16. 16. Noir Cartoon",
+      "intro": "适用场景：Film noir detective story aesthetic\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "16. Noir Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Dark, moody film noir aesthetic in cartoon form. High contrast black and white with selective color accents. Dramatic shadows and venetian blind lighting effects. Detective story atmosphere. Robot as a 1940s-style detective character. Workshop as a dimly lit private investigator's office. Cigarette smoke effects (stylized). Classic noir cinematography angles.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/16._Noir_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "手绘插画",
+        "设计与插画风格"
+      ],
+      "name": "17. 17. Sketch Cartoon",
+      "intro": "适用场景：Hand-drawn pencil sketch appearance\n使用方法：用你自己的场景描述替换基础场景，保留 STYLE 部分以获得一致的风格效果。",
+      "origin": "https://github.com/preangelleo/illustration-style-samples",
+      "features": "来源：preangelleo/illustration-style-samples（17 种卡通插画风格对比测试）",
+      "scenes": "卡通插画、动漫、3D渲染、手绘插画风格提示词",
+      "works": "",
+      "image_desc": "17. Sketch Cartoon",
+      "prompt_cn": "",
+      "prompt_en": "An exciting cartoon adventure scene featuring a brave young explorer discovering a hidden treasure chest in an ancient mystical library. The scene shows floating magical books, glowing crystals, ornate golden treasures spilling from an old wooden chest, with mystical light beams streaming through tall arched windows. Ancient scrolls and mysterious artifacts are scattered around, creating an atmosphere of wonder and discovery.\n\nSTYLE: Rough hand-drawn sketch aesthetic. Visible pencil strokes and construction lines. Loose, gestural drawing style. Sketchy shading with cross-hatching. Slightly imperfect lines that show the artist's hand. Unfinished, work-in-progress appearance. Traditional animation cleanup style. Authentic hand-drawn character.",
+      "image_plan": "https://raw.githubusercontent.com/preangelleo/illustration-style-samples/main/output/pressure_test_300concurrent/flux-dev/17._Sketch_Cartoon_flux-dev.jpg",
+      "is_favorite": 0
+    }
+  ]
+}

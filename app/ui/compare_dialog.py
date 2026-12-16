@@ -14,6 +14,7 @@ compare_dialog.py - 数据比对（2026-09-08 V1.7.0 新增，只读诊断）
 全程只读：备份库先复制到临时文件再打开，绝不写当前主库。
 可"导出差异报告（HTML）"另存。
 """
+import html as _html  # 2026-12-15（P1-11③）：HTML 报告内容转义，防止条目名/备注中的特殊字符破坏报告结构
 import os
 import shutil
 import tempfile
@@ -306,6 +307,8 @@ class CompareDialog(ctk.CTkToplevel):
         self.geometry("900x560")
         self.transient(master)
         self.grab_set()
+        # 2026-12-15（P1-11③）：标题栏关闭按钮统一走 _close，确保释放模态抓取并清理临时目录
+        self.protocol("WM_DELETE_WINDOW", self._close)
 
         self._build()
         self._choose_file()
@@ -410,8 +413,10 @@ class CompareDialog(ctk.CTkToplevel):
         if not out:
             return
         m = self._report_meta
+        # 2026-12-15（P1-11③）：对单元格内容做 HTML 转义，避免名称/备注含 < > & 等字符导致报告结构错乱
         tr = "".join(
-            f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>"
+            f"<tr><td>{_html.escape(str(a))}</td><td>{_html.escape(str(b))}</td>"
+            f"<td>{_html.escape(str(c))}</td></tr>"
             for a, b, c in self._rows)
         html = (
             "<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'>"
@@ -421,7 +426,7 @@ class CompareDialog(ctk.CTkToplevel):
             "th,td{border:1px solid #ccc;padding:4px 8px;font-size:13px;text-align:left}"
             "th{background:#eef2f7}</style></head><body>"
             f"<h2>PromptSprite 数据比对报告</h2>"
-            f"<p>生成时间：{m['at']}<br>对比备份库：{m['backup_file']}"
+            f"<p>生成时间：{_html.escape(str(m['at']))}<br>对比备份库：{_html.escape(str(m['backup_file']))}"
             f"<br>条目总数：当前 {m['current']} / 备份 {m['backup_total']}"
             f"<br>条目差异：新增 {m['entry_add']}、删除 {m['entry_del']}、"
             f"内容修改 {m['entry_mod']}、位置关联变化 {m['entry_loc']}"
@@ -445,6 +450,12 @@ class CompareDialog(ctk.CTkToplevel):
                 pass
 
     def _close(self) -> None:
+        # 2026-12-15（P1-11③）：防止重复关闭（按钮/标题栏/无文件自动关闭）触发已销毁窗口异常
+        try:
+            if not self.winfo_exists():
+                return
+        except Exception:
+            return
         if self._tmp_dir:
             shutil.rmtree(self._tmp_dir, ignore_errors=True)
             self._tmp_dir = None

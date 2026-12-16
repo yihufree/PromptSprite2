@@ -36,6 +36,11 @@ class SettingsDialog(ctk.CTkToplevel):
         self.resizable(False, False)
         self.transient(master)
         self.grab_set()
+        # 2026-12-15（P1-11①）：模态抓取可临时释放并在用户点回本窗口时恢复，
+        #   避免打开子对话框/内嵌管理页期间抓取丢失或主窗不可交互
+        self._modal_released = False
+        self._modal_ignore_focus = False
+        self.bind("<FocusIn>", self._on_focus_in, add="+")
 
         # 读取当前设置
         self._remember = db.get_meta(config.META_REMEMBER_SIZE) != "0"
@@ -390,7 +395,7 @@ class SettingsDialog(ctk.CTkToplevel):
                                             fg_color=_C_TAG,
                                             command=self._open_source_tag)
         self._mgr_btn_source.pack(side="left", padx=(6, 0))
-        _hint(pg_tag, "批量打标：先备份 + 先预演 + 二次确认 + 可精确撤销；"
+        _hint(pg_tag, "批量打标：先备份 + 先预演 + 二次确认 + 可撤销本次打标（按当前标签差异回退）；"  # 2026-12-16 08:36（修复项 #7）：统一为差异撤销措辞
                       "清理垃圾标签：先预览、执行前自动整库备份。", 5)
         # 2026-09-16（批次 12-2，用户要求 2）：取词是否用于"批量打标 / 离线打标"
         #   —— 与「批量智能自动打标」对话框的「⑦ 取词用于批量打标」是**同一个开关**（同 meta 键）。
@@ -452,6 +457,10 @@ class SettingsDialog(ctk.CTkToplevel):
         _af = ctk.CTkFrame(pg_tag, fg_color="transparent")
         _af.grid(row=11, column=1, padx=pad, pady=8, sticky="w")
         _cfg3 = auto_words.load_cfg(self.db)
+        # 2026-12-15（P1-9）：记录打开时的自动取词配置快照，保存时仅写回本窗口实际改动项
+        self._aw_snapshot = {"enabled": bool(_cfg3.get("enabled")),
+                             "hot_th": str(_cfg3.get("hot_th")),
+                             "tag_th": str(_cfg3.get("tag_th"))}
         self.sw_aw = ctk.CTkSwitch(_af, text="启用采集")
         self.sw_aw.select() if _cfg3.get("enabled") else self.sw_aw.deselect()
         self.sw_aw.pack(side="left", padx=(0, 10))
@@ -534,14 +543,92 @@ class SettingsDialog(ctk.CTkToplevel):
         ctk.CTkButton(btn_row, text="取消", width=110,
                       command=self.destroy).pack(side="right")
 
+    # 2026-12-15（P1-11①）：模态抓取释放 / 恢复与子对话框统一调度
+    def _modal_release(self) -> None:
+        """临时释放本窗口模态抓取，允许主窗/子对话框交互。"""
+        try:
+            self.grab_release()
+        except Exception:
+            pass
+        self._modal_released = True
+
+    def _modal_restore(self) -> None:
+        """恢复本窗口模态抓取并置前（仅在窗口仍存在时）。"""
+        try:
+            if not self.winfo_exists():
+                return
+            self.lift()
+            self.grab_set()
+            self._modal_released = False
+            self._modal_ignore_focus = False
+        except Exception:
+            pass
+
+    def _clear_modal_focus_guard(self) -> None:
+        """清除置前操作引发的短暂焦点忽略标记（2026-12-15 P1-11①）。"""
+        self._modal_ignore_focus = False
+
+    def _on_focus_in(self, _event=None) -> None:
+        """用户点回设置窗口时，若此前释放过模态抓取且当前无其它抓取，则恢复。"""
+        if getattr(self, "_modal_ignore_focus", False):
+            return
+        if not getattr(self, "_modal_released", False):
+            return
+        try:
+            if self.grab_current() is not None:
+                return
+        except Exception:
+            return
+        self._modal_restore()
+
+    def _run_child_dialog(self, fn_name: str) -> None:
+        """释放模态 → 调用主窗口入口打开子对话框 → 等待其关闭 → 恢复模态。"""
+        fn = getattr(self.master, fn_name, None)
+        if not callable(fn):
+            return
+        self._modal_release()
+        try:
+            dlg = fn()
+            if dlg is not None and hasattr(dlg, "winfo_exists") and dlg.winfo_exists():
+                self.wait_window(dlg)
+        except Exception:
+            pass
+        finally:
+            self._modal_restore()
+
+    def _run_embedded_manager(self, fn_name: str) -> None:
+        """释放模态 → 切换到主窗口内嵌管理页 → 置前；用户点回本窗口时由 FocusIn 恢复模态。"""
+        fn = getattr(self.master, fn_name, None)
+        if not callable(fn):
+            return
+        self._modal_release()
+        try:
+            fn()
+        except Exception:
+            pass
+        finally:
+            # 2026-12-15（P1-11①）：置前可能触发 FocusIn，短暂忽略该事件，
+            #   避免立刻重新抓取模态而阻断用户在刚打开的主窗管理页上的操作
+            self._modal_ignore_focus = True
+            # 2026-12-16 08:36（用户确认修复项 #1）：原 self.lift() 置前的是设置窗自身，
+            #   会遮挡刚打开的主窗内嵌管理页；改为置前主窗并聚焦，确保用户可操作管理页
+            try:
+                self.master.lift()
+                self.master.focus_force()
+            except Exception:
+                pass
+            try:
+                self.after(250, self._clear_modal_focus_guard)
+            except Exception:
+                self._modal_ignore_focus = False
+
     def _open_field_manager(self) -> None:
         """打开主窗口的"字段管理"对话框（2026-09-13 1-A-4 新增入口）。
 
         通过主窗口方法调用，避免本模块反向依赖字段管理对话框（保持功能隔离）。
         """
-        fn = getattr(self.master, "_open_field_manager", None)
-        if callable(fn):
-            fn()
+        # 2026-12-15（P1-11①）：统一走子对话框调度，确保关闭后恢复设置窗模态
+        self._run_child_dialog("_open_field_manager")
 
     def _open_auto_words(self) -> None:
         """打开「🧠 自动取词词库」管理对话框（2026-09-16 批次 12-3）。
@@ -549,18 +636,8 @@ class SettingsDialog(ctk.CTkToplevel):
         与「字段管理 / 热点词管理」同一做法：经主窗口方法调用（避免反向依赖）；
         本对话框需在主窗口之上交互，故先释放本窗口的模态抓取。
         """
-        fn = getattr(self.master, "_open_auto_words_manager", None)
-        if not callable(fn):
-            return
-        try:
-            self.grab_release()
-        except Exception:
-            pass
-        fn()
-        try:
-            self.lift()
-        except Exception:
-            pass
+        # 2026-12-15（P1-11①）：统一走子对话框调度，关闭后恢复设置窗模态
+        self._run_child_dialog("_open_auto_words_manager")
 
     def _open_tag_cleanup(self) -> None:
         """打开「🧹 清理垃圾标签」对话框（2026-09-17 新增，用户要求 3）。
@@ -569,18 +646,8 @@ class SettingsDialog(ctk.CTkToplevel):
         （避免本模块反向依赖具体对话框）。本对话框需在主窗口之上交互，
         故先释放本窗口的模态抓取。
         """
-        fn = getattr(self.master, "_open_tag_cleanup", None)
-        if not callable(fn):
-            return
-        try:
-            self.grab_release()
-        except Exception:
-            pass
-        fn()
-        try:
-            self.lift()
-        except Exception:
-            pass
+        # 2026-12-15（P1-11①）：统一走子对话框调度，关闭后恢复设置窗模态
+        self._run_child_dialog("_open_tag_cleanup")
 
     # ---- 标签推荐策略与顺序（2026-09-16 批次 11-6，用户确认问题 2） ---- #
     # 2026-09-16（批次 12-2）：改为**两列紧凑布局**（每行 2 个来源）＋短标签，
@@ -660,18 +727,8 @@ class SettingsDialog(ctk.CTkToplevel):
         注：标签页面位于主窗口内，故先释放本窗口的模态抓取（否则主窗口不可交互）；
         本窗口保持打开，返回后可继续修改设置并按"确定/取消"。
         """
-        fn = getattr(self.master, "_open_hotword_manager", None)
-        if not callable(fn):
-            return
-        try:
-            self.grab_release()
-        except Exception:
-            pass
-        fn()
-        try:
-            self.lift()
-        except Exception:
-            pass
+        # 2026-12-15（P1-11①）：内嵌管理页调度（主窗可交互；点回设置窗自动恢复模态）
+        self._run_embedded_manager("_open_hotword_manager")
 
     def _open_dict_manager(self) -> None:
         """打开主窗口的"词表管理"（2026-09-14 12:00 阶段 0.5 新增入口）。
@@ -679,28 +736,16 @@ class SettingsDialog(ctk.CTkToplevel):
         与「🏷 热点词管理…」同一做法：经主窗口方法调用，实际复用标签页面的【词表】页签；
         因该页面位于主窗口内，先释放本窗口的模态抓取（否则主窗口不可交互）。
         """
-        fn = getattr(self.master, "_open_dict_manager", None)
-        if not callable(fn):
-            return
-        try:
-            self.grab_release()
-        except Exception:
-            pass
-        fn()
-        try:
-            self.lift()
-        except Exception:
-            pass
+        # 2026-12-15（P1-11①）：内嵌管理页调度（主窗可交互；点回设置窗自动恢复模态）
+        self._run_embedded_manager("_open_dict_manager")
 
     def _open_batch_tag(self) -> None:
         """打开主窗口的「🤖 批量智能自动打标」对话框（2026-09-14 阶段 2 新增入口）。
 
         与「🏷 热点词管理…」同一做法：经主窗口方法调用（避免本模块反向依赖该对话框）。
         """
-        fn = getattr(self.master, "_open_batch_tag", None)
-        if not callable(fn):
-            return
-        fn()
+        # 2026-12-15（P1-11①）：统一走子对话框调度，关闭后恢复设置窗模态
+        self._run_child_dialog("_open_batch_tag")
 
     def _open_source_tag(self) -> None:
         """打开主窗口的「🏷 来源标注」对话框（2026-09-23 阶段 1-3 新增入口）。
@@ -708,10 +753,8 @@ class SettingsDialog(ctk.CTkToplevel):
         与「🤖 批量智能打标…」同一做法：经主窗口方法调用（避免本模块反向依赖该对话框）。
         此入口不预选范围（默认「🌐 全库」）；右键菜单入口才会预选节点。
         """
-        fn = getattr(self.master, "_open_source_tag", None)
-        if not callable(fn):
-            return
-        fn()
+        # 2026-12-15（P1-11①）：统一走子对话框调度，关闭后恢复设置窗模态
+        self._run_child_dialog("_open_source_tag")
 
     def _show_about(self) -> None:
         """关于窗口：软件名、版本、本机运行信息、功能亮点与各版本修订（2026-09-12 完善至 V1.9.0）。
@@ -758,7 +801,7 @@ class SettingsDialog(ctk.CTkToplevel):
             "  - 标签页面（工具栏「🏷」）：标签云 ⇄ 列表＋计数双呈现、且/或组合过滤、重命名 /\n"
             "    合并 / 删除 / 清理未使用；与四级目录互斥\n"
             "  - 批量打标：「🤖 批量打标…」对「仅无标签」或「全部」条目批量打标（强制先备份 +\n"
-            "    必须先预演 + 二次确认，执行后可精确撤销）\n"
+            "    必须先预演 + 二次确认，执行后可撤销本次打标）\n"  # 2026-12-16 08:36（修复项 #7）：统一为差异撤销措辞
             "  - 词表 / 热点词：标签页面页签或 设置 → 标签与词表；支持「➕ 增量导入」「↺ 恢复出厂」\n"
             "  - 智能自动取词词库：自动沉淀词表外新词，达阈值升热点词 / 提示并入词表\n"
             "    （入口：设置 → 标签与词表 →「🧠 自动取词词库…」）\n"
@@ -923,21 +966,30 @@ class SettingsDialog(ctk.CTkToplevel):
                          "1" if self.sw_auto_tag.get() else "0")
         # 2026-09-16（批次 12-2，用户要求 2）：取词是否用于"批量打标 / 离线打标"
         #   （与「批量智能自动打标」对话框共用同一 meta 键）
-        self.db.set_meta(config.META_FALLBACK_BATCH,
-                         "1" if self.sw_fb_batch.get() else "0")
+        # 2026-12-15（P1-9）：仅当本窗口实际切换了该开关才写回，
+        #   不覆盖其他对话框打开期间对同一 meta 的修改
+        _fb_now = bool(self.sw_fb_batch.get())
+        if _fb_now != bool(self._fallback_batch):
+            self.db.set_meta(config.META_FALLBACK_BATCH, "1" if _fb_now else "0")
         # 2026-09-16（批次 12-3，用户要求 1）：智能自动取词——开关与两个阈值
         #   （先读回 meta 里的既有值再覆盖，避免把"含 T2 采集 / 上限"等本页不展示的项清掉）
+        # 2026-12-15（P1-9）：只写回本窗口相对"打开快照"发生改动的项，
+        #   避免覆盖其他对话框期间的修改；无改动时不调用 save_cfg
         _aw = auto_words.load_cfg(self.db)
-        _aw["enabled"] = bool(self.sw_aw.get())
+        _aw_changed = False
+        if bool(self.sw_aw.get()) != self._aw_snapshot.get("enabled"):
+            _aw["enabled"] = bool(self.sw_aw.get())
+            _aw_changed = True
         for _k, _ent in (("hot_th", self.ent_aw_hot), ("tag_th", self.ent_aw_tag)):
-            _v = (self.ent_aw_hot.get() if _k == "hot_th" else self.ent_aw_tag.get()) or ""
-            _v = str(_v).strip()
-            if _v.isdigit() and int(_v) >= 1:
+            _v = str((_ent.get() if _ent is not None else "") or "").strip()
+            if _v != self._aw_snapshot.get(_k) and _v.isdigit() and int(_v) >= 1:
                 _aw[_k] = int(_v)
-        try:
-            auto_words.save_cfg(self.db, _aw)
-        except Exception:
-            pass
+                _aw_changed = True
+        if _aw_changed:
+            try:
+                auto_words.save_cfg(self.db, _aw)
+            except Exception:
+                pass
         # 界面外观（2026-09-15，批次 4）：6 组字体/字号/颜色 → 统一交给数据层校验后写 meta
         #   （"默认（不改）"→ 不写入该项；非法/越界值由 ui_appearance.normalize 丢弃）
         _look = {}

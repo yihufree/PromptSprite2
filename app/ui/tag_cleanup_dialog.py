@@ -186,15 +186,22 @@ class TagCleanupDialog(ctk.CTkToplevel):
             text_color=_C_OK)
 
     def _entry_refresh(self) -> None:
-        """通知主窗口刷新受影响的视图（标签页面 + 条目区标签缓存）。"""
+        """通知主窗口刷新受影响的视图（标签页面 + 条目区）。
+
+        2026-12-15（P1-8）：原实现调用 `refresh_domains(silent=True)` 会执行
+        `_render_entries([], "条目")` 清空条目区，且无论标签页是否开启都重建标签页；
+        现统一调用主窗口 `_refresh_after_tag_change()`（作废标签缓存→刷新当前视图/标签页/详情）。
+        """
         m = self.master
+        fn = getattr(m, "_refresh_after_tag_change", None)
+        if callable(fn):
+            fn()
+            return
+        # 兜底（旧主窗口对象）：最小化兼容处理
         try:
             m._entry_tags_cache = {}          # 标签已变 → 作废预取缓存
         except Exception:
             pass
-        fn = getattr(m, "_refresh_tag_page", None)
-        if callable(fn):
-            fn()
-        fn2 = getattr(m, "refresh_domains", None)
-        if callable(fn2):
-            fn2(silent=True)
+        tf = getattr(m, "_refresh_tag_page", None)
+        if callable(tf):
+            tf()

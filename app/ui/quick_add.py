@@ -161,8 +161,11 @@ class QuickAddWindow(ctk.CTkToplevel):
                 pass
 
         _apply()
-        self.after(60, _apply)     # 映射后校正（DPI 下真实像素与估算可能相差数像素）
-        self.after(220, _apply)
+        # 2026-12-15（P1-11④）：保存定时器 id，窗口关闭时取消，避免回调打到已销毁窗口
+        self._layout_timers = [
+            self.after(60, _apply),     # 映射后校正（DPI 下真实像素与估算可能相差数像素）
+            self.after(220, _apply),
+        ]
 
     # ------------------------------------------------------------------ #
     # 布局
@@ -570,16 +573,35 @@ class QuickAddWindow(ctk.CTkToplevel):
                   works=self._box("works"), image_desc=self._box("image_desc"),
                   prompt_cn=self._box("prompt_cn"), prompt_en=self._box("prompt_en"),
                   image_plan=self._box("image_plan"))
+        # 2026-12-16 08:45（用户确认修复项 #2 方案①）：与主窗口新增口径对齐——
+        #   保存前按内容键做精确重复提示，用户可选择“仍要保存”后继续
+        dup = self.db.find_content_duplicates(self.db.content_key(e))
+        if dup:
+            sample = "、".join(d["name"] for d in dup)
+            if not messagebox.askyesno(
+                    "内容重复提示",
+                    f"检测到 {len(dup)} 个相同内容的条目（示例：{sample}）。\n\n仍要保存吗？",
+                    parent=self):
+                self.name_entry.focus_set()
+                return
         _new_id = self.db.add_entry(e)
         # 2026-09-14（阶段 3）：新增保存后写入标签（拿到新 id 才能写）
         #   注：旧版此窗口没有标签输入项，故此前从不写 entry_tags。
         try:
             if self._tag_names:
                 self.db.set_entry_tags(_new_id, self._tag_names)
-        except Exception:
-            pass
+        except Exception as exc:
+            # 2026-12-15（P1-11④）：不再静默吞掉标签写入异常，改为提示用户（条目本身已保存）
+            try:
+                self.master.toast(f"⚠ 标签保存失败：{exc}", color=_C_DANGER)
+            except Exception:
+                messagebox.showwarning("标签保存失败",
+                                       f"条目已保存，但标签写入失败：\n{exc}", parent=self)
         self._saved_count += 1
-        self.master.refresh_domains(silent=True)  # 2026-08-18（P1-2）：静默刷新，不打断主窗口连续录入
+        # 2026-12-16 09:03（方案 A 修复快速新建保存后清空条目区）：改调主窗专用刷新
+        #   refresh_domains(silent=True) 末尾无条件清空条目区（与 P1-8 同类根因），
+        #   改为重建导航 + 按当前视图恢复条目区与详情，保留浏览上下文且新条目可见
+        self.master.refresh_after_quick_add()
         self.lock_label.configure(
             text=f"✅ 已保存 {self._saved_count} 条（最后：{name}）", text_color=_C_OK)
         self._clear_form()
@@ -815,7 +837,9 @@ class QuickAddWindow(ctk.CTkToplevel):
                 self.master.toast("未找到链接（请输入 http:// 或 https:// 开头网址）",
                                   color=_C_DANGER)
             except Exception:
-                messagebox.showinfo("提示", "未找到链接（请输入 http:// 或 https:// 开头网址）")
+                # 2026-12-15（P1-11②）：补 parent=self，确保提示框归属当前窗口
+                messagebox.showinfo("提示", "未找到链接（请输入 http:// 或 https:// 开头网址）",
+                                    parent=self)
 
     def _close(self) -> None:
         # 2026-09-15 17:15（批次 8-D）：关闭窗口前取消"未到点"的自动推荐防抖定时器，
@@ -826,6 +850,13 @@ class QuickAddWindow(ctk.CTkToplevel):
         except Exception:
             pass
         self._suggest_timer = None
+        # 2026-12-15（P1-11④）：同时取消延迟定位校正定时器
+        for _tid in getattr(self, "_layout_timers", []) or []:
+            try:
+                self.after_cancel(_tid)
+            except Exception:
+                pass
+        self._layout_timers = []
         try:
             self.grab_release()
         except Exception:

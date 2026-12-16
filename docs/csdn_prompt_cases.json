@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "exported_at": "2026-08-18 21:28:30",
+  "source": "CSDN 博客：AI绘画提示词宝典：7个案例深度解析 (https://blog.csdn.net/m0_74942241/article/details/146011708)",
+  "domains": [
+    {
+      "name": "图像",
+      "sort_order": 2
+    }
+  ],
+  "domain_links": {
+    "图像": [
+      "提示词拆解案例"
+    ]
+  },
+  "categories": [
+    {
+      "parent": null,
+      "name": "提示词拆解案例",
+      "sort_order": 24
+    }
+  ],
+  "entries": [
+    {
+      "path": [
+        "提示词拆解案例"
+      ],
+      "name": "赛博朋克人像（AI绘画提示词案例）",
+      "intro": "案例1：赛博朋克人像。使用模型：FLUX flux-1.1-pro。\n提示词拆解：\n**主题：**数学投影，特写人脸（Jessica Szohr，演员名，可替换成你想要的人物）\n  **背景：**逻辑环境背景，幽灵和埃及/民俗风格（关键词叠加，营造更丰富的效果）\n  **细节：**粉黑全息方程式投影在皮肤上，方程式持续变化，营造魔兽世界和完美对称的氛围（丰富的细节描述，使画面更具特色）\n  **风格：**胶片风格",
+      "origin": "https://blog.csdn.net/m0_74942241/article/details/146011708",
+      "features": "来源：CSDN《AI绘画提示词宝典：7个案例深度解析》（m0_74942241）",
+      "scenes": "AI绘画提示词学习、图像生成实战案例",
+      "works": "",
+      "image_desc": "赛博朋克人像示例图",
+      "prompt_cn": "",
+      "prompt_en": "Shadowrun Math Projection - A close-up of a person's face (Jessica Szohr) with set logical ambient background, DayGlo pink black holographic equations projected Crisis Point their skin. The background is Ghost and [Egyptian|Folk], with the equations appearing Cinestill and ever-changing, creating a World of Warcraft and perfect symmetry mood",
+      "image_plan": "https://i-blog.csdnimg.cn/img_convert/427bbf0ee807aec2b25a810b70509c50.jpeg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "提示词拆解案例"
+      ],
+      "name": "废土探险家（AI绘画提示词案例）",
+      "intro": "案例2：废土探险家。使用模型：Stable Diffusion 3.5 Large。\n提示词拆解：\n**人物：**坚韧的废土侦察兵，风化的皮肤，坚定的目光，头发编织着发现的物体（细节刻画人物特征）\n  **服装：**由重新利用的皮革和回收金属制成的实用而时尚的服装（呼应废土主题）\n  **环境：**荒凉的景观，废墟、地面开裂、热霾扭曲（环境描写烘托氛围）\n  **氛围：**忧郁而充满希望（情感关键词）\n  **细节：**远处一座正在重建的坍塌桥梁（象征希望）\n  **光线：**广角和强烈的背光（画面构图）",
+      "origin": "https://blog.csdn.net/m0_74942241/article/details/146011708",
+      "features": "来源：CSDN《AI绘画提示词宝典：7个案例深度解析》（m0_74942241）",
+      "scenes": "AI绘画提示词学习、图像生成实战案例",
+      "works": "",
+      "image_desc": "废土探险家示例图",
+      "prompt_cn": "",
+      "prompt_en": "A resilient wasteland scout, with weathered skin, a determined gaze and hair braided with found objects that subtly chime with her movements, wears practical but stylish clothing crafted from repurposed leather and salvaged metal, traversing a desolate landscape where ruins seem to shift, and where the very ground seems to be cracking with the weight of time and with the heat haze subtly distorting the world around her, emphasizing her strength, and the harshness of the environment with a wide angle and a strong backlighting that captures the vast scale of the world and the resilience of her character, and a mood that is both melancholic and hopeful, the image of a collapsing bridge reforming itself in the distance reflects both the decay of the world around her, but also the promise of a future that is still yet to be decided.",
+      "image_plan": "https://i-blog.csdnimg.cn/img_convert/7d1ed8adcab935f7382d5886ba57bb4e.jpeg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "提示词拆解案例"
+      ],
+      "name": "赛博朋克女武士（AI绘画提示词案例）",
+      "intro": "案例3：赛博朋克女武士。使用模型：FLUX flux-1.1-pro。\n提示词拆解：\n**风格：**ck-sfc风格（参考特定艺术家风格）\n  **人物：**女性赛博朋克机器人武士（核心关键词）\n  **细节：**镜面面罩、超精细头盔、飘逸的黑色头发、反光黑色和霓虹红色盔甲、机器人关节、金属、电缆和电线、武士刀（丰富的细节描述）\n  **背景：**暗示东方寺庙的抽象背景（背景与人物相呼应）",
+      "origin": "https://blog.csdn.net/m0_74942241/article/details/146011708",
+      "features": "来源：CSDN《AI绘画提示词宝典：7个案例深度解析》（m0_74942241）",
+      "scenes": "AI绘画提示词学习、图像生成实战案例",
+      "works": "",
+      "image_desc": "赛博朋克女武士示例图",
+      "prompt_cn": "",
+      "prompt_en": "in the style of ck-sfc, female cyberpunk robot samurai, robot face with mirrored face shield, hyperdetailed helmet, flowing black hair, reflective black and neon red armor, robot joints, body made of metals, cables and wires, a katana strapped to her back, abstract background suggesting eastern temple",
+      "image_plan": "https://i-blog.csdnimg.cn/img_convert/c071764bdb171eb5401d782bbb4dabd2.jpeg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "提示词拆解案例"
+      ],
+      "name": "探戈舞（AI绘画提示词案例）",
+      "intro": "案例4：探戈舞。使用模型：Midjourney 6.1。\n提示词拆解：\n**主题：**男女跳探戈\n  **风格：**油画\n  **服装：**正式服装，女士穿红色连衣裙\n  **背景：**深灰色，营造神秘和优雅的氛围\n  参数：--s 500 (stylize), --v 6.0 (版本), --style raw (原始风格), --ar 51:91 (宽高比)",
+      "origin": "https://blog.csdn.net/m0_74942241/article/details/146011708",
+      "features": "来源：CSDN《AI绘画提示词宝典：7个案例深度解析》（m0_74942241）",
+      "scenes": "AI绘画提示词学习、图像生成实战案例",
+      "works": "",
+      "image_desc": "探戈舞示例图",
+      "prompt_cn": "",
+      "prompt_en": "An oil painting man and woman are dancing the tango, both dressed in formal attire with the woman wearing a red dress. The background is a dark gray, creating an atmosphere of mystery and elegance, --s 500 --v 6.0 --style raw --ar 51:91",
+      "image_plan": "https://i-blog.csdnimg.cn/img_convert/889c5f7b0314243c1eb03a0ee10c600b.jpeg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "提示词拆解案例"
+      ],
+      "name": "秋日暖阳下的女子（AI绘画提示词案例）",
+      "intro": "案例5：秋日暖阳下的女子。使用模型：FLUX FLUX.1 [Dev]。\n提示词拆解：\n**视角：**低角度拍摄\n  **人物：**身材匀称的女子，长而波浪状的棕色头发，穿着紧身白色毛衣和牛仔裤\n  **环境：**秋天，大树下，橙色和黄色的树叶，阳光透过树叶，斑驳的阴影\n  **氛围：**温暖，金色光线，秋日氛围\n  **细节：**浅景深，柔和的背景，轻微的胶片颗粒感",
+      "origin": "https://blog.csdn.net/m0_74942241/article/details/146011708",
+      "features": "来源：CSDN《AI绘画提示词宝典：7个案例深度解析》（m0_74942241）",
+      "scenes": "AI绘画提示词学习、图像生成实战案例",
+      "works": "",
+      "image_desc": "秋日暖阳下的女子示例图",
+      "prompt_cn": "",
+      "prompt_en": "Low angle shot of a fit woman with long, wavy, frosted brunette hair, wearing a tight white sweater and jeans, standing under a large tree with orange and yellow autumn leaves. Bright, warm sunlight filters through the leaves, casting dappled shadows on her fit body. She stands confidently, her expression serene, with a slight smile. The scene is framed with a shallow depth of field, soft focus on the background, and a slight film grain. Warm, golden-hour lighting enhances the autumnal atmosphere, with soft, diffused sunlight coming from the left, creating a gentle, natural glow.",
+      "image_plan": "https://i-blog.csdnimg.cn/img_convert/901d011c02ac6411d0e32b8b14322806.jpeg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "提示词拆解案例"
+      ],
+      "name": "彩虹沙发（AI绘画提示词案例）",
+      "intro": "案例6：彩虹沙发。使用模型：Midjourney 6.1。\n提示词拆解：\n**主题：**概念单人沙发，彩虹灵感\n  **风格：**高分辨率摄影，后现代主义，写实主义\n  **细节：**弯曲形状，彩色粗绳纹理，浅色木腿\n  **环境：**纯白色背景空间，阳光投射柔和阴影，边缘照明设置\n  参数：--ar 9:16, --style raw, --stylize 200, --v 6.1",
+      "origin": "https://blog.csdn.net/m0_74942241/article/details/146011708",
+      "features": "来源：CSDN《AI绘画提示词宝典：7个案例深度解析》（m0_74942241）",
+      "scenes": "AI绘画提示词学习、图像生成实战案例",
+      "works": "",
+      "image_desc": "彩虹沙发示例图",
+      "prompt_cn": "",
+      "prompt_en": "high resolution photography, conceptual single sofa, inspired by rainbow, curved shape form, colorful thick rope texture, Phase One XF IQ4 150MP, tethered shooting, postmodernism, solid white backdrop space, realism sunlight casting soft shadows, rim lighting setup, light wooden leg detail, studio quality finish --ar 9:16 --style raw --stylize 200 --v 6.1",
+      "image_plan": "https://i-blog.csdnimg.cn/img_convert/d6a33c00536ad5a95f7c110db6e74ea9.jpeg",
+      "is_favorite": 0
+    },
+    {
+      "path": [
+        "提示词拆解案例"
+      ],
+      "name": "窗边少女（AI绘画提示词案例）",
+      "intro": "案例7：窗边少女。使用模型：FLUX flux-1.1-pro-ultra。\n提示词拆解：\n**主题：**女性在窗户附近\n  **风格：**照片，35mm胶片\n  **姿势：**可爱的姿势\n  **光线：**来自窗外透过木百叶窗的光线，照亮她\n  **细节：**浓密的眉毛，幽灵般浅色的眼睛，波浪状的头发，穿着黄色上衣，橄榄色牛仔短裤",
+      "origin": "https://blog.csdn.net/m0_74942241/article/details/146011708",
+      "features": "来源：CSDN《AI绘画提示词宝典：7个案例深度解析》（m0_74942241）",
+      "scenes": "AI绘画提示词学习、图像生成实战案例",
+      "works": "",
+      "image_desc": "窗边少女示例图",
+      "prompt_cn": "",
+      "prompt_en": "photo, cute pose, a female is near a window, the light from outside shines in thru slats of the wooden blinds, the sharp light illuminate her with bands, thick eyebrows, ghostly light eyes, wavy hair, wearing yellow top, olive jean shorts, 35mm film",
+      "image_plan": "https://i-blog.csdnimg.cn/img_convert/b2112ffd39419331a2375ce5ec706f48.jpeg",
+      "is_favorite": 0
+    }
+  ]
+}

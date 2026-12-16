@@ -16,6 +16,7 @@ import os
 import re
 import shutil  # 2026-09-07：条目"复制到"独立副本时复制关联图片文件
 import sqlite3
+from contextlib import contextmanager  # 2026-12-15（P0-5）：统一事务上下文
 from datetime import datetime, timedelta
 from typing import List, Optional
 
@@ -312,18 +313,123 @@ _BUILTIN_FIELD_KEYS = tuple(f[0] for f in _PRESET_FIELDS)
 GLOBAL_TAG_NS = "__global__"
 
 
+class _TxConnection(sqlite3.Connection):
+    """支持"延迟提交"的 SQLite 连接（2026-12-15 P0-5 数据原子性）。
+
+    作用/目的：
+      - 显式事务进行期间（`_tx_depth > 0`），各处既有的 `self.conn.commit()` /
+        `rollback()` 调用被静默忽略，避免内部步骤提前提交导致外层事务无法整体回滚；
+      - 显式事务内的 `with self.conn:` 块自动改为 SAVEPOINT 嵌套，保持原方法语义；
+      - 显式事务之外的所有调用行为与原 sqlite3.Connection 完全一致。
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._tx_depth = 0
+        self._savepoint_seq = 0
+        self._savepoints = []
+
+    def commit(self):
+        if self._tx_depth > 0:
+            return
+        super().commit()
+
+    def rollback(self):
+        if self._tx_depth > 0:
+            return
+        super().rollback()
+
+    def __enter__(self):
+        if self._tx_depth > 0:
+            self._savepoint_seq += 1
+            sp = f"ps_conn_sp_{self._savepoint_seq}"
+            self.execute(f"SAVEPOINT {sp}")
+            self._savepoints.append(sp)
+            return self
+        return super().__enter__()
+
+    def __exit__(self, exc_type, exc, tb):
+        if self._tx_depth > 0:
+            sp = self._savepoints.pop() if self._savepoints else None
+            if sp:
+                if exc_type is None:
+                    self.execute(f"RELEASE SAVEPOINT {sp}")
+                else:
+                    self.execute(f"ROLLBACK TO SAVEPOINT {sp}")
+                    self.execute(f"RELEASE SAVEPOINT {sp}")
+            return False
+        return super().__exit__(exc_type, exc, tb)
+
+
 class Database:
     """SQLite 数据访问封装（线程内单连接使用）"""
 
     def __init__(self, db_path: Optional[str] = None):
         self.db_path = db_path or os.path.join(data_dir(), "prompts.db")
         os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
-        self.conn = sqlite3.connect(self.db_path)
+        # 2026-12-15（P0-5）：使用支持显式事务延迟提交的连接子类
+        self.conn = sqlite3.connect(self.db_path, factory=_TxConnection)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")  # 启用外键约束（每连接需单独开启）
+        self._tx_pending_image_removals = []  # 2026-12-15（P0-5b）：事务内延迟的图片文件删除
         self.init_schema()
         self._migrate_if_needed()
         self._normalize_dimension_prefixes()
+
+    @contextmanager
+    def transaction(self):
+        """统一事务上下文（2026-12-15 P0-5 数据原子性修复）。
+
+        - 顶层调用：显式开启单事务，正常结束统一提交、任何异常整体回滚；
+          期间各数据库方法内部的 commit/rollback 均被延迟/忽略（见 _TxConnection）；
+        - 嵌套调用：以 SAVEPOINT 实现，内层异常仅回滚内层并继续向上抛出；
+        - 事务提交成功后才真正删除延迟登记的图片文件（回滚时文件不丢）。
+        """
+        conn = self.conn
+        depth = getattr(conn, "_tx_depth", 0)
+        if depth > 0:
+            conn._savepoint_seq += 1
+            sp = f"ps_tx_sp_{conn._savepoint_seq}"
+            conn.execute(f"SAVEPOINT {sp}")
+            mark = len(self._tx_pending_image_removals)
+            conn._tx_depth = depth + 1
+            try:
+                yield self
+            except BaseException:
+                conn._tx_depth = depth
+                try:
+                    conn.execute(f"ROLLBACK TO SAVEPOINT {sp}")
+                    conn.execute(f"RELEASE SAVEPOINT {sp}")
+                finally:
+                    del self._tx_pending_image_removals[mark:]
+                raise
+            else:
+                try:
+                    conn.execute(f"RELEASE SAVEPOINT {sp}")
+                finally:
+                    conn._tx_depth = depth
+            return
+        # 顶层事务
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        self._tx_pending_image_removals = []
+        conn._tx_depth = 1
+        try:
+            yield self
+        except BaseException:
+            conn._tx_depth = 0
+            try:
+                conn.rollback()
+            finally:
+                self._tx_pending_image_removals = []
+            raise
+        else:
+            conn._tx_depth = 0
+            conn.commit()
+            pending = self._tx_pending_image_removals
+            self._tx_pending_image_removals = []
+            for _p in pending:
+                self._remove_image_file_now(_p)
 
     # ------------------------------------------------------------------ #
     # 基础
@@ -493,6 +599,10 @@ class Database:
         if not self._has_column("deletion_log", "payload"):
             self.conn.execute(
                 "ALTER TABLE deletion_log ADD COLUMN payload TEXT DEFAULT ''")
+        # 2026-12-15（P0-5c）：删除日志按删除时间查询/清理补索引（幂等，老库新库均确保存在）
+        self.conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_deletion_log_deleted_at "
+            "ON deletion_log(deleted_at)")
         # 2026-09-07（条目多位置施工）：存量库幂等补建 entry_links 表 + 索引
         self.conn.executescript(
             "CREATE TABLE IF NOT EXISTS entry_links ("
@@ -2669,7 +2779,16 @@ class Database:
         """删除条目关联的本地图片文件（相对 data/ 的路径，失败静默）。
 
         2026-08-18（P2-1 修复）：校验最终绝对路径仍在 data/ 目录内，防止越界读写。
+        2026-12-15（P0-5b）：显式事务进行中延迟到事务提交成功后再删，
+        避免事务回滚后图片已被误删。
         """
+        if getattr(self.conn, "_tx_depth", 0) > 0:
+            self._tx_pending_image_removals.append(image_path)
+            return
+        self._remove_image_file_now(image_path)
+
+    def _remove_image_file_now(self, image_path: str) -> None:
+        """实际执行图片文件删除（2026-12-15 P0-5b：由 _remove_image_file 与事务提交后调用）"""
         try:
             root = os.path.abspath(data_dir())
             full = os.path.abspath(os.path.join(root, image_path))
@@ -3367,7 +3486,9 @@ class Database:
             "SELECT l.entry_id AS id FROM entry_links l WHERE l.category_id IN (" + ph + ")",
             ids + ids,
         ).fetchall()]
-        try:
+        # 2026-12-15（P0-5b）：整次级联删除纳入单事务；中途任何异常整体回滚，
+        # 不再因内部 trash_entry 逐条提交而留下半成品数据。
+        with self.transaction():
             # 条目先全部移入回收站（完整快照 + 保留图片），再从主表硬删除；
             # 分类结构与图片资源在用户"彻底删除/清空回收站"时才最终释放
             for eid in affected:
@@ -3380,11 +3501,7 @@ class Database:
                                        chain=self._category_name_chain(cid))
             self.conn.execute(
                 "DELETE FROM categories WHERE id IN (" + ph + ")", ids)
-            self.conn.commit()
-            return {"categories": len(ids), "entries": len(affected)}
-        except Exception:
-            self.conn.rollback()
-            raise
+        return {"categories": len(ids), "entries": len(affected)}
 
     # ------------------------------------------------------------------ #
     # 批量删除（2026-09-22，用户要求 3-2：按 项目类别/根目录/分类 批量删除本分支全部数据）
@@ -3558,7 +3675,9 @@ class Database:
         plan = self._batch_delete_plan(kind, scope_id)
         if plan is None:
             raise ValueError("目标不存在，无法批量删除")
-        try:
+        # 2026-12-15（P0-5b）：多个删除步骤纳入同一事务，中途异常整体回滚
+        # （内部 trash_entry/delete_entry 的提交被延迟，图片删除延迟到提交成功后执行）。
+        with self.transaction():
             # 1) 只解除位置关联的条目（范围外仍有位置 → 本体保留）
             for eid, cids in plan["entries_unlink"]:
                 with self.conn:
@@ -3592,10 +3711,6 @@ class Database:
                     self._log_deletion("project", p["name"])
                 self.conn.execute("DELETE FROM projects WHERE id = ?",
                                   (plan["project_delete"],))
-            self.conn.commit()
-        except Exception:
-            self.conn.rollback()
-            raise
         return {
             "categories": len(plan["scope_cats"]),
             "domains": len(plan["domain_delete"]),

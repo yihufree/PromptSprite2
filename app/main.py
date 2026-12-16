@@ -32,11 +32,42 @@ if _PROJECT_ROOT not in sys.path:
 from app import config  # 纯标准库依赖，用于判断打包态与定位 requirements.txt
 
 
+def _ask_install_deps(req: str) -> bool:
+    """2026-12-15（P0-6③）：弹出确认框，询问用户是否安装缺少的第三方依赖。
+
+    使用独立的隐藏 Tk 根窗口承载 messagebox，结束即销毁，避免影响后续主窗口创建。
+    任何异常（如无图形环境）一律按"不安装"处理，绝不静默修改用户环境。
+    """
+    root = None
+    try:
+        import tkinter as _tk
+        root = _tk.Tk()
+        root.withdraw()
+        return bool(messagebox.askyesno(
+            "缺少运行依赖",
+            "检测到缺少运行 PromptSprite 所需的第三方库。\n\n"
+            "是否现在使用当前 Python 执行 pip 安装 requirements.txt 中的依赖？\n"
+            f"（{req}）\n\n"
+            "选择「否」将退出程序，不会修改当前 Python 环境。",
+            parent=root))
+    except Exception:
+        return False
+    finally:
+        if root is not None:
+            try:
+                root.destroy()
+            except Exception:
+                pass
+
+
 def _ensure_dependencies() -> None:
-    """直接运行且缺少第三方库时，自动安装 requirements.txt 依赖（打包态跳过）。
+    """直接运行且缺少第三方库时，经用户确认后才安装 requirements.txt 依赖（打包态跳过）。
 
     说明：应用依赖 customtkinter/Pillow/pyperclip/openpyxl/pystray/keyboard；
-    用 IDE 或系统 Python 直接运行主文件时可能未安装，此处自动补齐，保证一键运行。
+    用 IDE 或系统 Python 直接运行主文件时可能未安装。
+    2026-12-15（P0-6③）：原实现为静默执行 pip install（未经允许修改用户环境）；
+    现改为：先弹窗询问，用户同意才安装；用户拒绝/无法询问则提示并退出。
+    设置环境变量 PROMPTSPRITE_AUTO_INSTALL_DEPS=1 视为用户预先同意，可跳过询问直接安装。
     """
     if config.is_frozen():  # 打包态第三方库已内嵌，无需安装
         return
@@ -49,7 +80,14 @@ def _ensure_dependencies() -> None:
         import keyboard       # noqa: F401
     except ModuleNotFoundError:
         req = os.path.join(_PROJECT_ROOT, "requirements.txt")
-        print("[启动引导] 检测到缺少第三方库，正在自动安装依赖（首次运行可能需要数十秒）...")
+        _env_ok = os.environ.get("PROMPTSPRITE_AUTO_INSTALL_DEPS", "").strip().lower() \
+            in ("1", "true", "yes", "on")
+        if not (_env_ok or _ask_install_deps(req)):
+            print("[启动引导] 检测到缺少第三方库，未获得安装确认，已取消启动（未修改当前环境）。")
+            print("[启动引导] 如需跳过询问自动安装，可设置环境变量 PROMPTSPRITE_AUTO_INSTALL_DEPS=1；")
+            print(f"[启动引导] 或手动执行：{sys.executable} -m pip install -r \"{req}\"")
+            raise SystemExit(1)
+        print("[启动引导] 已获安装确认，正在安装依赖（首次运行可能需要数十秒）...")
         try:
             subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", req])
             print("[启动引导] 依赖安装完成，正在启动 PromptSprite ...")
@@ -173,6 +211,9 @@ def main() -> None:
         except Exception as exc:
             print(f"[警告] 系统托盘启动失败：{exc}")
             tray_icon = None
+    # 2026-12-15（P0-3 方案A）：记录托盘是否可用——主窗口 ESC 隐藏据此决定
+    #   withdraw（托盘可恢复）还是 iconify（最小化，避免无法恢复）。
+    app._tray_available = bool(tray_icon)
 
     if args.smoke:
         app.after(5000, app.quit)  # 结束事件循环（quit 优于 destroy，避免后台定时器报错）

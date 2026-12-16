@@ -383,7 +383,18 @@ class SourceTagDialog(ctk.CTkToplevel):
             pass
 
     def _notify_master(self, n: int) -> None:
-        """告知主窗口（仅提示，不触发重建，避免影响其他界面功能）。"""
+        """告知主窗口：来源标注已变更。
+
+        2026-12-15（P1-8）：原实现仅 toast 不刷新主界面，导致保存后条目列表/来源筛选视图/
+        详情区来源字段仍显示旧值；现改为调用主窗口统一刷新 `_refresh_after_tag_change()`
+        （作废标签缓存、按当前视图重建、无未保存内容时同步详情），随后再提示。
+        """
+        _refresh = getattr(self.master, "_refresh_after_tag_change", None)
+        if callable(_refresh):
+            try:
+                _refresh()
+            except Exception:
+                pass
         try:
             self.master.toast("🏷 来源标注已保存：%d 条" % n)
         except Exception:

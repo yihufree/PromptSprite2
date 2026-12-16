@@ -1867,6 +1867,14 @@ class ImportWizardDialog(ctk.CTkToplevel):
         mw = self.master
         db_path = getattr(self.db, "db_path", "")
         snap = backup.preimport_snapshot(db_path) if db_path else {"ok": False}
+        # 2026-12-16 08:36（用户确认修复项 #5）：与主窗口两处导入口径对齐——
+        #   导入前快照生成失败即中止导入，避免导入完成后无法用快照还原
+        if not snap.get("ok"):
+            messagebox.showwarning(
+                "导入中止",
+                f"无法生成导入前快照，已取消本次导入：{snap.get('error') or '未知原因'}",
+                parent=self)
+            return False
         try:
             total = json_io.count_json_entries(path)
         except Exception as exc:

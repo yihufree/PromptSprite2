@@ -18,7 +18,8 @@ build.py - PromptSprite 一键打包脚本（单 EXE）
   - 优先使用 .venv 的 Python 打包（依赖已齐备）；无 .venv 时使用当前解释器。
   - 打包产物为单文件（内置手册、图标、完整最新数据库一并内嵌），并自动按
     PromptSprite_<日期YYMMDD>_V<版本号>.EXE 命名（2026-09-07 第7条）。
-    当前版本 V2.0.0 → 例如 PromptSprite_260914_V2.0.0.EXE（版本号自动取自 app/config.py）。
+    当前版本 V2.4.1 → 例如 PromptSprite_261216_V2.4.1.exe（版本号自动取自 app/config.py）。
+    （2026-12-16 10:50 注释同步：用户确认更新示例版本号，原写「当前版本 V2.0.0 → 例如 PromptSprite_260914_V2.0.0.EXE」；仅改注释，不影响打包逻辑）
   - 每次打包均携带开发态最新数据，保证 EXE 开箱即用最新内容。
   - 2026-09-14（V2.0.0）：打包流程与 spec **无需任何改动**（未新增第三方依赖；
     联网抓取/短音频试听等均为标准库），仅版本号随之升为 2.0.0。
@@ -58,7 +59,8 @@ def _load_version() -> str:
 
 def versioned_exe_path() -> str:
     """EXE 产物文件名格式：PromptSprite_<最后修改日期YYMMDD>_V<版本号>.EXE
-    （2026-09-07 第7条；2026-09-22：示例版本号更新为当前 V2.3.0）"""
+    （2026-09-07 第7条；2026-09-22：示例版本号更新为当前 V2.3.0；2026-12-16 10:50：用户确认，
+    示例版本号更新为当前 V2.4.1，仅改注释、不影响打包逻辑）"""
     tag = datetime.now().strftime("%y%m%d")
     return os.path.join(DIST_DIR, f"PromptSprite_{tag}_V{_load_version()}.exe")
 

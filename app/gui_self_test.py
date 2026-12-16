@@ -18,6 +18,7 @@ import sys
 import tempfile
 import time
 import tkinter as tk   # 2026-09-16（批次 11-1）：浮窗"底边夹紧"专项断言需自建底部控件
+import tkinter.font as tkfont   # 2026-12-15（P2-14）：动态断言按控件字体行高测量
 
 from app.database import Database
 from app.models import Entry
@@ -1995,13 +1996,36 @@ def main():
         check("toolbar fold: 第一行按钮完整可见（未裁切）[裁切=%s 最右=%d 工具栏宽=%d]"
               % (_clip1 or "无", _rightmost, _bar.winfo_width()),
               not _clip1 and _rightmost <= _bar.winfo_width() + 2)
-        app.geometry("1500x760"); pump(app, 6)
-        check("toolbar unfold: 窗口变宽后自动回一行 [folded=%s]" % app._bar_folded,
+        # 2026-12-15（P2-14）：原写死 "1500x760"（依赖本机缩放/字体是否放得下一行）→
+        #   改为按工具栏单行所需宽度动态计算窗口宽度；若屏幕本身窄于"单行需求 + 展开余量"
+        #   （如 1366×768 屏：需求 1362 + 余量 60 > 屏宽），则临时收窄需求缓存以驱动真实展开分支
+        #   （断言后立即恢复真实测量值），避免窄屏误报。
+        _wsc0 = max(app._window_scale(), 0.01)
+        _bar_need_w = app._toolbar_one_row_need()
+        _max_vis_w = int(app.winfo_screenwidth())
+        _target_act_w = min(_bar_need_w + 200, _max_vis_w - 60)
+        _wide_src_w = max(int(_target_act_w / _wsc0), 900)
+        _unfold_injected = _target_act_w < _bar_need_w + _mw._BAR_UNFOLD_MARGIN + 20
+        if _unfold_injected:
+            app._bar_one_row_need = max(
+                200, int((_target_act_w - 40) / _wsc0) - _mw._BAR_UNFOLD_MARGIN)
+        _wide_geo = "%dx760" % _wide_src_w
+        app.geometry(_wide_geo); pump(app, 6)
+        check("toolbar unfold: 窗口变宽后自动回一行 [folded=%s%s]"
+              % (app._bar_folded, " 注:屏宽不足已临时收窄需求" if _unfold_injected else ""),
               (not app._bar_folded) and (not app._bar_row2.grid_info())
               and (app.search_box.grid_info() or {}).get("in") != str(app._bar_row2))
+        if _unfold_injected:
+            app._toolbar_one_row_need()   # 未折行状态自动重算并恢复真实需求值
         # 2026-09-14（用户要求）：**四个分类区全关闭时，窗口自动收缩到最小宽度**（工具栏最窄形态）
-        app.geometry("1500x760"); pump(app, 6)
-        _src_before = app.geometry().split("+")[0]
+        # 2026-12-15（P2-14）：高度改用"屏幕可容纳的源码高度"（原写死 760，在 768 高小屏会被
+        #   `_fit_window_to_screen()` 夹到可用高度 → 像素高变化导致误报）；断言改为比较 geometry()
+        #   源码高度（收缩只改宽度、不得改高；旧 bug 会把源码高度 ×1.2，源码比较同样能捕获）。
+        _fit_h_src = min(760, max(int(app._max_fit_height_src()) - 30, 200))
+        _wide_geo = "%dx%d" % (_wide_src_w, _fit_h_src)
+        app.geometry(_wide_geo); pump(app, 6)
+        _h_before_src = app.geometry().split("+")[0].split("x")[1]
+        _h_before_px = app.winfo_height()
         app.apply_nav_visibility(4); pump(app, 8)
         # 2026-09-15（审核 L-10）：`* 1.2` 是写死的缩放系数（100% 缩放机器上会误判）→ 改用
         #   `app._window_scale()`（由'app 自己按 winfo_width/geometry 实测）
@@ -2014,8 +2038,11 @@ def main():
         #   ② 重复触发**幂等**（旧 bug 每次再放大 1.2 倍：934→1119→1340…）；
         #   ③ 窗口**底边始终在屏幕内**；④ 最小高度不超过屏幕可用高度。
         _src_after = app.geometry().split("+")[0]
-        check("nav: 关闭四区不改变窗口高度 [%s → %s]" % (_src_before, _src_after),
-              _src_before.split("x")[1] == _src_after.split("x")[1])
+        _h_after_src = _src_after.split("x")[1]
+        _h_after_px = app.winfo_height()
+        check("nav: 关闭四区不改变窗口高度 [源码高 %s → %s 实际高 %d → %d]"
+              % (_h_before_src, _h_after_src, _h_before_px, _h_after_px),
+              _h_before_src == _h_after_src)
         app.apply_nav_visibility(4); pump(app, 6)
         check("nav: 重复关闭四区尺寸稳定（幂等）[%s]" % app.geometry().split("+")[0],
               app.geometry().split("+")[0] == _src_after)
@@ -2406,7 +2433,7 @@ def main():
         app._tag_page_view = "cloud"
         app._close_tag_page(); pump(app)
 
-        # ---- 9. 阶段 2：批量智能自动打标（对话框 + 批次 + 精确撤销）----
+        # ---- 9. 阶段 2：批量智能自动打标（对话框 + 批次 + 撤销本次打标）----
         import app.tagger_batch as _tb
         from app.ui.batch_tag_dialog import BatchTagDialog
         # 造 5 条"可打标"的条目（根目录"图像" → 领域判为视觉；文本含人像/胶片等词）
@@ -2445,7 +2472,7 @@ def main():
                   bool(dlg2._last_batch_path) and os.path.isfile(dlg2._last_batch_path)
                   and len(_tb.list_batches()) == 1)
             check("batch undo button enabled", dlg2.btn_undo.cget("state") == "normal")
-            # 精确撤销 → 回到打标前（无标签）
+            # 撤销本次打标 → 回到打标前（无标签）
             dlg2._on_undo(); pump(app)
             check("batch undo restores tags",
                   all(not db.list_entry_tag_names(e) for e in eids))
@@ -2750,9 +2777,15 @@ def main():
                 dlg3._tool_bar.winfo_y() + dlg3._tool_bar.winfo_height(),
                 dlg3.txt.winfo_y() + dlg3.txt.winfo_height(),
                 dlg3.txt.winfo_height(), dlg3.winfo_height())
+            # 2026-12-15（P2-14）：原写死 `_tx_h >= 80`（依赖本机缩放/字体）→
+            #   改为按预演区字体行高的 3 倍作为"可用高度"下限。
+            _tx_it = getattr(dlg3.txt, "_textbox", dlg3.txt)
+            _tx_lh = int(tkfont.Font(root=_tx_it, font=_tx_it.cget("font")).metrics("linespace") or 20)
+            _tx_min_h = _tx_lh * 3
             check("batch dialog(09-18): 默认尺寸下工具行与预演区都在视野内 "
-                  "[工具行底=%d 预演底=%d 预演高=%d 窗高=%d]" % (_tb_b, _tx_b, _tx_h, _win_h),
-                  _tb_b <= _win_h and _tx_b <= _win_h and _tx_h >= 80)
+                  "[工具行底=%d 预演底=%d 预演高=%d 窗高=%d 行高=%d 下限=%d]"
+                  % (_tb_b, _tx_b, _tx_h, _win_h, _tx_lh, _tx_min_h),
+                  _tb_b <= _win_h and _tx_b <= _win_h and _tx_h >= _tx_min_h)
             # 2026-09-16（批次 12-2，用户要求 2）：「⑦ 取词用于批量打标」开关
             #   —— 与「设置 → 标签与词表」共用同一 meta 键；切换后立即写 meta 并作废预演
             db.set_meta(config.META_FALLBACK_BATCH, "0")      # 先归零，使断言不依赖前序用例
@@ -3354,9 +3387,17 @@ def main():
             _b2en = app._detail_boxes.get("prompt_en")
             _b2in = app._detail_boxes.get("intro")
             _h2cn, _h2en = int(_b2cn.cget("height")), int(_b2en.cget("height"))
-            check("需求2: 详情态 ⑧短内容按内容自适应（不再固定 6 行/120px）[高=%d 6行=%d]"
-                  % (_h2cn, _mw._COLLAPSED_H),
-                  _h2cn != _mw._COLLAPSED_H and _h2cn >= _mw._EMPTY_H)
+            # 2026-12-15（P2-14）：原写死 `_h2cn != _COLLAPSED_H`（依赖本机行高/缩放）→
+            #   改为按控件字体行高与单行短内容动态计算期望高度（1 行高 + 8px 余量）。
+            _it2cn = getattr(_b2cn, "_textbox", _b2cn)
+            _lh2cn = int(tkfont.Font(root=_it2cn, font=_it2cn.cget("font")).metrics("linespace") or 20)
+            _exp_h2cn = _lh2cn + 8
+            # 2026-12-15（P2-14）：原条件 `_h2cn >= _mw._EMPTY_H`（24）写反——1 行短内容
+            #   期望高度＝行高+8（本机 23 < 24）；改为"等于动态期望高度且小于固定 6 行高度"。
+            check("需求2: 详情态 ⑧短内容按内容自适应（不再固定 6 行/120px）"
+                  "[高=%d 期望=%d 行高=%d 6行=%d]"
+                  % (_h2cn, _exp_h2cn, _lh2cn, _mw._COLLAPSED_H),
+                  _h2cn == _exp_h2cn and _h2cn < _mw._COLLAPSED_H)
             check("需求2: 详情态 ⑨长内容（20 行）自动扩展超出 6 行 [高=%d 6行=%d]"
                   % (_h2en, _mw._COLLAPSED_H), _h2en > _mw._COLLAPSED_H)
             check("需求2: 详情态 ⑧已挂「内容自适应」绑定（与 _mark_dirty 叠加）[绑定数=%d]"

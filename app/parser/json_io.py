@@ -745,6 +745,21 @@ def _link_pending_locations(db, max_id_before: int, pending: list, pending_loc: 
 
 def import_json(db, path, progress_cb=None, deletion_mode="apply",
                 apply_additions=True, field_defs_resolver=None) -> dict:
+    """导入 JSON 备份/变更包（公共入口）。
+
+    2026-12-15（P0-5a 数据原子性）：导入全过程包在 db.transaction() 单事务中，
+    任何未捕获异常都会整体回滚，避免中途失败留下半成品数据；
+    具体导入逻辑见 _import_json_tx（原实现体，行为不变）。
+    """
+    with db.transaction():
+        return _import_json_tx(db, path, progress_cb=progress_cb,
+                               deletion_mode=deletion_mode,
+                               apply_additions=apply_additions,
+                               field_defs_resolver=field_defs_resolver)
+
+
+def _import_json_tx(db, path, progress_cb=None, deletion_mode="apply",
+                    apply_additions=True, field_defs_resolver=None) -> dict:
     """导入 JSON 备份/变更包（v2~**v6** 兼容）：重建项目类别/全局分类树/领域关联/条目；返回统计。
 
     deletion_mode（2026-09-08 V1.7.0）：

@@ -11,7 +11,7 @@ batch_tag_dialog.py - 「批量智能自动打标」对话框（阶段 2，2026-
   6. **写入策略**：追加（并入既有标签，默认） / 覆盖（替换）；
   7. **强制预演**（只读，先看清楚再执行）+ **二次确认**；
   8. **强制备份**：执行前调用 `backup.pretag_snapshot()`，**失败即中止**；
-  9. **精确撤销**：执行后写入"打标批次"明细，可只回退本次打标（不影响其后修改）；
+  9. **撤销本次打标（差异撤销）**：执行后写入"打标批次"明细，可只回退本次打标（不影响其后修改）；
  10. **历史批次**：查看最近批次并撤销。
 
 **目标库（2026-09-14 增强）**：⓪ 可选"当前库（软件自带）"或"选择其他库文件…"（如私人库）。
@@ -49,7 +49,7 @@ _DIM_CELL_W = 120       # 每个复选框的占位宽度（含右侧留白）—
 
 
 class BatchHistoryDialog(ctk.CTkToplevel):
-    """历史打标批次：查看最近批次并**精确撤销**。
+    """历史打标批次：查看最近批次并**撤销本次打标（差异撤销）**。
 
     2026-09-14（阶段 2 增强）：本窗口**不再直接持有数据库**，撤销一律通过 `undo_fn(batch_path)`
     回调交给调用方——由调用方按"批次记录里的目标库路径"决定在**哪个库**上撤销
@@ -67,7 +67,7 @@ class BatchHistoryDialog(ctk.CTkToplevel):
         self._build()
 
     def _build(self) -> None:
-        ctk.CTkLabel(self, text="最近的打标批次（可精确撤销：只回退那次打标，不影响其后修改）",
+        ctk.CTkLabel(self, text="最近的打标批次（可撤销本次打标：按当前标签差异回退，不影响其后修改）",  # 2026-12-16 08:36（修复项 #7）：统一为差异撤销措辞
                      font=("Microsoft YaHei", 12)).pack(anchor="w", padx=14, pady=(12, 4))
         ctk.CTkLabel(self, text=f"明细目录：{tagger_batch.batch_dir()}（只保留最近 "
                                 f"{tagger_batch.BATCH_KEEP} 个）",
@@ -116,8 +116,9 @@ class BatchHistoryDialog(ctk.CTkToplevel):
         hint = f"\n\n目标库：{db_path}" if db_path else ""
         if not messagebox.askyesno(
                 "撤销该批次",
-                "将把该批次涉及的条目**还原为打标前的标签**（只回退本次打标，"
-                f"不影响你此后的其他修改）。{hint}\n\n确定吗？", parent=self):
+                # 2026-12-15（P1-10① 方案A）：提示语改为差异撤销口径，与 undo_batch 实际行为一致
+                "将撤销该批次对条目标签的改动：**移除本批次添加的标签、恢复本批次移除的旧标签**，"
+                f"保留你打标后手工做的其他标签修改。{hint}\n\n确定吗？", parent=self):
             return
         res = self._undo_fn(path) if callable(self._undo_fn) else {
             "ok": False, "error": "撤销入口不可用", "restored": 0, "skipped": 0}
@@ -235,7 +236,9 @@ class BatchTagDialog(ctk.CTkToplevel):
                                           font=("Microsoft YaHei", 12))
         self.om_range.set("全部条目")
         self.om_range.grid(row=r[0] - 1, column=1, pady=6, sticky="w")
+        # 2026-12-15 16:37（P0-2 修复）：补齐 command 绑定，选项变化即作废旧预演结果
         self.om_domain = ctk.CTkOptionMenu(frm, width=200, values=["（全部）"],
+                                           command=lambda _v: self._invalidate(),
                                            font=("Microsoft YaHei", 12))
         self._fill_domains()
         self.om_domain.grid(row=r[0] - 1, column=1, padx=(210, 0), pady=6, sticky="w")
@@ -244,6 +247,7 @@ class BatchTagDialog(ctk.CTkToplevel):
         # ③ 数量上限
         _row("③ 数量上限")
         self.om_limit = ctk.CTkOptionMenu(frm, width=140, values=list(_LIMIT_MAP.keys()),
+                                          command=lambda _v: self._invalidate(),
                                           font=("Microsoft YaHei", 12))
         self.om_limit.set("不限")
         self.om_limit.grid(row=r[0] - 1, column=1, pady=6, sticky="w")
@@ -251,6 +255,7 @@ class BatchTagDialog(ctk.CTkToplevel):
         # ④ 每条例目标签数
         _row("④ 每条例目标签数")
         self.om_tags = ctk.CTkOptionMenu(frm, width=140, values=_MAX_TAGS,
+                                         command=lambda _v: self._invalidate(),
                                          font=("Microsoft YaHei", 12))
         self.om_tags.set("3")
         self.om_tags.grid(row=r[0] - 1, column=1, pady=6, sticky="w")
@@ -270,6 +275,7 @@ class BatchTagDialog(ctk.CTkToplevel):
             self._dim_vars[dim] = var
             self._dim_cbs.append(ctk.CTkCheckBox(self._dim_box, text=dim, variable=var,
                                                  width=_DIM_CELL_W - 6,
+                                                 command=self._invalidate,  # 2026-12-15 16:37（P0-2 修复）：维度勾选变化即作废旧预演
                                                  font=("Microsoft YaHei", 11)))
         self._dim_box.bind("<Configure>", self._on_dim_resize, add="+")
         self._regrid_dims(6)          # 先按 6 列排；真实宽度到达后由 <Configure> 自适应
@@ -282,7 +288,8 @@ class BatchTagDialog(ctk.CTkToplevel):
         # ⑥ 写入策略
         _row("⑥ 写入策略")
         self.seg_write = ctk.CTkSegmentedButton(
-            frm, values=["追加（并入既有标签）", "覆盖（替换既有标签）"], width=300)
+            frm, values=["追加（并入既有标签）", "覆盖（替换既有标签）"], width=300,
+            command=lambda _v: self._invalidate())  # 2026-12-15 16:37（P0-2 修复）：写入策略变化即作废旧预演
         self.seg_write.set("追加（并入既有标签）")
         self.seg_write.grid(row=r[0] - 1, column=1, pady=6, sticky="w")
 
@@ -306,7 +313,7 @@ class BatchTagDialog(ctk.CTkToplevel):
 
         # 保护说明
         ctk.CTkLabel(frm, text="🛡 执行前**强制自动备份数据库**（备份失败则中止，不写入）；"
-                               "执行记录明细，可精确撤销",
+                               "执行记录明细，可撤销本次打标",  # 2026-12-16 08:36（修复项 #7）：统一为差异撤销措辞
                      font=("Microsoft YaHei", 10), text_color=_C_DANGER
                      ).grid(row=r[0], column=0, columnspan=2, pady=(2, 4), sticky="w")
         r[0] += 1
@@ -521,12 +528,19 @@ class BatchTagDialog(ctk.CTkToplevel):
                     pass
 
     def _undo_batch_by_path(self, batch_path: str) -> dict:
-        """按批次记录的目标库执行**精确撤销**（供历史批次窗口回调）。"""
+        """按批次记录的目标库执行**撤销本次打标（差异撤销）**（供历史批次窗口回调）。"""
         res = self._with_batch_db(batch_path, lambda d: tagger_batch.undo_batch(d, batch_path))
-        # 仅当撤销的正是当前库时，才刷新主窗口标签页面
+        # 仅当撤销的正是当前库时，才统一刷新主界面
+        # 2026-12-15（P1-8）：由"仅标签页面开启时重建标签页"改为统一刷新（作废标签缓存→刷新当前
+        #   视图/标签页面/详情），避免撤销后条目区仍显示打标后的旧标签。
         try:
-            if res.get("ok") and self._is_current_db_batch(batch_path):
-                if getattr(self.master, "_tag_page_on", False):
+            # 2026-12-15（P1-12）：状态写回失败但标签已还原（restored>0）时也刷新，
+            # 避免界面仍显示撤销前的旧标签
+            if (res.get("ok") or res.get("restored", 0) > 0) and self._is_current_db_batch(batch_path):
+                _refresh = getattr(self.master, "_refresh_after_tag_change", None)
+                if callable(_refresh):
+                    _refresh()
+                elif getattr(self.master, "_tag_page_on", False):
                     self.master._refresh_tag_page()
         except Exception:
             pass
@@ -701,6 +715,7 @@ class BatchTagDialog(ctk.CTkToplevel):
         prev_links = sum(len(v) for v in before_map.values() if v)
         return {
             "entries": [e["id"] for e in entries],
+            "opts": self._opts(),                  # 2026-12-15 16:37（P0-2 修复）：记录方案生成时的参数快照，执行前复核
             "target_path": self._target_path,      # 本方案针对的目标库（执行前会复核）
             "assignments": assignments, "items": items, "samples": samples,
             "in_range": in_range, "skipped_existing": skipped_existing,
@@ -771,6 +786,13 @@ class BatchTagDialog(ctk.CTkToplevel):
             self._plan = None
             messagebox.showwarning("请重新预演", "目标库已改变，请重新预演后再执行。", parent=self)
             return
+        # 2026-12-15 16:37（P0-2 修复）：参数复核——预演后若有任何选项变化（兜底捕获未触发失效的入口，
+        #   如程序化 set 等），作废旧方案并要求重新预演，避免"按旧方案写入、按新参数记账"。
+        if plan.get("opts") is not None and plan.get("opts") != self._opts():
+            self._plan = None
+            self.status.configure(text="选项已变化，请重新预演。", text_color=_C_WARN)
+            messagebox.showwarning("请重新预演", "选项已变化，请重新预演后再执行。", parent=self)
+            return
         n = plan["stats"]["处理"]
         if n == 0:
             messagebox.showinfo("无可用条目", "本次没有需要处理的条目。", parent=self)
@@ -784,7 +806,7 @@ class BatchTagDialog(ctk.CTkToplevel):
                 f"即将为 {n} 条条目写入共 {plan['stats']['写入标签关联']} 个标签关联。\n\n"
                 f"· 执行前会「自动备份数据库」（备份失败则中止，不写入任何数据）；\n"
                 f"· 这 {n} 条会被计入「今日变更包」（换机同步时会随包带上）；\n"
-                f"· 执行后可在「🕒 历史批次…」中「精确撤销」本次打标。\n\n"
+                f"· 执行后可在「🕒 历史批次…」中「撤销本次打标」（按当前标签差异回退）。\n\n"  # 2026-12-16 08:36（修复项 #7）：统一为差异撤销措辞
                 "确定继续吗？", parent=self):
             return
         # —— 强制备份（备份**目标库**）：失败即中止 ——
@@ -809,27 +831,49 @@ class BatchTagDialog(ctk.CTkToplevel):
             messagebox.showwarning("执行失败", str(exc), parent=self)
             self.status.configure(text=f"⚠ 执行失败：{exc}", text_color=_C_DANGER)
             return
-        # —— 记录批次（供精确撤销；含目标库路径）——
+        # —— 记录批次（供撤销本次打标；含目标库路径）——  # 2026-12-16 08:36（修复项 #7）：统一为差异撤销措辞
         batch = tagger_batch.new_batch(self._opts(), db_path=self._target_path)
         batch["items"] = plan["items"]
         batch["stats"] = dict(plan["stats"])
         batch["stats"]["links_added"] = res.get("links", 0)
         batch["stats"]["tags_created"] = res.get("tags_created", 0)
         saved = tagger_batch.save_batch(batch)
-        self._last_batch_path = saved.get("path")
+        # 2026-12-16 08:36（用户确认修复项 #6）：检查批次记录落盘结果——写入失败时标签已生效，
+        #   必须提示无法用「撤销本次打标」回退，并给出打标前备份文件以便手工还原
+        _saved_ok = bool(saved.get("ok"))
+        self._last_batch_path = saved.get("path") if _saved_ok else None
         self.btn_undo.configure(state=("normal" if self._last_batch_path else "disabled"))
         # —— 结果 ——
-        msg = (f"✅ 完成：处理 {res.get('entries', 0)} 条，新增标签关联 {res.get('links', 0)} 条，"
-               f"新建标签 {res.get('tags_created', 0)} 个。\n"
-               f"备份：{os.path.basename(snap.get('path') or '')}\n"
-               f"批次明细：{os.path.basename(self._last_batch_path or '（未记录）')}")
-        self.status.configure(text=msg.split("\n")[0], text_color=_C_OK)
-        self._set_text(msg + "\n\n（如需回退，点「↩ 撤销本次打标」）")
+        if _saved_ok:
+            msg = (f"✅ 完成：处理 {res.get('entries', 0)} 条，新增标签关联 {res.get('links', 0)} 条，"
+                   f"新建标签 {res.get('tags_created', 0)} 个。\n"
+                   f"备份：{os.path.basename(snap.get('path') or '')}\n"
+                   f"批次明细：{os.path.basename(self._last_batch_path or '（未记录）')}")
+            self.status.configure(text=msg.split("\n")[0], text_color=_C_OK)
+            self._set_text(msg + "\n\n（如需回退，点「↩ 撤销本次打标」）")
+        else:
+            _err = saved.get("error") or "未知原因"
+            _msg = (f"⚠ 标签已写入（处理 {res.get('entries', 0)} 条），但批次记录保存失败：{_err}\n"
+                    f"备份：{os.path.basename(snap.get('path') or '')}\n"
+                    f"无法使用「↩ 撤销本次打标」；如需回退，请用上述备份文件手工还原。")
+            self.status.configure(text="⚠ 已完成打标，但批次记录保存失败", text_color=_C_WARN)
+            self._set_text(_msg)
+            messagebox.showwarning(
+                "批次记录保存失败",
+                f"标签已写入，但批次记录保存失败：{_err}\n\n"
+                f"本次打标无法用「撤销本次打标」回退；\n"
+                f"如需回退，请使用备份文件：{snap.get('path') or '（未知）'}",
+                parent=self)
         self._plan = None
         # 同步主窗口的标签页面计数与条目区标签显示（**仅当打标的就是当前库**）
+        # 2026-12-15（P1-8）：统一刷新（作废标签缓存→按当前视图/标签页面/详情重建），
+        #   修复原实现标签页未开启时条目区不刷新、仍显示打标前旧标签的问题。
         if self._is_current_db():
             try:
-                if getattr(self.master, "_tag_page_on", False):
+                _refresh = getattr(self.master, "_refresh_after_tag_change", None)
+                if callable(_refresh):
+                    _refresh()
+                elif getattr(self.master, "_tag_page_on", False):
                     self.master._refresh_tag_page()
                 self.master.toast("✅ 批量打标完成：处理 %d 条" % res.get("entries", 0))
             except Exception:
@@ -844,8 +888,9 @@ class BatchTagDialog(ctk.CTkToplevel):
         _bpath = tagger_batch.batch_db_path(self._last_batch_path) or self._target_path
         if not messagebox.askyesno(
                 "撤销本次打标",
-                "将把本次打标涉及的条目**还原为打标前的标签**"
-                "（只回退本次打标，不影响打标之后你做的其他修改）。\n\n"
+                # 2026-12-15（P1-10① 方案A）：提示语改为差异撤销口径，与 undo_batch 实际行为一致
+                "将撤销本次打标对条目标签的改动：**移除本次添加的标签、恢复本次移除的旧标签**，"
+                "保留打标之后你手工做的其他标签修改。\n\n"
                 f"目标库：{_bpath}\n\n确定吗？", parent=self):
             return
         res = self._undo_batch_by_path(self._last_batch_path)

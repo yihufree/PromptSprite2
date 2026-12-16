@@ -86,6 +86,12 @@ def main() -> int:
             conn.execute("DELETE FROM meta WHERE key NOT IN (%s)"
                          % ",".join("?" * len(KEEP_KEYS)), KEEP_KEYS)
             conn.commit()
+            # 2026-12-15 16:39（P0-7 修复）：清理后执行 VACUUM 回收空闲页，
+            #   防止已删除的个人化 meta 内容仍残留在出厂库文件的空闲页中。
+            try:
+                conn.execute("VACUUM")
+            except sqlite3.Error as exc:
+                print(f"⚠ VACUUM 失败（不影响清理结果）：{exc}")
 
         left = _list_keys(conn)
         print(f"清理后 meta 键（{len(left)}）：{', '.join(left)}")

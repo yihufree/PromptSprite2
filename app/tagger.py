@@ -75,6 +75,16 @@ def validate_dict(data) -> list:
     errors = []
     if not isinstance(data, dict):
         return ["词表根节点必须是 JSON 对象（{}）"]
+    # 2026-12-15 16:38（P0-4 修复）：校验 version 类型——非整数会让 normalize_dict 的 int() 抛异常
+    _ver = data.get("version")
+    if _ver not in (None, ""):
+        if isinstance(_ver, bool):
+            errors.append("version 必须是整数（当前值：%r）" % (_ver,))
+        else:
+            try:
+                int(_ver)
+            except (TypeError, ValueError):
+                errors.append("version 必须是整数（当前值：%r）" % (_ver,))
     if "universal" not in data:
         errors.append("缺少 universal（通用骨架）")
     else:
@@ -147,8 +157,13 @@ def _norm_layer(layer) -> dict:
 
 def normalize_dict(data) -> dict:
     """规范化整份词表（保持原有顺序；丢弃空项）。"""
+    # 2026-12-15 16:38（P0-4 修复）：version 非法时回退为当前词表版本，避免整份词表读取中断
+    try:
+        _ver = int(data.get("version") or tagger_dict.TAG_DICT_VERSION)
+    except (TypeError, ValueError):
+        _ver = int(tagger_dict.TAG_DICT_VERSION)
     out = {
-        "version": int(data.get("version") or tagger_dict.TAG_DICT_VERSION),
+        "version": _ver,
         "updated_at": str(data.get("updated_at") or _now()),
         "universal": _norm_layer(data.get("universal")),
         "domains": {str(d).strip(): _norm_layer(v)
@@ -314,7 +329,12 @@ def load_dict(db, write_if_missing: bool = True) -> dict:
         except Exception:
             data = None
         if isinstance(data, dict) and not validate_dict(data):
-            return normalize_dict(data)
+            # 2026-12-15 16:38（P0-4 修复）：规范化异常也按损坏处理（先留档再回退出厂种子），
+            #   保证任何损坏词表都不会让 load_dict 抛出异常中断界面读取。
+            try:
+                return normalize_dict(data)
+            except Exception:
+                pass
         _write_backup(raw, "tag_dict_broken")     # 损坏数据先留档，绝不静默丢弃
     seed = tagger_dict.builtin_dict()
     if write_if_missing:
@@ -400,7 +420,13 @@ def import_dict(db, path: str) -> dict:
         old_raw = db.get_meta(config.META_TAG_DICT) or ""
     except Exception:
         old_raw = ""
-    before_tags = count_tags(json.loads(old_raw)) if old_raw.strip() else 0
+    # 2026-12-15 16:38（P0-4 修复）：旧词表损坏（非合法 JSON/非对象）时不再抛异常，before_tags 记 0；
+    #   原始串仍照常备份到 data/backup，保证可追溯。
+    try:
+        _old_data = json.loads(old_raw) if old_raw.strip() else None
+        before_tags = count_tags(_old_data) if isinstance(_old_data, dict) else 0
+    except Exception:
+        before_tags = 0
     backup = _write_backup(old_raw, "tag_dict_before_import") if old_raw.strip() else None
     new["updated_at"] = _now()
     db.set_meta(config.META_TAG_DICT, json.dumps(new, ensure_ascii=False))

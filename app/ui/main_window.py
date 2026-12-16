@@ -22,7 +22,9 @@ import json  # 2026-09-13（第 3 期 3-a-2）：列表框字段多选值的 JSO
 import os
 import re  # 2026-08-18（第020条，P2-B2 修复）：import re 由 _open_image_plan 函数内上移至模块顶部
 import shutil
+import threading  # 2026-12-15（P0-6②）：图集外链图片后台下载（不阻塞界面）
 import tkinter as tk
+import urllib.parse  # 2026-12-15（P0-6②）：图片下载落盘时解析链接扩展名
 import tkinter.font as tkfont
 import webbrowser  # 2026-08-18（第015条）：详情"⑩图像获取方案"打开链接按钮
 from datetime import datetime  # 2026-08-29（M4）：增量备份文件名日期
@@ -796,6 +798,10 @@ class MainWindow(ctk.CTk):
 
         # 交互状态
         self._lock_on = False
+        # 2026-12-15（P0-3 方案A）：托盘是否可用（由 app/main.py 在托盘创建成功后置 True）。
+        #   ESC 隐藏窗口时：托盘可用才 withdraw（可从托盘恢复），否则改为最小化（iconify），
+        #   避免窗口从任务栏消失且无法恢复。
+        self._tray_available = False
         # 2026-09-15（批次 6-2）：标签页**写操作按钮**引用（锁定态即时置灰 / 解锁后恢复用）
         self._tag_gov_btns = []
         self._cur_domain_id = None
@@ -890,6 +896,7 @@ class MainWindow(ctk.CTk):
         self._staged_cover = None       # 暂存的封面源文件（绝对路径）
         self._staged_gallery = []       # 暂存的图集项 [{kind, _src, source_url}]
         self._gallery_btns = []         # 图集行内按钮引用（浏览态统一置灰用）
+        self._gallery_dl_busy = set()   # 2026-12-15（P0-6②）：正在后台下载的外链图 image_id（防重复点击）
         # 2026-09-13（第 3 期 3-a-2）：列表框字段的已选值 / 显示标签 / 按钮引用
         self._list_field_values = {}    # field_key -> [已选值]
         self._list_field_snaps = {}     # field_key -> {值: 快照名}（3-b 层级型：失联占位用）
@@ -1266,6 +1273,11 @@ class MainWindow(ctk.CTk):
         self.entry_frame = ctk.CTkScrollableFrame(self.entry_col,
                                                   width=_ENTRY_COL_W - _ENTRY_GRIP_W,
                                                   label_text="条目")
+        # 2026-12-15 18:51（用户要求：条目区「共 N 条 + 卡片/列表」固定、不随条目上下滚动）：
+        #   该行改建在 entry_frame 内部固定行区域（_parent_frame：标题标签之下、滚动画布之上）的
+        #   宿主 _entry_toggle_host 中；具体网格归位由 _place_entry_toggle_fixed() 完成。
+        self._entry_toggle_host = ctk.CTkFrame(self.entry_frame._parent_frame,
+                                               fg_color="transparent")
 
         # 2026-09-22（用户要求 2）：条目区右缘加一条**可拖拽的"分隔条"**——
         #   拖动即调整条目区宽度（右侧详情区自动让位）；宽度只存内存、不写任何设置，
@@ -1308,6 +1320,12 @@ class MainWindow(ctk.CTk):
                                  (self.l2_col, self._add_l2_btn, (2, 2)),
                                  (self.entry_col, self._add_entry_btn, (4, 2))):
             _btn.pack(side="top", fill="x", padx=6, pady=_pad)
+
+        # 2026-12-15 18:35（用户要求：条目区翻页三按钮固定、不随条目上下滚动）：
+        #   新建翻页区块的固定宿主，放在条目区固定外层 entry_col 内（位于「＋ 新增条目」按钮下方、
+        #   滚动列表 entry_frame 上方）；默认不 pack（不占空间），仅在需要翻页时由 _render_entries
+        #   临时 pack 到 entry_frame 之前，故翻页三钮不再随条目滚动而滚出可视区。
+        self._entry_pager_host = ctk.CTkFrame(self.entry_col, fg_color="transparent")
 
         self.project_frame.pack(side="top", fill="both", expand=True)
         self.l0_frame.pack(side="top", fill="both", expand=True)
@@ -1749,6 +1767,21 @@ class MainWindow(ctk.CTk):
         self._render_entries([], "条目")
         if not silent:
             self._show_detail(None)
+
+    def refresh_after_quick_add(self) -> None:
+        """2026-12-16 09:03（方案 A 修复快速新建保存后清空条目区）：快捷新建保存后的专用刷新。
+
+        作用/目的：快速新建中可能新增分类，故仍重建四列导航；但**不调用** refresh_domains
+        （其末尾无条件 `_render_entries([], "条目")` 会清空条目区，与 P1-8 同类根因），
+        改为按当前浏览视图 `_restore_view()` 重查重绘、不重置详情区，
+        使保存后条目区保留、新条目立即可见，且导航高亮与详情状态一致。
+        """
+        self._refresh_projects()
+        self._refresh_l0()
+        self._refresh_l1()
+        self._refresh_l2()
+        if self._view is not None:
+            self._restore_view()
 
     # ---- 导航按钮引用（选中高亮原地更新，不销毁重建，杜绝悬停闪烁） ----
     def _clear_nav_btns(self, col: str) -> None:
@@ -2854,6 +2887,41 @@ class MainWindow(ctk.CTk):
         if e is not None:
             self._show_detail(e)
 
+    def _refresh_after_tag_change(self) -> None:
+        """2026-12-15（P1-8）：批量打标 / 来源标注 / 标签清理等批量写操作后统一刷新主界面。
+
+        修复 P1-8：原实现各对话框各自刷新（部分仅 toast，部分调用 refresh_domains 导致条目区被清空），
+        现统一为：① 作废 `_entry_tags_cache`（标签关联已变化）；② 标签页面开启时重建标签页面
+        （其标签档内部会按已选标签重查条目区；热点词/词表档不改条目区，此时若条目区有浏览视图则单独
+        刷新）；未开启时按当前浏览视图 `_restore_view()` 重查重绘（保留当前视图与来源筛选）；
+        ③ 详情区无未保存内容时同步重建（`_refresh_detail_if_safe`）。
+        **不调用 refresh_domains**（其末尾 `_render_entries([], "条目")` 会清空条目区，是 P1-8 根因）。
+        """
+        try:
+            self._entry_tags_cache = {}
+        except Exception:
+            pass
+        if getattr(self, "_tag_page_on", False):
+            try:
+                self._refresh_tag_page()
+            except Exception:
+                pass
+            if getattr(self, "_tag_page_view", "cloud") in ("hot", "dict") and self._view is not None:
+                try:
+                    self._restore_view()
+                except Exception:
+                    pass
+        else:
+            try:
+                if self._view is not None:
+                    self._restore_view()
+            except Exception:
+                pass
+        try:
+            self._refresh_detail_if_safe()
+        except Exception:
+            pass
+
     def _on_tag_new(self) -> None:
         # 2026-09-15（批次 6-3，用户选定"仅入口拦截 + toast 提示"）：锁定态拦截（本入口原无任何拦截）
         if not self._assert_unlocked("新建标签"):
@@ -3637,8 +3705,15 @@ class MainWindow(ctk.CTk):
         #   锁定态不打开批量打标对话框（对话框内可批量写标签，且可指向"其他库文件"）。
         if not self._assert_unlocked("打开批量打标"):
             return
-        BatchTagDialog(self, self.db,
-                       db_path=os.path.join(config.data_dir(), config.DB_FILE_NAME))
+        _dlg = BatchTagDialog(self, self.db,
+                              db_path=os.path.join(config.data_dir(), config.DB_FILE_NAME))
+        # 2026-12-15（P1-8）：对话框关闭后统一刷新主界面（作废标签缓存→刷新当前视图/标签页/详情）
+        try:
+            if _dlg is not None and _dlg.winfo_exists():
+                self.wait_window(_dlg)
+        except Exception:
+            pass
+        self._refresh_after_tag_change()
 
     def _open_source_tag(self, kind: str = "", scope_id=None) -> None:
         """打开「🏷 来源标注（整支 / 逐条）」对话框（2026-09-23，阶段 1-3）。
@@ -3654,9 +3729,16 @@ class MainWindow(ctk.CTk):
         # 锁定态不打开该对话框（其内可整支批量写来源字段，属写操作）。
         if not self._assert_unlocked("打开来源标注"):
             return
-        SourceTagDialog(self, self.db,
-                        db_path=os.path.join(config.data_dir(), config.DB_FILE_NAME),
-                        preset_kind=kind, preset_id=scope_id)
+        _dlg = SourceTagDialog(self, self.db,
+                               db_path=os.path.join(config.data_dir(), config.DB_FILE_NAME),
+                               preset_kind=kind, preset_id=scope_id)
+        # 2026-12-15（P1-8）：对话框关闭后统一刷新主界面（来源字段/来源筛选视图的条目同步更新）
+        try:
+            if _dlg is not None and _dlg.winfo_exists():
+                self.wait_window(_dlg)
+        except Exception:
+            pass
+        self._refresh_after_tag_change()
 
     def _src(self):
         """当前"来源筛选"值，供各条目列表视图查询时透传 `source_type`。
@@ -3855,14 +3937,17 @@ class MainWindow(ctk.CTk):
         if not p:
             return
         n = self.db.count_project_domains(project_id)
+        # 2026-12-15（P1-11②）：补 parent=self，确保弹窗归属主窗口、模态置顶不被主窗遮挡
         if not messagebox.askyesno("删除确认",
-                                   f"⚠️ 确定要删除项目类别【{p['name']}】吗？"):
+                                   f"⚠️ 确定要删除项目类别【{p['name']}】吗？",
+                                   parent=self):
             return
         fallback = self.db.ensure_project(config.PROJECT_FALLBACK)
         if n:
             if not messagebox.askyesno(
                     "根目录迁移",
-                    f"该项目下 {n} 个根目录将移动到【{config.PROJECT_FALLBACK}】，继续？"):
+                    f"该项目下 {n} 个根目录将移动到【{config.PROJECT_FALLBACK}】，继续？",
+                    parent=self):
                 return
         self.db.delete_project(project_id, fallback_project_id=fallback)
         if self._cur_project_id == project_id:
@@ -4419,11 +4504,20 @@ class MainWindow(ctk.CTk):
         entries = shown
 
         self.entry_frame.configure(label_text=title)
+        # 2026-12-15 18:51（用户要求：条目区「共 N 条 + 卡片/列表」固定、不随条目上下滚动）：
+        #   configure(label_text) 会重排滚动框架内部网格，故此处重新把固定行归位到标签下方、画布上方。
+        self._place_entry_toggle_fixed()
         self._hide_entry_overview()  # 2026-09-09：列表重建前收起"全部条目名"浮层
         self._entry_ov_names = []
         self._entry_ov_ids = []      # 2026-09-11 09:27（用户要求 3）：浮层高亮定位用
         self._entry_ov_cur = None    # 2026-09-11 09:27：列表重建后清空"光标所在条目"
         self._clear_frame(self.entry_frame)
+        # 2026-12-15 18:35（用户要求：条目区翻页三按钮固定、不随条目上下滚动）：
+        #   清空翻页区块固定宿主并取消其占位；若本次仍需翻页，下面再重新 pack 并构建翻页区块。
+        _pager_host = getattr(self, "_entry_pager_host", None)
+        if _pager_host is not None and _pager_host.winfo_exists():
+            self._clear_frame(_pager_host)
+            _pager_host.pack_forget()
 
         # 2026-09-06：浏览视图离开新增目标时，退出"新增条目"态并清空残留空表单
         # （未保存输入已由各切换入口的 _confirm_unsaved 处理，此处只管无脏内容场景）
@@ -4448,9 +4542,22 @@ class MainWindow(ctk.CTk):
         _size_now = int(getattr(self, "_entry_page_limit", ENTRY_RENDER_LIMIT) or 0)
         if (self._entries_pager is not None
                 or (_size_now > 0 and len(self._entries_all) > _size_now)):
-            self._build_entry_pager_block(self.entry_frame)
+            # 2026-12-15 18:35（用户要求：条目区翻页三按钮固定、不随条目上下滚动）：
+            #   翻页区块改建到固定宿主（滚动列表之上）；pack(before=entry_frame) 使其位于
+            #   「＋ 新增条目」按钮下方、条目滚动列表上方，不随条目滚动。（宿主不存在时回退旧行为）
+            if _pager_host is not None and _pager_host.winfo_exists():
+                # 注：CTkScrollableFrame 实际 pack 进 entry_col 的是其内部 _parent_frame，故 before 传它
+                _host_before = getattr(self.entry_frame, "_parent_frame", self.entry_frame)
+                _pager_host.pack(side="top", fill="x", before=_host_before)
+                self._build_entry_pager_block(_pager_host)
+            else:
+                self._build_entry_pager_block(self.entry_frame)
 
-        toggle = ctk.CTkFrame(self.entry_frame, fg_color="transparent")
+        # 2026-12-15 18:51（用户要求：条目区「共 N 条 + 卡片/列表」固定、不随条目上下滚动）：
+        #   「共 N 条 + 卡片/列表」由 entry_frame 滚动内容内移到固定宿主（标签下方、滚动画布上方），
+        #   每次渲染先清空旧行再重建。
+        self._clear_frame(self._entry_toggle_host)
+        toggle = ctk.CTkFrame(self._entry_toggle_host, fg_color="transparent")
         toggle.pack(fill="x", padx=6, pady=(4, 2))
         self._entry_total_lbl = ctk.CTkLabel(
             toggle, text=(f"共 {self._entries_total} 条" if self._entries_total is not None
@@ -4468,6 +4575,10 @@ class MainWindow(ctk.CTk):
             ctk.CTkLabel(self.entry_frame, text="（暂无条目）",
                          text_color="gray").pack(pady=30)
             self._scroll_top(self.entry_frame)  # 2026-09-07（第4条改进）
+            # 2026-12-16 08:45（用户确认修复项 #9a）：空结果分支也刷新翻页区状态，
+            #   避免当前页为空且总数已缓存时残留旧的计数/按钮状态
+            if self._entry_more_btns:
+                self._refresh_more_block()
             # 2026-09-23（阶段0-2）：分页模式首屏为空时也要补算总数（确认"确实 0 条"并收掉计数区块）
             if self._entries_pager is not None and self._entries_total is None:
                 self.after_idle(self._async_count_total)
@@ -4483,6 +4594,35 @@ class MainWindow(ctk.CTk):
             # 新的分页视图首屏 → **延迟**补算总数（不阻塞首屏；翻页时总数已知，不会重复计数）
             self.after_idle(self._async_count_total)
         self._scroll_top(self.entry_frame)  # 2026-09-07（第4条改进）：切换分类后条目列回到顶部
+
+    def _place_entry_toggle_fixed(self) -> None:
+        """把「共 N 条 + 卡片/列表」固定宿主归位到条目区标题标签下方、滚动列表上方。
+
+        2026-12-15 18:51（用户要求：条目区「共 N 条 + 卡片/列表」固定、不随条目上下滚动）：
+          CTkScrollableFrame 内部为网格布局：第 0 行＝标题标签、第 1 行＝滚动画布/滚动条。
+          本方法把 _entry_toggle_host 放到第 1 行（第 0 列、与画布同宽），画布与滚动条下移到第 2 行，
+          行权重由第 1 行移到第 2 行，使该行位于滚动画布之外、不随条目滚动。
+          注：configure(label_text=...) 会调用其内部 _create_grid() 重排网格，故每次设置标题后都要调用。
+        """
+        ef = self.entry_frame
+        pf = getattr(ef, "_parent_frame", None)
+        host = getattr(self, "_entry_toggle_host", None)
+        if pf is None or host is None or not host.winfo_exists():
+            return
+        try:
+            cv = getattr(ef, "_parent_canvas", None)
+            sb = getattr(ef, "_scrollbar", None)
+            bs = int(round(ef._apply_widget_scaling(
+                pf.cget("corner_radius") + pf.cget("border_width"))))
+            host.grid(row=1, column=0, sticky="ew", padx=(bs, 0))
+            if cv is not None:
+                cv.grid_configure(row=2)
+            if sb is not None:
+                sb.grid_configure(row=2)
+            pf.grid_rowconfigure(1, weight=0)
+            pf.grid_rowconfigure(2, weight=1)
+        except Exception:
+            pass
 
     # ---- 条目区：分页 / 翻页辅助（2026-09-23，第 5 组需求 1-①②③④） ---- #
     def _entry_page_size(self) -> int:
@@ -4544,6 +4684,11 @@ class MainWindow(ctk.CTk):
             if self._entry_total_pages() <= 1:
                 if box is not None and box.winfo_exists():
                     box.pack_forget()
+                # 2026-12-15 18:35（用户要求：条目区翻页三按钮固定、不随条目上下滚动）：
+                #   翻页区块收起时同步取消固定宿主占位，避免条目列表上方留下空白。
+                _pager_host = getattr(self, "_entry_pager_host", None)
+                if _pager_host is not None and _pager_host.winfo_exists():
+                    _pager_host.pack_forget()
                 return
             no = int(getattr(self, "_entry_page_no", 1) or 1)
             states = ("normal" if no > 1 else "disabled",
@@ -7112,7 +7257,12 @@ class MainWindow(ctk.CTk):
         self._render_gallery()
 
     def _download_gallery_item(self, idx: int) -> None:
-        """图集：把外链图"下载到本地"（联网；失败保持外链并保留 source_url）"""
+        """图集：把外链图"下载到本地"（联网；失败保持外链并保留 source_url）
+
+        2026-12-15（P0-6②）：改为经 fetcher.fetch_binary 安全下载（http/https 白名单、
+        私网/重定向校验、体积上限、超时），并在后台线程执行、主线程轮询回填，
+        避免原同步 urlopen 阻塞界面且无读取上限。
+        """
         # 2026-09-15（批次 6-3b）：统一守卫（本入口原先仅靠按钮置灰，方法内无判断）
         if not self._assert_unlocked("下载图集图片"):
             return
@@ -7125,25 +7275,101 @@ class MainWindow(ctk.CTk):
         url = (it.get("source_url") or "").strip()
         if not url:
             return
+        image_id = it.get("id")
+        entry_id = self._detail_entry_id
+        busy = getattr(self, "_gallery_dl_busy", None)
+        if busy is None:
+            busy = set()
+            self._gallery_dl_busy = busy
+        if image_id in busy:
+            self.toast("该图片正在下载中，请稍候…")
+            return
+        busy.add(image_id)
+        box = {"done": False, "res": None, "exc": ""}
+
+        def _worker():
+            try:
+                from ..parser import fetcher
+                box["res"] = fetcher.fetch_binary(url, timeout=15)
+            except Exception as exc:               # noqa: BLE001
+                box["exc"] = str(exc)
+            finally:
+                box["done"] = True
+
+        threading.Thread(target=_worker, daemon=True).start()
+        self.toast("正在下载图片…")
+        self._poll_gallery_download(entry_id, image_id, url, box, 0)
+
+    def _poll_gallery_download(self, entry_id: int, image_id: int, url: str,
+                               box: dict, ticks: int) -> None:
+        """2026-12-15（P0-6②）：主线程轮询后台图片下载结果并收尾（不跨线程操作 Tk 控件）。"""
         try:
-            import urllib.parse
-            import urllib.request
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = resp.read()
+            if not self.winfo_exists():
+                return
+        except Exception:
+            return
+        if not box.get("done"):
+            if ticks >= 600:                       # 约 60 秒兜底（远大于 fetcher 超时重试上限）
+                self._finish_gallery_download(entry_id, image_id, url, None,
+                                              "下载超时，请检查网络后重试")
+                return
+            self.after(100, lambda: self._poll_gallery_download(
+                entry_id, image_id, url, box, ticks + 1))
+            return
+        if box.get("exc"):
+            self._finish_gallery_download(entry_id, image_id, url, None,
+                                          box.get("exc") or "下载失败")
+            return
+        res = box.get("res") or {}
+        if not res.get("ok"):
+            self._finish_gallery_download(entry_id, image_id, url, None,
+                                          res.get("error") or "下载失败（网络或链接不可用）")
+            return
+        self._finish_gallery_download(entry_id, image_id, url,
+                                      res.get("data") or b"", "")
+
+    def _finish_gallery_download(self, entry_id: int, image_id: int, url: str,
+                                 data, error: str) -> None:
+        """2026-12-15（P0-6②）：图片下载收尾（主线程）：写盘、更新数据库、刷新图集并提示。"""
+        try:
+            busy = getattr(self, "_gallery_dl_busy", None)
+            if busy is not None:
+                busy.discard(image_id)
+        except Exception:
+            pass
+        if error:
+            self.toast(f"下载失败（网络或链接不可用）：{error}", color=_C_DANGER)
+            return
+        if not data:
+            self.toast("下载失败：返回内容为空", color=_C_DANGER)
+            return
+        try:
+            # 下载期间该图片可能已被移除：放弃落盘，避免留下孤立文件
+            if image_id not in [r.get("id") for r in self.db.list_entry_images(entry_id)]:
+                self.toast("该图片已从图集移除，已取消保存")
+                return
+            # 2026-12-16 08:36（用户确认修复项 #3）：写盘前再次复核锁定状态，
+            #   避免后台下载期间用户开启锁定后仍把图片写入本地
+            if not self._assert_unlocked("下载图集图片"):
+                return
             ext = os.path.splitext(urllib.parse.urlparse(url).path)[1].lower()
             if ext not in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"):
                 ext = ".jpg"
-            rel = self.db.gallery_file_rel(self._detail_entry_id, ext)
+            rel = self.db.gallery_file_rel(entry_id, ext)
             dest = os.path.join(config.data_dir(), rel)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, "wb") as f:
                 f.write(data)
-            self.db.set_entry_image_local(it["id"], rel, source_url=url)
+            self.db.set_entry_image_local(image_id, rel, source_url=url)
             self.toast("✅ 已下载到本地（原链接已保留）")
-        except Exception as exc:
-            self.toast(f"下载失败（网络或链接不可用）：{exc}", color=_C_DANGER)
-        self._render_gallery()
+        except Exception as exc:                   # noqa: BLE001
+            self.toast(f"下载失败（保存图片出错）：{exc}", color=_C_DANGER)
+            return
+        try:
+            if self._detail_entry_id == entry_id:
+                self._render_gallery()
+        except Exception:
+            pass
 
     def _materialize_staged_images(self, entry_id: int) -> None:
         """新建条目保存成功后，把"做法 B"暂存的封面与图集源文件复制落库（2-b/2-c）。"""
@@ -7293,15 +7519,17 @@ class MainWindow(ctk.CTk):
         lbl.configure(text=("详情 · 已展开全部字段" if opened else "详情 · 精简模式") + note)
         btn.configure(text="⏸ 精简显示" if opened else "⏵ 显示全部字段", state=state)
 
-    def _save_detail(self) -> None:
+    def _save_detail(self) -> bool:
         # 2026-09-15（批次 6-3b）：统一守卫（原先仅靠 save_btn 置灰；方法内无 _lock_on 判断）
+        # 2026-12-15 16:40（P0-1 修复）：返回 bool，供 _confirm_unsaved 判断保存是否真正生效；
+        #   未保存路径（锁定/无条目/条目不存在/重复提示选否）返回 False，避免切换后静默丢失修改。
         if not self._assert_unlocked("保存条目修改"):
-            return
+            return False
         if self._detail_entry_id is None:
-            return
+            return False
         cur = self.db.get_entry(self._detail_entry_id)
         if cur is None:
-            return
+            return False
 
         def _field(key: str) -> str:
             # 2026-09-09：②~⑦ 折叠组内字段始终构建；仅当某字段确实未构建时
@@ -7332,7 +7560,7 @@ class MainWindow(ctk.CTk):
                     "内容重复提示",
                     f"检测到 {len(dup)} 个相同内容的其它条目（示例：{sample}）。\n\n仍要保存吗？",
                     parent=self):
-                return
+                return False  # 2026-12-15 16:40（P0-1 修复）：用户取消保存 → 返回 False，保持未保存态
         self.db.update_entry(e)
         # 2026-09-13（1-A-5 第 2 步）：同步保存自定义字段取值（内置字段仍走 entries 既有列）
         self._save_custom_field_values(self._detail_entry_id)
@@ -7347,6 +7575,7 @@ class MainWindow(ctk.CTk):
         e2 = self.db.get_entry(self._detail_entry_id)
         if e2 is not None:
             self._show_detail(e2)
+        return True  # 2026-12-15 16:40（P0-1 修复）：保存成功
 
     def _reset_detail(self) -> None:
         e = self.db.get_entry(self._detail_entry_id) if self._detail_entry_id else None
@@ -7367,9 +7596,11 @@ class MainWindow(ctk.CTk):
         if not self._detail_dirty:
             return True
         if self._adding_new:
+            # 2026-12-15（P1-11②）：补 parent=self，避免模态弹窗脱离主窗口
             r = messagebox.askyesnocancel(
                 "未保存的新增内容",
-                "当前新增的条目尚未保存。\n\n【是】保存新增　【否】放弃新增　【取消】返回")
+                "当前新增的条目尚未保存。\n\n【是】保存新增　【否】放弃新增　【取消】返回",
+                parent=self)
             if r is None:
                 return False
             if r:
@@ -7378,13 +7609,17 @@ class MainWindow(ctk.CTk):
             return True
         if self._detail_entry_id is None:
             return True
+        # 2026-12-15（P1-11②）：补 parent=self，避免模态弹窗脱离主窗口
         r = messagebox.askyesnocancel(
             "未保存的修改",
-            "当前条目有未保存的修改。\n\n【是】保存修改　【否】放弃修改　【取消】返回")
+            "当前条目有未保存的修改。\n\n【是】保存修改　【否】放弃修改　【取消】返回",
+            parent=self)
         if r is None:
             return False
         if r:
-            self._save_detail()
+            # 2026-12-15 16:40（P0-1 修复）：保存未生效（如重复内容提示选"否"）时返回 False，
+            #   中止本次切换，保留未保存修改，不再无条件放行导致修改丢失。
+            return self._save_detail()
         else:
             self._detail_dirty = False
         return True
@@ -8188,11 +8423,14 @@ class MainWindow(ctk.CTk):
         # 2026-09-13（3-c）：条目被"条目型"字段引用时提示（不阻断删除）
         tip = self._ref_tip(self.db.refs_using_entry(entry_id), f"条目【{e['name']}】")
         # 2026-09-07（第2条改进）：删除＝移入回收站，可随时从"删除历史/回收站"恢复
+        # 2026-12-15（P1-11②）：补 parent=self，确保删除确认弹窗归属主窗口
         if not messagebox.askyesno("删除确认",
-                                   f"⚠️ 确定要删除【{e['name']}】吗？{scope}{tip}"):
+                                   f"⚠️ 确定要删除【{e['name']}】吗？{scope}{tip}",
+                                   parent=self):
             return
         if not messagebox.askyesno("再次确认",
-                                   "确定移入回收站？\n（可从详情区下方“♻ 删除历史/回收站”恢复）"):
+                                   "确定移入回收站？\n（可从详情区下方“♻ 删除历史/回收站”恢复）",
+                                   parent=self):
             return
         self.db.trash_entry(entry_id, reason="手动删除")
         self._restore_view()
@@ -8613,13 +8851,16 @@ class MainWindow(ctk.CTk):
         stat = self.db.count_domain_items(domain_id)
         # 2026-09-13（3-c）：根目录被"目录层级型"字段引用时提示（不阻断删除）
         tip = self._ref_tip(self.db.refs_using_domain(domain_id), f"根目录【{d['name']}】")
+        # 2026-12-15（P1-11②）：补 parent=self，确保删除确认弹窗归属主窗口
         if not messagebox.askyesno(
                 "删除确认",
                 f"⚠️ 确定要删除根目录【{d['name']}】吗？\n其下关联 {stat['categories']} 个分类、"
                 f"{stat['entries']} 个条目。\n\n删除仅解除关联，分类与条目数据将保留"
-                f"（其他关联该分类的根目录仍可正常访问）。{tip}"):
+                f"（其他关联该分类的根目录仍可正常访问）。{tip}",
+                parent=self):
             return
-        if not messagebox.askyesno("再次确认", "🚨 删除后不可恢复！请再次点击确定。"):
+        if not messagebox.askyesno("再次确认", "🚨 删除后不可恢复！请再次点击确定。",
+                                   parent=self):
             return
         self.db.delete_domain(domain_id)
         self.refresh_domains()
@@ -8662,11 +8903,13 @@ class MainWindow(ctk.CTk):
         tip = self._ref_tip(self.db.refs_using_category(cat_id), f"分类【{cat['name']}】及子分类")
         if self.db.category_has_children(cat_id):
             stat = self.db.count_descendants(cat_id)
+            # 2026-12-15（P1-11②）：补 parent=self，确保删除确认弹窗归属主窗口
             if not messagebox.askyesno(
                     "删除分类",
                     f"【{cat['name']}】下仍有 {stat['categories']} 个子分类，不能直接删除。\n\n"
                     "请先处理下级分类；若需连同其全部下级与相关条目一并删除，"
-                    f"请点【是】进入级联删除（需输入确认短语）。{tip}"):
+                    f"请点【是】进入级联删除（需输入确认短语）。{tip}",
+                    parent=self):
                 return
             self._cascade_delete_category(cat_id, cat)
             return
@@ -8675,7 +8918,8 @@ class MainWindow(ctk.CTk):
                 "删除确认",
                 f"确定删除分类【{cat['name']}】？\n"
                 f"其 {direct} 条本级条目仅解除在本分类的关联"
-                f"（无其它位置的条目将转「未分类」，条目数据保留）。{tip}"):
+                f"（无其它位置的条目将转「未分类」，条目数据保留）。{tip}",
+                parent=self):
             return
         self.db.delete_category_safe(cat_id)
         self.toast("✅ 分类已删除（直挂条目已解除/转未分类）")
@@ -8699,12 +8943,14 @@ class MainWindow(ctk.CTk):
         if not got:
             return
         if got.strip() != phrase:
-            messagebox.showwarning("已取消", "确认短语不正确，删除已取消。")
+            # 2026-12-15（P1-11②）：补 parent=self，确保提示框归属主窗口
+            messagebox.showwarning("已取消", "确认短语不正确，删除已取消。", parent=self)
             return
         if not messagebox.askyesno(
                 "最后确认",
                 "🚨 再次确认：分类及其全部下级分类结构将【永久删除】；\n"
-                "相关条目移入回收站（彻底清除前可恢复）。确定删除？"):
+                "相关条目移入回收站（彻底清除前可恢复）。确定删除？",
+                parent=self):
             return
         self.db.delete_category_cascade(cat_id, phrase)
         self.toast("✅ 已级联删除（条目已入回收站）")
@@ -8968,6 +9214,14 @@ class MainWindow(ctk.CTk):
         if not proceed:
             self.toast("已取消导入（字段定义差异未确认）")
             return
+        # 2026-12-15（P0-5a）：普通 JSON 备份导入前同样生成自动快照（可回滚），
+        # 与变更包导入路径 _run_change_import 保持一致；快照失败则中止导入。
+        snap = backup_mod.preimport_snapshot(self.db.db_path)
+        if not snap.get("ok"):
+            messagebox.showwarning(
+                "导入中止", f"无法生成导入前快照，已取消本次导入：{snap.get('error')}",
+                parent=self)
+            return
         dlg = ProgressDialog(self, total=total, message="正在导入 JSON…")
         try:
             result = json_io.import_json(self.db, path, progress_cb=dlg.update_progress,
@@ -9093,7 +9347,13 @@ class MainWindow(ctk.CTk):
             self.toast("✅ 迁移完成")
         else:
             self.db.set_meta(config.META_MIGRATE_WIZARD_DISMISSED, "1")
-            self.refresh_domains(silent=True)
+            # 2026-12-16 09:21（用户批准，修复迁移向导取消分支误清空条目区）：
+            #   原因：取消向导未移动任何数据，原代码调用 refresh_domains(silent=True) 会无条件
+            #     执行 _render_entries([], "条目") 清空条目区（silent 仅保留详情、不重置 _view/_cur_cat_id），
+            #     手动打开向导后取消会造成"条目区空、详情仍在"的不一致（与 P1-8/快速新建同根因）。
+            #   原代码：self.refresh_domains(silent=True)
+            #   修改内容：删除该行刷新调用，仅保留上一条 set_meta 记录"已取消"（防下次启动自动弹向导）。
+            #   作用/目的：取消＝真正零改动，保留当前条目区/视图/详情；迁移完成（ok）分支不受影响。
 
     def _import_change_pack(self) -> None:
         """导入变更包（2026-09-08 V1.7.0）：先预览摘要与执行范围，再执行。"""
@@ -9270,7 +9530,8 @@ class MainWindow(ctk.CTk):
                                    desc + "\n\n该变更包为当日仅删除数据的“负增量”包，"
                                           "请谨慎分发/导入！", parent=self)
         else:
-            messagebox.showinfo("导出变更包", desc + "\n\n确定导出该文件吗？")
+            # 2026-12-15（P1-11②）：补 parent=self，确保提示框归属主窗口
+            messagebox.showinfo("导出变更包", desc + "\n\n确定导出该文件吗？", parent=self)
         out = filedialog.asksaveasfilename(
             title="导出当日变更包文件到", parent=self,
             initialfile=os.path.basename(src), defaultextension=".json",
@@ -9387,8 +9648,47 @@ class MainWindow(ctk.CTk):
             pass
 
     def _on_escape(self, _event=None):
-        self.withdraw()
+        # 2026-12-15（P0-3 方案A）：ESC 隐藏主窗口改为防误触/可恢复处理：
+        #   ① 焦点在输入类控件（Entry/Text/Combobox/Spinbox 等，含 CTk 包装控件的内部控件）时
+        #      不隐藏窗口（防止在搜索框/详情输入框按 ESC 误隐藏）；② 焦点不在输入控件时保持
+        #      原有 ESC 隐藏行为；③ 托盘不可用时改为最小化（iconify），避免 withdraw 后
+        #      任务栏无入口且无托盘/热键可恢复。
+        if self._focus_is_text_input():
+            return "break"
+        if getattr(self, "_tray_available", False):
+            self.withdraw()
+        else:
+            self.iconify()
         return "break"
+
+    def _focus_is_text_input(self) -> bool:
+        """2026-12-15（P0-3 方案A）：判断当前键盘焦点是否位于文本输入类控件。
+
+        说明：customtkinter 的 CTkEntry/CTkTextbox/CTkComboBox 等焦点实际落在其内部
+        tkinter 控件（Entry/Text）上；这里同时按 winfo_class 与类名做兼容判断。
+        """
+        try:
+            w = self.focus_get()
+        except Exception:
+            w = None
+        if w is None:
+            return False
+        _names = {"entry", "text", "tentry", "tcombobox", "spinbox", "tspinbox",
+                  "ctkentry", "ctktextbox", "ctkcombobox"}
+        try:
+            cls = str(w.winfo_class()).lower()
+        except Exception:
+            cls = ""
+        if cls in _names:
+            return True
+        try:
+            # 兼容：若焦点落在 CTk 包装控件本身，检查其内部是否仍是输入控件
+            inner = getattr(w, "_entry", None) or getattr(w, "_textbox", None)
+            if inner is not None:
+                return True
+        except Exception:
+            pass
+        return False
 
     def report_callback_exception(self, exc, val, tb) -> None:
         """集中打印 Tk 回调里的未捕获异常（2026-09-15 审核 L-7 新增）。
@@ -9531,6 +9831,11 @@ class MainWindow(ctk.CTk):
         _es2 = self.db.get_meta(config.META_ENTRY_SORT)
         self._entry_sort = _es2 if _es2 in ("updated", "created", "name") else "updated"
         self._restore_view()  # 视图模式重建条目区
+        # 2026-12-15 16:40（P0-1 修复）：当前有未保存的新增/修改内容时，不允许重建详情区
+        #   （重建会清空已录入内容）；新设置待保存或切换条目后生效，避免静默丢失修改。
+        if self._adding_new or self._detail_dirty:
+            self.toast("设置已保存；当前有未保存内容，详情区新设置将在保存或切换条目后生效")
+            return
         # 2026-09-13（1-B）：切换显示策略后复位"会话覆盖"与折叠归属，使新策略立即生效
         self._detail_show_all = False
         self._detail_last_entry_id = None  # 2026-09-16：原 _detail_group_for
