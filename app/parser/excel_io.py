@@ -7,6 +7,8 @@ excel_io.py - Excel(.xlsx) 数据导入导出（批量编辑场景）
         代表作、配图描述、提示词中文、提示词英文、图像获取方案、收藏
 导入：按 领域/一级/二级 名称解析或新建全局分类，并建立 领域↔一级分类 关联（多对一共享）。
 """
+import re  # 2026-12-16 11:05（V2.4.1 缺陷修复 #10）：新增，供 _ILLEGAL_XLSX_CHARS_RE 清洗导出文本用
+
 from openpyxl import Workbook, load_workbook
 
 from .. import config  # 2026-08-29（B3 修复）：新建根目录兜底归入"未明确分类"
@@ -34,6 +36,22 @@ _PROJECT_HEADER = "项目类别"
 #   - 导入：该列有值且目标库已存在同 uuid ⇒ 走"更新同一条目"（不再新增副本）；
 #     该列缺失/为空（老文件或以人为主的表格）⇒ 完全按原"内容键"逻辑处理（行为不变）。
 _UUID_HEADER = "uuid"
+
+# 2026-12-16 11:05（V2.4.1 缺陷修复 #10）：Excel 导出单元格非法字符清理
+#   原因：内容含控制字符（\x00-\x08 / \x0b / \x0c / \x0e-\x1f，常见于从网页/PDF 粘贴的文本）时，
+#         openpyxl 的 Cell.check_string() 会抛 IllegalCharacterError("... cannot be used in worksheets.")，
+#         导致「导出全部 Excel」整份失败；
+#   修改：新增 _xlsx_safe()，导出前统一剔除这些 Excel/XML 不允许的字符（与 openpyxl
+#         ILLEGAL_CHARACTERS_RE 同范围），非字符串原样返回；
+#   作用/目的：单条脏数据不再阻断整份 Excel 导出，导出内容其余字符保持不变。
+_ILLEGAL_XLSX_CHARS_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
+
+
+def _xlsx_safe(value):
+    """2026-12-16（V2.4.1 缺陷修复 #10）：清洗写入 Excel 单元格的取值（字符串剔除非法控制字符）"""
+    if not isinstance(value, str):
+        return value
+    return _ILLEGAL_XLSX_CHARS_RE.sub("", value)
 
 
 def _entry_project_name(db, entry) -> str:
@@ -186,7 +204,9 @@ def export_excel(db, path, category_id=None, project_id=None, domain_id=None) ->
               + [_TAG_HEADER, _GALLERY_HEADER, _PROJECT_HEADER, _UUID_HEADER])
     for e in entries:
         chain = _chain_names(db, e["category_id"]) if e["category_id"] else []
-        ws.append([
+        # 2026-12-16 11:05（V2.4.1 缺陷修复 #10）：原为 ws.append([...]) 直接写入，
+        # 内容含非法控制字符时 openpyxl 抛 IllegalCharacterError 导致导出失败；改为逐格清洗后写入
+        ws.append([_xlsx_safe(v) for v in [
             _entry_domain_names(db, e),
             chain[0] if len(chain) > 0 else "",
             chain[1] if len(chain) > 1 else "",
@@ -197,7 +217,7 @@ def export_excel(db, path, category_id=None, project_id=None, domain_id=None) ->
             _gallery_text(db, e["id"]),
             _entry_project_name(db, e),
             str(e.get("uuid") or ""),      # 2026-09-17（FR-93）：稳定 ID（供导入按同一条目更新）
-        ])
+        ]])
     wb.save(path)
     return len(entries)
 
@@ -230,7 +250,8 @@ def export_payload_excel(payload, path, meta=None) -> int:
             dom = pair[1] if len(pair) > 1 else ""
         path_ = [str(x) for x in (ep.get("path") or [])]
         cf = ep.get("custom_fields") or {}
-        ws.append([
+        # 2026-12-16 11:05（V2.4.1 缺陷修复 #10）：同 export_excel，逐格清洗非法控制字符后再写入
+        ws.append([_xlsx_safe(v) for v in [
             dom,
             path_[0] if len(path_) > 0 else "",
             path_[1] if len(path_) > 1 else "",
@@ -243,7 +264,7 @@ def export_payload_excel(payload, path, meta=None) -> int:
             "",
             proj,
             str(ep.get("uuid") or ""),     # 2026-09-17（FR-93）：稳定 ID（向导载荷若有则带上）
-        ])
+        ]])
     wb.save(path)
     return len(ents)
 
